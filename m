@@ -2,93 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A4EA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C24606A31F
 	for <amd-gfx@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8p74r46
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ev5DzRYT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ECD7D10EC6A;
+	by gabe.freedesktop.org (Postfix) with ESMTP id C631010EC9C;
 	Sat,  2 Jan 2027 10:51:48 +0000 (UTC)
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
- [209.85.221.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DF17710E90C
- for <amd-gfx@lists.freedesktop.org>; Fri,  1 Jan 2027 00:14:57 +0000 (UTC)
-Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-4eff4679153so7261551f8f.2
- for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 16:14:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798762496; x=1799367296; darn=lists.freedesktop.org;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=NaBJhlhALBZ3ZJ5UYh5CsCKHmX4/LKDN2KMNdXMPDek=;
- b=i8p74r46H8Su1rZEOTaj3ZtecnpJ27HQPL4nk8vhYLushCjM6i053O6KXVmZgaqc3B
- mXBa6l9pC+4CR0mYlM/3KH6/ox0E08Bnsx7NvFq2UzcoqjLVqI1jvn4GM7UXLE82Ui4I
- 5iLxRAx12tOFS9FxF8jqXJLhDbDsbnVbuFN7IK34hpg6qJZbutSnBnjkebA5WNl1h4V4
- kGgk4vdhBoEI/1OZ8ZstgxVuqLcue4cJd0+6Iv0QiqoPFIQp4JkEIGTpl2J1Pfpt2vqu
- 20iEZFquZAmUIvTpJY0gibNFeGweIQ5j9mXaZKrtNWsBtKn4ACxQbqtTNM6MK8ZBCntA
- CXYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798762496; x=1799367296;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=NaBJhlhALBZ3ZJ5UYh5CsCKHmX4/LKDN2KMNdXMPDek=;
- b=l3vjfIrNAj6Uqodmly9yUw4qvjvqdvNo3+8t4xqUMex3jK0EdmfjAIDmD+2s0AfRyw
- cNyVCZNbGnmbmHMsGrl0MSmoBgWQIsKJLDuxYVfTzC0v/l20fUcCgUSLqhxSR/qGiI3v
- 5VXl034x2ftGHU0QAhfAgdSbSsDVzcDb838Wi0Z7FFut0LON4XyDu/GtiuxAXvW8KZgc
- 410XBNTf90797KW9zPndToOErd1ad+BP+q6fASP9ZfQblc/nMhssb45pnqnCjyw8sV38
- 969I2LDpmxmhuOuGK4L3HGGJJFx1dCu9rwOD1PEgVl86YX98L75qEGCZSG/yQWSS7qFf
- O8kQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHH9WvX6ttJyyY/L89SHWCpKiXGtnk0nDXJ9yYCH+1aD0V+xLCOTmu3hzD/J9uAn/zbMAqy3ctJ@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE05FebbKWS8No7162OM6xjKJrj9HwhYAHid9dweuJ5hdloW7bK
- aa/o8GSPlLgu5fkQ579Zbao/BZqFyiN6HmWT8SI2APyGAmDsih6OUuX9
-X-Gm-Gg: AZFdTZemEnJKjJd4fuOSoFC+YXNxS86mWsTUTiLlumR3+xjwuE1BAsPI5weGXf0+eBZ
- dk021P40MZCGoBaWcQOCdInNbHZhW0vtxIbHbIY/kiPqU09Ktgc2GWjtuk83PgWYsUcYzx9b3i5
- NYQRuF4EKnBDyD+R08EK6tFG6Xfc1gsx83fI4iT4gScscJu+pFxb+weupZWl1Pm2YqEsOKTsajQ
- vgNQNuUJWbhyrrFkb4elwHVOjWwcD0uND8HYbKS2OB2TQctwfYT5JCJC047cvvH/AHGV2fRw4TI
- Ci86u12p/HDwdZlclVOvyjNdfx8c6w40vS/ZRqYlmK4n7BBGMeQI3jTCCfw/crPc4S6SYIV78Uu
- 1al5JsMbla5ytDLP4zS6sMgFUHAsoaQwLbRDSzPjnnLyB41sH8qSG9zLwakP0jjaBgc3FPv9Q+v
- 6FsD8S+TzJoJ6vjt+LsZE7wo0AxDsGDsc3uGz5++Ce8HOSu4+C3uCSqZApxfNlwtjSra8D3jZPu
- DXB4es6+0obLannZ+eofyJAQ0vyCsNSvJPAPj45U1RrolnClPGDpq5kmouHQo0D+h+Ux9JSwa3B
- RxYiB354eVgJsg75JLjSwvJfSWg/5VqbfppyGXjJSgltIcLwCDOWvZWEQw==
-X-Received: by 2002:a05:6000:41d1:b0:492:9630:6a7f with SMTP id
- ffacd0b85a97d-4f00e1d850fmr46436694f8f.55.1798762496260; 
- Thu, 31 Dec 2026 16:14:56 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4efd74898d5sm72194126f8f.25.2026.12.31.16.14.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 16:14:55 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:14:49 +0300
-Subject: [PATCH] drm/amdgpu: drop the runtime PM reference on fault reserve
- errors
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 07FA510E24C;
+ Thu, 31 Dec 2026 08:58:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=NO
+ ULqic9ul9fGZjAUbrjh2PNiXCPJBpA8oWgPzBmkuE=; b=Ev5DzRYTFiJWj9PhUf
+ jeCWzr30MBCu3hVVSEKmBRSE6Ac9+DvSZE9zfR/ftAdPt1SZfGFD+H+ydkP2LGgY
+ Jjs8U1ejjY23/PPfWkMrjMfHhlZeZcRrxk+GOazy+2Ol1E26TGM+P7b5ICFaHi5u
+ cvpxY1W9oauzoBnceG+7ayH5I=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id
+ _____wDX3yRAGTZrnD0OSg--.24693S2; 
+ Thu, 31 Dec 2026 16:58:41 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2] drm/amdkfd: fix race freeing process_info on VM destroy
+Date: Thu, 31 Dec 2026 16:58:40 +0800
+Message-ID: <20261231085840.2924636-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-amdgpu-fault-pm-leak-v1-1-806137e13113@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CMBBA4auQWTsJVCzRqxgX0zLgIGDTH0JCu
- DtFl9/ivQ0Ce+EAj2IDz4sE+c4Z1aUA+6a5Z5Q2G1SpdKWuJdLU9i5hR2mM6CYcmT6ojTX61tT
- 3WhHk1HnuZP1tn6+/QzID23i+YN8PuzqUpngAAAA=
-X-Change-ID: 20261230-amdgpu-fault-pm-leak-6bcb6574942a
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762495; l=1506;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=RmtPlrqo0WW1U4jOpv+fScdcgL1R14qytamysMZJR2g=;
- b=yIUvsUI5wMOSr4pz9lqctxWWyIFrRmQoN1BGUVgmw0gPuvQx2fiJ95VJ/QeKz3naVTfYyQMuX
- YZRylRUAvXJA0znZ+KF/i74CIrOJPIAFJHWV4h8HHNFE/TKJ/Jqs/1Q
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:51:37 +0000
+X-CM-TRANSID: _____wDX3yRAGTZrnD0OSg--.24693S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZFy8Kw45Kw4fCF18ZF45Awb_yoWrCFyDpF
+ sa9ryUJr4ruF40kr9rAay8ZFWSy3WxWa1fGr9FgryS9w13AryFq3sxJryj9343ArZakay2
+ qrsrX3yUAFsFvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjApnUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QG+D2s2GUFQJQAA3t
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:51:36 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,48 +56,109 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_gem_fault() takes a runtime PM usage reference before calling
-amdgpu_bo_fault_reserve_notify(), but returns without dropping it when
-that call fails. The call returns VM_FAULT_NOPAGE when moving the BO to
-CPU visible memory is interrupted or busy, and VM_FAULT_SIGBUS for a
-pinned BO in invisible VRAM. A NOPAGE fault is retried, so every retry
-leaks another reference and the GPU can no longer runtime suspend.
+amdgpu_amdkfd_gpuvm_destroy_cb() decrements process_info->n_vms under
+process_info->lock, unlocks, and re-reads n_vms without the lock.
 
-Drop the reference on that path too.
+On multi-GPU systems, two compute VMs sharing one amdkfd_process_info
+can be destroyed concurrently (from amdgpu_vm_fini() on separate render
+fds, or against kfd_process_device_init_vm() error cleanup). Both
+threads can drop n_vms to 0, unlock, and observe n_vms == 0, freeing
+process_info and its eviction fence, pid, and mutexes twice (or reading
+n_vms after free).
 
-Fixes: 0bef0a6c2cb3 ("drm/amdgpu: prevent suspend in fault handler")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+Even capturing (--n_vms == 0) in a local bool under process_info->lock
+is not enough. Once the first thread clears lock->owner inside
+__mutex_unlock_slowpath(), the second thread can acquire and release
+the lock, call mutex_destroy(), and free process_info while the first
+thread still touches lock->wait_lock.
+
+Convert process_info->n_vms to refcount_t. Initialize or increment it
+in init_kfd_vm() and call refcount_dec_and_test() after mutex_unlock()
+returns so process_info stays alive until every unlocker finishes.
+
+This bug started in amdgpu_amdkfd_gpuvm_destroy_process_vm() and was
+moved into amdgpu_amdkfd_gpuvm_destroy_cb() by commit ede0dd86f45a
+("drm/amdgpu: Add kfd2kgd interface to acquire an existing VM").
+
+Found by LLM-assisted static analysis.
+Compile-tested on x86_64; not tested on real hardware.
+
+Fixes: a46a2cd103a8 ("drm/amdgpu: Add GPUVM memory management functions for KFD")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-No reproducer was run. Build-tested with LLVM=1 W=1 and DRM_AMDGPU=m.
-The code is unchanged in mainline and amd-staging-drm-next (15.12).
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c | 1 +
- 1 file changed, 1 insertion(+)
+v1 -> v2:
+- Convert process_info->n_vms to refcount_t and drop the reference after
+  mutex_unlock() returns, fixing the __mutex_unlock_slowpath() UAF
+  flagged by Sashiko AI review.
+- v1: https://lore.kernel.org/r/20261230065329.2567307-1-zihengw03@163.com
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-index 3962b9f08d..b3c607a58a 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-@@ -133,6 +133,7 @@ static vm_fault_t amdgpu_gem_fault(struct vm_fault *vmf)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h       | 5 +++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 8 +++++---
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+index 9890b64362e7..17cf8e4240b2 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+@@ -32,6 +32,7 @@
+ #include <linux/workqueue.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/memremap.h>
++#include <linux/refcount.h>
+ #include <kgd_kfd_interface.h>
+ #include <drm/drm_client.h>
+ #include "amdgpu_sync.h"
+@@ -152,8 +153,8 @@ struct amdkfd_process_info {
+ 	/* Lock to protect kfd_bo_list */
+ 	struct mutex lock;
  
- 		ret = amdgpu_bo_fault_reserve_notify(bo);
- 		if (ret) {
-+			pm_runtime_put_noidle(ddev->dev);
- 			drm_dev_exit(idx);
- 			goto unlock;
- 		}
+-	/* Number of VMs */
+-	unsigned int n_vms;
++	/* Reference count of attached VMs */
++	refcount_t n_vms;
+ 	/* Eviction Fence */
+ 	struct amdgpu_amdkfd_fence *eviction_fence;
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+index 694ef0722ae6..dbd7d7a62eee 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+@@ -1495,7 +1495,10 @@ static int init_kfd_vm(struct amdgpu_vm *vm, void **process_info,
+ 	mutex_lock(&vm->process_info->lock);
+ 	list_add_tail(&vm->vm_list_node,
+ 			&(vm->process_info->vm_list_head));
+-	vm->process_info->n_vms++;
++	if (info)
++		refcount_set(&info->n_vms, 1);
++	else
++		refcount_inc(&vm->process_info->n_vms);
+ 	if (ef)
+ 		*ef = dma_fence_get(&vm->process_info->eviction_fence->base);
+ 	mutex_unlock(&vm->process_info->lock);
+@@ -1625,14 +1628,13 @@ void amdgpu_amdkfd_gpuvm_destroy_cb(struct amdgpu_device *adev,
+ 
+ 	/* Update process info */
+ 	mutex_lock(&process_info->lock);
+-	process_info->n_vms--;
+ 	list_del(&vm->vm_list_node);
+ 	mutex_unlock(&process_info->lock);
+ 
+ 	vm->process_info = NULL;
+ 
+ 	/* Release per-process resources when last compute VM is destroyed */
+-	if (!process_info->n_vms) {
++	if (refcount_dec_and_test(&process_info->n_vms)) {
+ 		WARN_ON(!list_empty(&process_info->kfd_bo_list));
+ 		WARN_ON(!list_empty(&process_info->userptr_valid_list));
+ 		WARN_ON(!list_empty(&process_info->userptr_inval_list));
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261230-amdgpu-fault-pm-leak-6bcb6574942a
-
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+-- 
+2.43.0
 
