@@ -2,80 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAC1606A683
-	for <amd-gfx@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C357606A31F
+	for <amd-gfx@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BQZjVIqD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aWYIkRAP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 657C610EC4C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8CECF10EC51;
 	Sat,  2 Jan 2027 10:51:38 +0000 (UTC)
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
- [209.85.128.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA78C10E292
- for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 12:50:04 +0000 (UTC)
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bdd1aca7c7so44629285e9.2
- for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 04:50:04 -0800 (PST)
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com
+ [209.85.218.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B8F4810E2FC
+ for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 20:17:23 +0000 (UTC)
+Received: by mail-ej1-f50.google.com with SMTP id
+ a640c23a62f3a-c599d98db65so1014323366b.1
+ for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 12:17:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798748242; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Yea8jZNnNs9cyU6Ye0wuZHnqw/SEGJsjyvng7s+WY8ntx/nvUEzLhiWouERf1pVgkD
+ Eab0LmOQNyjCkig3KLrUuXX81oamfw/zNMN68jWf2ZXQB2gjOtx9oeEvL+SS003/0XIp
+ TBPteUuJsJs4F892gtAbJDBHiyVo+Bd6njCOpC6vRRv/KHHS4398I0VyNg74N/9ss682
+ VQLEuRTfnfq9HgZXIAXwENnRgcve3EBqG9PK3saSaZDfsDw9Jwa3CxULwizBFikrtqLl
+ EUxDUxX2JlwWd+5kVFiXPXKiaxyA6pujRlSq6ayFRUVC1Hiiwy2cN/1wTc1EYEV1WwtU
+ 7UuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=Nz+dSyRSShNqkGyeXUFOiy7RXDbmgT/FVvPxGJ74L9o=;
+ fh=hs9oynQb3YjZT40omR8IZyt+l0QN8nu4Bye5abBVWug=;
+ b=NaP48akw57IkvcL2u2WwiMlH0pVdw3fRSOtgZF8L0t9msWKCyk7TSWRgCOWwqDgOH0
+ oVUSQjLDPJz0SoKEhEDPEWAksLnDaDsZl9hT/dvYjBb+lNsD45D2zfHiG/KBv2KcpT9y
+ y39qlHxRy1LOzIA4QqqtUJVf8aD8JR+UYoT1nCW7l/82w0djs/chaUIjgV38SEm9l+qC
+ SMiOI+UO01Tp84NWzkgSb8InTvVMUyDL6dpqDTrGD4XHpGZnqqUk0r4JwfUDk6GsVIZT
+ KvzWmDJYI5chvOO+YRsY1xgAC5erN5IIZWcDOwTLDJkR3Ll0By7A0dPamxJ5H1i4v8jS
+ 9bNg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=pereq.eu; s=google; t=1798635003; x=1799239803; darn=lists.freedesktop.org; 
- h=content-disposition:content-type:mime-version:message-id:subject:cc
- :to:from:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=9mjnrJ001s73a9T5J+IhBm3GNKNe6/94gwLGj9EcvAo=;
- b=BQZjVIqDo7WwbjBSIk/wBUzCsD1AXAmdO7M1gJCDGZwRkrt+tAFGDcxVD08i8kv9hj
- EdcByfjr7e/VUUGX8mJBEmMFAqKf8pGjyZKTepMVPfS3cHsQ7JBz2OCZmelkahhR5uuD
- kP8rEStz3IpujoqzVe8TATNY5+Ih5T+lJxwleuzplHSa634bFQnK/xuwzFSgrVjCT7HG
- 0z3zwyINGJNjXJuDzporNnGdHRvvY/2n26aWUlZqURGxJm02gGxyjCH9WxzqEabJdT21
- Ko6Sbldmxj6AIRGj+b7WML4xW6MGLVixxhupja2XlWBSk4aN3oEV9I5b1x/W71nWoCQa
- Bxng==
+ d=gmail.com; s=20260707; t=1798748242; x=1799353042; darn=lists.freedesktop.org;
+ h=content-type:to:subject:message-id:date:mime-version:from:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=Nz+dSyRSShNqkGyeXUFOiy7RXDbmgT/FVvPxGJ74L9o=;
+ b=aWYIkRAPcUV89aYIExMjJ0MCuDQGmLhjjKkUQPi4QWNQTeHwiEjqK96TgYr97zaBnW
+ FOUo6hG5dYbj9ubGqs4IK3ndATfsIE9cFJCaj3DyCp00gNErkJPjnRcYvgYG+3LCzNVO
+ Zl/e1AnYVTUMGP3UbmNzzuexkscfPsB8a8/CoFVMcjAlgORPTXaVhT6kZUVPS5WJJb24
+ 8qbBSqEB6zkHOfIUbv1GCJpJhx4HjHP7VGHuw4XVaQAUPvamdw2auHb44Zd0NcgiwCpp
+ Kl8pOv1tCFe5aHCAia/awPgpGYTNb2/SvEUrcZhR+QgmanXT0Z2HVFl1U5dXkz5ER98d
+ JIuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798635003; x=1799239803;
- h=content-disposition:content-type:mime-version:message-id:subject:cc
- :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9mjnrJ001s73a9T5J+IhBm3GNKNe6/94gwLGj9EcvAo=;
- b=1tdcKL71bYyQKer5J79WXJFTrSvyo98XfaZ4bR+OhtKJf9beRhTXwM+FJXaHHq/N6i
- k/7t9Md1hybg56d2h8hkgg/cZE+Upcvefd4ox85J6KTUtxyVgXHKLOY65qKoiKcvOffn
- Qcpe0qRevpaNYsdAOARgKXL9RRwPNQMCpmKZux+YZRb4eWEpyQlp9vZCyeV++oYjh9YK
- lcQpCFprlmKeJSeM1QVmZQiaylUh7x3Ih4Y6w2ZADZSc8gOjwHYdis3EThj1eaCKWEup
- r1stC/uo0A0wrpH3d0QgdOOxdGPpFNkQuQx0vXOHAGxzyHcoUto1lQgcd0A4pwrZAgO5
- 5FuA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFwTY84qoSBImMLpCkRLzcYLsEeQTgVYQRiWyaegGwrfQuKFLpzBDpdt5mukJcRJxQasjoMm+eD@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHbaB8Bey5ZX6tEEKW9HAdNdJLCpepzBEzV0MYAEqwIWH21xkX8
- 07v06zykEvVuXP5lCTAgBmdq9CyaYRADWAy0iruDvBiQn4Up+2tAkgR3sDb1OdqSiV4=
-X-Gm-Gg: AZFdTZdnP71UMH89jug7/DfoWe/MBneXst+A5EAgVXgp4CCgKShHLYxSrgpk/yREWJi
- rAzvpofzNyRMdWwjglIluBkYgbYu1joFwWClvT9o7cFK9ndMYITb+Wq6a0X7TOZsXR8IdC0zd8f
- BuW4Y0oRNtxv/dcMkpaQkWQuAHs7LzNksppaNq6+WdH2CT1G6pqG49JFhINcIwQQK0XGBvo0Fqr
- Kjzq/MA/tkYd5QN80BlpRRghoB3g5IctVB/0oOGitEqIfCZJz1/cZ+DRsGUxQmAVVfJWOChjjWD
- GlJWw93cIf4ezfbxmtTaGoCHkthtutU3Whxu4Swv29YNMGX4VEXx5dfyq3EbcRRsU5df5LhnIWg
- 3M7tjMuv2HkNtTG6frLI1gOGsYImFz2r9IJ7RHZsiEL0ZEWGpoFv1ob3R5dNDHlBgDiMZ9KS6pZ
- qcgSHleKx3lN9aY8CAn4nrq/XjEn5vy1sboq56GaQ9AQpk5OrnbLdxvFzp0S/ecSp5N8OXXWvbS
- PTaCBmE3gVpbn6KJxfEncAANghtsnPUJ00OONesUsV4j8Nb3kssF67tp+sfynMocK72x/ntFPMO
- tt6r7ew8IDXPfNIycvpBHH6dP5/Y+Q1Xso7yDGsV
-X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id
- 5b1f17b1804b1-4bdcf8d6febmr426633315e9.24.1798635003008; 
- Wed, 30 Dec 2026 04:50:03 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb4d445bdsm874988945e9.4.2026.12.30.04.50.01
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 04:50:02 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:49:59 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Frank Min <Frank.Min@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jesse Zhang <Jesse.Zhang@amd.com>, Sunil Khatri <sunil.khatri@amd.com>,
- Timur =?iso-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/amdgpu: fix indenting in gfx_v13_0_kiq_init_register()
-Message-ID: <azT99-2El1Tb_KQw@stanley.mountain>
+ d=1e100.net; s=20260707; t=1798748242; x=1799353042;
+ h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Nz+dSyRSShNqkGyeXUFOiy7RXDbmgT/FVvPxGJ74L9o=;
+ b=xx1kC9HKAMMO3j70+H/j3nCs0YXTv980/and6m2/lTysH9rDqSjuTQYmN5GxmMT6Np
+ UyLF/Y7Cv2n/ikD2iXEfEY7B9VC/RrdCQ4+TtR1fZLCUL8ytrs1BSPnpTCWm95KXTu4R
+ 7FjUGicX0UwOvqQC2JgcupX/ITEYaUgjHW/7ozrBOzG05Xzf/qYJyRTrbKvqo4QvqbEZ
+ c8D51PDoVULwDo0Bup8VB1RiwvzZSqWx8iFTXdnNc1uUXelUkuyPiFL78vtQ0DEwwtn4
+ C6gDN4dbyCDtMSCbsuBl3tZxQ/Y//Rb/9Dj9+p1ipKfGpHyOPVZ0SqzPFaDRwD6V2hc5
+ WgoQ==
+X-Gm-Message-State: AB4q+uEDbeuqmt8rldfEQ1MxSFzHTU33alboupDTheKZIqXdQCF2V0G7
+ qdwubBXBUCNji4xxk2w1WjRpqRmK9DlTYqxRBK2TvT3FlmcSTxXMeM09zXlaYpp2CTC+D/vkQK0
+ yAVvkOP34H/1baqBOq7QwUIbwfawC4LppFw==
+X-Gm-Gg: AZFdTZeBezndsrLlzmcBDa4wMsx7+p+zmzLRAsB1u7ZUuyBAv1tph38y8sC+ol6rfJT
+ n0uplc/swzsVXLp62LB/r6CeJHsTv/A5ZwdKA6O5JF477fUunqqIqhxXcWg2w4MXXlPgAt0buaP
+ NK0heOqpTzkv2nMajOhAhq01iiodAYg4+N1dupucNc74YnMbeKVrdk7BVfL02kraiftRDa6DZ87
+ bgEEJ+BUq0zvHWYxnpc4fnUC/kUC/41fevfcts/vnOTeMfQfkL5uH1Q4ok3L7Kmb+HaV0DUYCQ1
+ d9QZUpWeH1cx6RvhCjXW3ZFXT32QBpZT2FZGuMsbKlalLKotrjZxjGekPxaP9Yulal7SWPhGTO4
+ 7rivsA/YbWJ2VYRld5JaawQfoaKiDc1cz9KFSeoWshgjJfLjNXa3cEcSczzPWnRo6JAj4jFX8a9
+ JzRA==
+X-Received: by 2002:a17:906:eece:b0:c5a:af4f:1c8f with SMTP id
+ a640c23a62f3a-c5aaf4f4d91mr62490966b.15.1798748242082; Thu, 31 Dec 2026
+ 12:17:22 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 31 Dec 2026 14:17:21 -0600
+From: christalcranium@gmail.com
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Mailman-Approved-At: Sat, 02 Jan 2027 10:51:37 +0000
+Date: Thu, 31 Dec 2026 14:17:21 -0600
+X-Gm-Features: Aa3M54rvD0-5TPxZWem64-6UADPGK_Fw8_ChdJrUOfdslhILuch6gHWSc3pJUEg
+Message-ID: <CAKU-wHiGmiNvQjqjtcZXnf5jck=Y9921PA=HNFP7MQCPTstYtg@mail.gmail.com>
+Subject: Thank you for keeping an RX 580 alive on Linux
+To: amd-gfx@lists.freedesktop.org
+Content-Type: multipart/alternative; boundary="000000000000027f2b0663f3b612"
+X-Mailman-Approved-At: Sat, 02 Jan 2027 10:51:36 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,37 +94,33 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=1.6 required=3.0 tests=BAYES_05,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Level: *
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The "if (amdgpu_emu_mode == 1)" statement is part of the loop, but it
-is indented one tab too little, so it looks like it comes after the
-loop.  Indent it one more tab.
+--000000000000027f2b0663f3b612
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
- drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you for keeping an RX 580 alive and current on Linux in 2026. Today
+we verified Mesa 26.1.6 and RADV Vulkan 1.4.354 on Pop!_OS, cleaned stale
+paths system-wide, and confirmed drivers current. Cleaning and verification
+happening this fast is what makes old hardware feel owned, not abandoned. =
+=E2=80=94
+Elaina
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-index 5eacf1416e833..888734c044099 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-@@ -3250,8 +3250,8 @@ static int gfx_v13_0_kiq_init_register(struct amdgpu_ring *ring)
- 			if (!(RREG32_SOC15(GC, 0, regCP_HQD_ACTIVE) & 1))
- 				break;
- 			udelay(1);
--		if (amdgpu_emu_mode == 1)
--			msleep(1);
-+			if (amdgpu_emu_mode == 1)
-+				msleep(1);
- 		}
- 		WREG32_SOC15(GC, 0, regCP_HQD_DEQUEUE_REQUEST,
- 		       mqd->cp_hqd_dequeue_request);
--- 
-2.55.0
+--000000000000027f2b0663f3b612
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+<div dir=3D"auto">Thank you for keeping an RX 580 alive and current on Linu=
+x in 2026. Today we verified Mesa 26.1.6 and RADV Vulkan 1.4.354 on Pop!_OS=
+, cleaned stale paths system-wide, and confirmed drivers current. Cleaning =
+and verification happening this fast is what makes old hardware feel owned,=
+ not abandoned. =E2=80=94 Elaina</div>
+
+--000000000000027f2b0663f3b612--
