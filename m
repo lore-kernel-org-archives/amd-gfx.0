@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53503606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA30606A683
 	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 07:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IDLOt/YV
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=whOP3q+G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CF04C10F2BB;
-	Thu, 31 Dec 2026 07:14:49 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012031.outbound.protection.outlook.com
- [40.93.195.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F420C10F2A1
- for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:14:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0350E10F2BC;
+	Thu, 31 Dec 2026 07:14:50 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012054.outbound.protection.outlook.com [52.101.43.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2610210F2AB
+ for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:14:43 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=viuDPckfuJDMOx1OE8nsHxpdTlyh8H1XNLTNxxTAWAVbvp2eN5wLiZLmjrWuNecyBDzDMn39+0suZxOGIvVMa7ZosDuixgp5xlWqBXIpO2Hzv0mVCGNf86wIjYsa9sUNWxuTLi0fviMo6kHwEDKfIeQjPCqU/MMNZ73/0RiZ8UJa+99VroRJwHr5eW2qtOYtNePVPePpVBPSzuoiEFOvoZLA3tRnhrBwjcYHr3dcyaPAK9dqEguxfqkLTkHxdxJYpYc4w3l3Dp4iHlDp0/LeaoAsl2TbGabYSwV2FLwqE9jkLvgeJ6Krzu2dFhRWDrGHhraYXJAijyrv42O77sRfYQ==
+ b=liOZqOrRtS1M29AwHvi4jDmD6bQv2R88SGkiUrA8+rzc6BgdLFBw6iywYIaVsXlHrYWVY/xAZthA6RUjE5wGo6UhGj9GPkTShthpQ+CBIYnrrAEBkBjmmAt3WN50xOz5s2IBOi+ygw/kTq5SXFqjprO5D4p1MkxPVnzHxtRlcVyTKrwZkdrGuwN3xjj66yestQQ88XyMELZHFtz6BCBNLFFZwnWafHanI8W3IulpYY/SAKDyeJ/Ym+TT5PTe/uGJKgNHGRhBl9fLqpvduOqOy3MXzp4t0YLzwBLHz7fjevxpGHi8aXV5klfG7suZQalfZ+jK2kWduReUi2jLVXykiw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7hrVb3PyALppa35Mp314WGOwXAC46Q0no2eMj37zSFQ=;
- b=YSr4A5QS7nEC+E4JcYzSBGGuwg9L7zjGA2+8uuJNxfP2iNYDt7AiyFTTJIe9p1SjT2AUXFVnlHu9inoj75KMNy9AUXipqMNfgfZNFvA5BtHilPgd7t3UgRRH2f0jRqsmkiCTNbFevysN4xHhev/0XUkRjjTZ9CgfDhJxfivqndQrup3C0xMOWuL407IXHE+7HwRXMTV7p/nhuZ5FiUN+9NOmvbk+huOjNhaCxkoI8qjMJ07Ics3peUSt9U74CHAxtzGBablQOrslFjuPn6yMC10/ABkQbKsak+p2xJTpyN7F2lczHeJElS8XX6qLgJuxCUNELLzTo7uxIz74nOjp9w==
+ bh=ShakgZqUdgLD8H2KIC8zEkAo0irnCDQgAR+bR1EeEf4=;
+ b=PtZgueOThIbTdAiqOH0KPVJMeuLN8edYWFL1DE/XtmEfAEOFP+NAuJKhEq3IcqybyBWYyCBkVa7oh+zSbfl/aDJtTjx3bAJnjvEHEts/j3pkBAUvkXaaNoEpDovLo8pK27KNRP2BN0zOfDfPv52DblNTg1C5QW46fsHnAqv+qxFuQ6ivfUPA52r/e5obP+DdEvv8eYBKY5r0LkSPOTXhPLgQNnRGUlrFVxOLoJgEGJlzbL62/LZkVT5YteTkxd9B7w5hH8aFJeIUvehzCLGTwceUG/te+X6IbCbwI8mBIKHA57dhE1ImRRgR2jUWeL3+USR9LKR7jUgQDbhvS2ezeg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7hrVb3PyALppa35Mp314WGOwXAC46Q0no2eMj37zSFQ=;
- b=IDLOt/YV/132XRHqrI+mhvliIQC0uM2/7fe7nTD25UMrwXvytKHKWSM3+2seejdFCiHbwXp3LaHXDkhKQG67uUc7hEuHKLHRNnAI5PlG8KEt2YcFYA8OTSU/OO7P/dSn8ruZoMfebiYB/ELTkWaUbJXbsZWaYtiPqvISUm40IoA=
-Received: from PH7PR02CA0002.namprd02.prod.outlook.com (2603:10b6:510:33d::33)
- by DS0PR12MB8043.namprd12.prod.outlook.com (2603:10b6:8:14d::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
- 2026 07:14:29 +0000
-Received: from SJ1PEPF000037B4.namprd05.prod.outlook.com
- (2603:10b6:510:33d:cafe::35) by PH7PR02CA0002.outlook.office365.com
- (2603:10b6:510:33d::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
- Dec 2026 07:14:29 +0000
+ bh=ShakgZqUdgLD8H2KIC8zEkAo0irnCDQgAR+bR1EeEf4=;
+ b=whOP3q+G3ykYjLiTkUJRRvg098xn0ftxgwCH2bBPmB6YtvmO4BQ+NZxOTL75BH4Ihj39Uj3ITTBtwMk9n9Osmt4SquthERjqwwKHrLrlSfjYMSZTeuqCs+5zU71SC2xYX6z9DquJIhz+oogiPs+mcFR6jNLq2TrPwD7aFbtnCQE=
+Received: from SJ0PR03CA0108.namprd03.prod.outlook.com (2603:10b6:a03:333::23)
+ by PH7PR12MB8794.namprd12.prod.outlook.com (2603:10b6:510:27d::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Thu, 31 Dec
+ 2026 07:14:38 +0000
+Received: from SJ1PEPF000037B9.namprd05.prod.outlook.com
+ (2603:10b6:a03:333:cafe::67) by SJ0PR03CA0108.outlook.office365.com
+ (2603:10b6:a03:333::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 31 Dec 2026 07:14:38 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,21 +46,21 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- SJ1PEPF000037B4.mail.protection.outlook.com (10.167.244.196) with Microsoft
+ SJ1PEPF000037B9.mail.protection.outlook.com (10.167.244.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.8 via Frontend Transport; Thu, 31 Dec 2026 07:14:28 +0000
+ 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 07:14:36 +0000
 Received: from amd-03.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 31 Dec
- 2026 01:14:25 -0600
+ 2026 01:14:34 -0600
 From: YiPeng Chai <YiPeng.Chai@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
- <Stanley.Yang@amd.com>, Xiang Liu <xiang.liu@amd.com>, Tao Zhou
- <tao.zhou1@amd.com>
-Subject: [PATCH 27/46] drm/amd/ras: retire the full row for a SOC PA on v15
-Date: Thu, 31 Dec 2026 15:11:03 +0800
-Message-ID: <20261231071122.3105806-27-YiPeng.Chai@amd.com>
+ <Stanley.Yang@amd.com>, Tao Zhou <tao.zhou1@amd.com>, YiPeng Chai
+ <YiPeng.Chai@amd.com>
+Subject: [PATCH 31/46] drm/amd/ras: track hbm stack number
+Date: Thu, 31 Dec 2026 15:11:07 +0800
+Message-ID: <20261231071122.3105806-31-YiPeng.Chai@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
 References: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
@@ -73,29 +72,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B4:EE_|DS0PR12MB8043:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1ab7f7c3-096d-4440-ef5d-08df670db599
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B9:EE_|PH7PR12MB8794:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2b8cd5ba-8650-4e82-b1a3-08df670dba64
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|376014|1800799024|82310400026|23010399003|36860700016|11063799006|56012099006|3023799007|18002099003|22082099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: L1g+IlGjU16z7iD2jXidl+1eRiNCcmFiggIDYiN5Q7Q70m7Pr6yLHI8c8//OqAVvO/cDOLTv2bqLoKC/wDl868/pBpBC7VJ4wNuAVnmRyTH2xwLOyq1Nb6kIpHMgbrZTvnCpCB3SQCqh2F06KKXf2ABEuIumCcuKT7QE9t13psCAp+HjNMSoiyqo2jNuz18YMgkxM7CbY69vIWZj6yrGwm8ljtflfAgLbGatVstQUA4qkKW7rMi0f3W1IMGnxAAps+/nTw0LkuvzW0sI8J36TFCl7B51Nyqrfnqfk1B2Sf0WadxjuVq62b/bR0YvL+Yj9c1exS8+G6yNk0rJokApCCbYGVOTCJcrjwV5RNfdZp1HRsrGS+E5NuggHV4YibuskZyobOR0ckPmvx5kCiP8Uf1bDndIx5isVuL0FN44EnLSWAf5WOQtpwnWHgbAaQxQ/kn4VtNtbAEHMebYIWks1Imm17QAPqgc0pT7YodvwY9gwBqex3S6P9pYlPXYHw41egxUKHORo5C1PJQGBfQ7fBmwXzCu5gsCjTD7SqWTiyLQ0C3W0OHje09QLosWbPrDxtXjeHqJkWA4MuhH9S7WFZIczO6OD6LLQQA7GAEdTAdT1AO5Pjcnz1VFYVZQOOW5k54ZMUr8XQPEh3GnEW28Ivfe2x9iBspG6Jty696Lhc7Hu4PFfFiLqdDb45IMYaq0VglzMJVZg0aaZ7p5UBNJqw==
+ ARA:13230040|23010399003|36860700016|1800799024|376014|261223233116899003|82310400026|22082099003|18002099003|10067099003|261102123227099003|261022105027099003|261026140227099003|261021121427099003|261028144727099003|261009221227099003|261009220027099003|261009221727099003|261009223027099003|261009223327099003|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: lZg0NzBiDwao9qWHyFKL9WVpBfmBpxXH8QvVlcZG8ypluBbaFntLvoTYl65pXmbdXqNTdROQp03K0/oNUpSyvUn6BAMIsKb8dXWrxS1g+HMtnT1vDbHOWVA2K/ClJhjT56ZjplNbJwwFKDY56jRy5tx/X89hSyfebYrfD/kt7XFFTfSl0k4sz7IKkw2jkez4oCfKj+4ic2yGDdbIg36OCqaqxaE5ljSI9ZYDRv9M2HtGxXU0+wtBdU1D5TX+ln4E4Wh7N5+vvRgFWoVmqruKknl5B7NBC2KjguDah1m7zxdPFWt6CKnmR9fwvqduycIfWKZ3HTmchh3i1Sm7x+TmLUD/j9RIuqsW++wzMpQOl4LtrxINYzyXV4IiWVN7cy0oRcauPXC4KcySJOJ/VG+o0nSpBRQVUmw8M/gJJ+l9gwU0SbHXZLVh0VCbeBnLvk/BcwxTKW3ZwnY9gD7GgRBeuh7eA/SbjjyjF2MayLKFcWAuZXAMweu+hkV9s0cKBIpBbwh/gl1RxdjVcBUzqJjHvXT5RnH07IwtOwf4lvRtAVepKfMnzw14z91yUDO3dmpBz4FD3Xprp7SGoG1fBMAW0H/DXDtjfpkaeZEiKdrN+x1woGq1L5KTxGI7ndPOyRvCmiw/N17H5JH21CR5p0Lo5Tfz89MdAtAk6hHVbz4D9rP+DbPlziNRght5JQa+/KyMkqRwNpfjGRiWEMmGynIFRQ==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(261223233116899003)(376014)(1800799024)(82310400026)(23010399003)(36860700016)(11063799006)(56012099006)(3023799007)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);
+ SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(261223233116899003)(82310400026)(22082099003)(18002099003)(10067099003)(261102123227099003)(261022105027099003)(261026140227099003)(261021121427099003)(261028144727099003)(261009221227099003)(261009220027099003)(261009221727099003)(261009223027099003)(261009223327099003)(11063799006)(56012099006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: TZKbxAMiaZ6qJGORSRwzRgmzDhsQx8CcXjTjdG4OBnjJ1wMKddnQ01aOs2+SIIyG8Am2z20PwF+hLHojZcLXmO8ypbvc7kZDpOui8x5R/SLVhdp/t4BGC05AtT0KXmLFWEB6U3TkMOKfSLM2Zv1VGKzJYjHyWEiKCpQm93pBnDhyjpeGVfkg8y/374W6F3+DKUWLpQS9+AbkiYPCMMoSLPV4EZ8SWORCwtxAPI8SKuGRIjRYgdtjD5GaOrTbXzs4v0RFRncu4FSkn0yAuQSmjRcNuY/7RaTWu38+t1AKqz8An9Fjf2476Y9MRNupaZzQ15ejYdMkrGmoij9at8v4Io3UZI4QYXRmXpNoLP2EM6HV+MFbliFctf/d72gM3TXT+wM0+2+WeL5RYqp29dNiA4h5lujSmG2czQIg95dNdONkazNCAqN66Sv7QDduvFiT
+X-MS-Exchange-AntiSpam-MessageData-0: pxfPkJ7RV6LxGkQ44q+CmodXdQ7TzPlxlgv8GeltX271Lg1GFV7YY0mUBC3Q05N+ilUe5Ofycp7HXa+ATJEvYzwf4+xEOI/olJdfgVTK88eNCR4FiMP5LwSRdjM47whSyW1RzVRFUVEr3t+YUmXLV5NXEu51UwH3ZIV37HNop4zBHrbbtcdH35qOJcCFN73qa7HguNJ+qoHaFLrbAEzlf3tG0ys858U+6dkLGn7W6Z7RQlrLyOeoDLH/WJoQTDNaBhZsrwuTu2vo+a/tR2KuKzpS7J5fXAP3XqrnRCK1jswed+9E5bsLYtvNluwgvlTF8unBtydmi6zHm4fJimlpXSvA1zIezsbVuZiPNJjd0tBFjbPOu+0lLx4o6FjdFoO3W8HjGirQ9qcxNErYiLD/dGO88YWcZGUF67YWyHB+2wPscSvYenAaJIL7NJsiVv8i
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:14:28.8156 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1ab7f7c3-096d-4440-ef5d-08df670db599
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:14:36.8020 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b8cd5ba-8650-4e82-b1a3-08df670dba64
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B4.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B9.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8043
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8794
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,90 +112,108 @@ X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xiang Liu <xiang.liu@amd.com>
+From: Tao Zhou <tao.zhou1@amd.com>
 
-A record built from a bare SOC PA has no MA or channel, so v15 cannot
-look up the row cluster for it and only the single page is retired.
+Keep the HBM stack from QUERY_ADDRESS2 on the UMC record when filling
+from the TA address output. Track per-stack error counts in ras_umc so
+new records can be tallied by HBM stack. The field is host-only and is
+not written to EEPROM.
 
-When the v15 NPS conversion gets such a record, convert the PA to its
-MA and channel first, then query the row cluster from the MA, so the
-whole row is retired.
-
-Signed-off-by: Xiang Liu <xiang.liu@amd.com>
-Reviewed-by: Tao Zhou <tao.zhou1@amd.com>
+Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
+Reviewed-by: YiPeng Chai <YiPeng.Chai@amd.com>
 ---
- drivers/gpu/drm/amd/ras/core/ras_umc_v15_0.c | 51 ++++++++++++++++++++
- 1 file changed, 51 insertions(+)
+ drivers/gpu/drm/amd/ras/core/eeprom.h  |  1 +
+ drivers/gpu/drm/amd/ras/core/ras_umc.c | 24 ++++++++++++++++++++++++
+ drivers/gpu/drm/amd/ras/core/ras_umc.h |  8 ++++++++
+ 3 files changed, 33 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v15_0.c b/drivers/gpu/drm/amd/ras/core/ras_umc_v15_0.c
-index 97b96797ceec..265bbd1a221b 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc_v15_0.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v15_0.c
-@@ -104,6 +104,50 @@ static int umc_v15_0_bank_to_eeprom_record(struct ras_core_context *ras_core,
- 	return ret;
+diff --git a/drivers/gpu/drm/amd/ras/core/eeprom.h b/drivers/gpu/drm/amd/ras/core/eeprom.h
+index 9a932d5c4a86..45ffcaf687ea 100644
+--- a/drivers/gpu/drm/amd/ras/core/eeprom.h
++++ b/drivers/gpu/drm/amd/ras/core/eeprom.h
+@@ -148,6 +148,7 @@ struct eeprom_umc_record {
+ 	uint32_t cur_nps_bank;
+ 	uint32_t cur_nps;
+ 	uint64_t ipid;
++	uint32_t hbm_stack;
+ 	/* save bad page status */
+ 	uint32_t flags;
+ 	/*
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+index f57af921ca93..700949a664cf 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+@@ -972,6 +972,27 @@ void ras_umc_report_badpage_info(struct ras_core_context *ras_core)
+ 		ras_core_event_notify(ras_core, RAS_EVENT_ID__DEVICE_RMA, NULL);
  }
  
-+static int umc_v15_0_soc_pa_to_record(struct ras_core_context *ras_core,
-+				      u64 soc_pa,
-+				      struct eeprom_umc_record *record,
-+				      u32 nps)
++static void ras_umc_update_hbm_stack(struct ras_core_context *ras_core,
++				     const struct eeprom_umc_record *bps)
 +{
-+	struct ras_ta_addr_input addr_in;
-+	struct ras_ta_addr_output pa_out;
-+	struct device_system_info dev_info = {0};
-+	int ret;
++	struct ras_umc *ras_umc = &ras_core->ras_umc;
++	uint32_t hstk = bps->hbm_stack;
 +
-+	memset(&addr_in, 0, sizeof(addr_in));
-+	memset(&pa_out, 0, sizeof(pa_out));
-+	ras_core_get_device_system_info(ras_core, &dev_info);
++	if ((hstk >= UMC_HBM_STACK_MAX_NUM) ||
++	    (hstk == UMC_INV_HBM_STACK) ||
++	    !ras_psp_check_supported_cmd(ras_core, RAS_TA_CMD_ID__QUERY_ADDRESS2))
++		return;
 +
-+	addr_in.pa_in = soc_pa;
-+	addr_in.nps_in = nps;
-+	addr_in.nps_out = nps;
-+	addr_in.para.socket_id = dev_info.socket_id;
-+	addr_in.addr_type = RAS_TA_ADDR_PA;
-+	ret = ras_psp_query_address2(ras_core, &addr_in, &pa_out);
-+	if (ret)
-+		return ret;
++	ras_umc->hbm_stack_err_num[hstk]++;
 +
-+	/* A PA query returns no row cluster, so expand it from the MA. */
-+	memset(&addr_in, 0, sizeof(addr_in));
-+	addr_in.ma = pa_out.ma;
-+	addr_in.nps_out = nps;
-+	addr_in.para.ch_idx = pa_out.para.ch_idx;
-+	addr_in.para.node_inst = pa_out.para.node_inst;
-+	addr_in.para.socket_id = dev_info.socket_id;
-+	addr_in.addr_type = RAS_TA_ADDR_MA_CH_IDX;
-+	ret = ras_psp_query_address2(ras_core, &addr_in, record->addr_out);
-+	if (ret)
-+		return ret;
-+
-+	record->address = pa_out.ma;
-+	record->cur_nps = nps;
-+	record->cur_nps_pa_flip_mask = 0;
-+	record->cur_nps_retired_row_pfn =
-+		RAS_ADDR_TO_PFN(record->addr_out->pa_out);
-+
-+	return 0;
++	if (ras_umc->hbm_stack_err_num[hstk] >
++	    ras_umc->hbm_stack_err_max_num) {
++		ras_umc->bad_hbm_stack = hstk;
++		ras_umc->hbm_stack_err_max_num =
++			ras_umc->hbm_stack_err_num[hstk];
++	}
 +}
 +
- static int umc_v15_0_eeprom_record_to_nps_record(struct ras_core_context *ras_core,
- 		struct eeprom_umc_record *record, uint32_t nps)
+ int ras_umc_add_bad_pages(struct ras_core_context *ras_core,
+ 	struct eeprom_umc_record *bps, uint32_t bps_sz, uint32_t *valid_sz)
  {
-@@ -118,6 +162,13 @@ static int umc_v15_0_eeprom_record_to_nps_record(struct ras_core_context *ras_co
- 	if (!record || !record->addr_out || !record->addr_out->row_cluster)
- 		return -EINVAL;
+@@ -1062,6 +1083,8 @@ int ras_umc_add_bad_pages(struct ras_core_context *ras_core,
+ 		if (ret)
+ 			goto out;
  
-+	/* A record holding only a SOC PA has no MA or channel yet. */
-+	if (!record->cur_nps && !record->address && !record->ipid &&
-+	    record->cur_nps_retired_row_pfn)
-+		return umc_v15_0_soc_pa_to_record(ras_core,
-+				RAS_PFN_TO_ADDR(record->cur_nps_retired_row_pfn),
-+				record, nps);
++		ras_umc_update_hbm_stack(ras_core, &bps[i]);
 +
- 	memset(&addr_in, 0, sizeof(addr_in));
- 	ras_core_get_device_system_info(ras_core, &dev_info);
+ 		if (attached)
+ 			bps[i].addr_out = NULL;
+ 		c++;
+@@ -1366,6 +1389,7 @@ int ras_umc_fill_eeprom_record2(struct ras_core_context *ras_core,
+ 	err_rec->cur_nps_pa_flip_mask = 0;
+ 	err_rec->cur_nps_bank = addr_out->para.ma_bank;
+ 	err_rec->cur_nps = addr_out->nps_out;
++	err_rec->hbm_stack = addr_out->para.hbm_stack;
  
+ 	return 0;
+ }
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.h b/drivers/gpu/drm/amd/ras/core/ras_umc.h
+index 674501cac163..bd34d3580a0b 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc.h
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc.h
+@@ -48,6 +48,11 @@
+ #define UMC_INV_MEM_PFN  (0xFFFFFFFFFFFFFFFF)
+ /* invalid node instance value */
+ #define UMC_INV_AID_NODE 0xffff
++/* UMC_INV_HBM_STACK means the stack calc is unspported on this ASIC */
++#define UMC_INV_HBM_STACK U32_MAX
++/* Maximum HBM stack count across supported ASICs */
++#define UMC_HBM_STACK_MAX_NUM  12
++#define UMC_HBM_STACK_ERR_THRESHOLD 2
+ 
+ /*
+  * a flag to indicate v2 format channel index stored in eeprom
+@@ -193,6 +198,9 @@ struct ras_umc {
+ 	u64 last_channel_bitmap;
+ 
+ 	u32 max_pages_per_row;
++	u32 hbm_stack_err_num[UMC_HBM_STACK_MAX_NUM];
++	u32 bad_hbm_stack;
++	u32 hbm_stack_err_max_num;
+ };
+ 
+ /*
 -- 
 2.43.0
 
