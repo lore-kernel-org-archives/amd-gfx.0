@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDFF606A31F
-	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 07:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12401606A31F
+	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 07:14:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1jNeE/bY
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qE9IHijD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 445C610F28F;
-	Thu, 31 Dec 2026 07:14:14 +0000 (UTC)
-Received: from DM1PR04CU001.outbound.protection.outlook.com
- (mail-centralusazon11010049.outbound.protection.outlook.com [52.101.61.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B4FDF10F28D
- for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:14:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A422B10F29F;
+	Thu, 31 Dec 2026 07:14:25 +0000 (UTC)
+Received: from PH0PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11011039.outbound.protection.outlook.com [40.107.208.39])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DB30910F29A
+ for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:14:14 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SLy6HdFkX1mXJ7cDvT2lcTg5Ng7ogrm3+6QapQ7wkhd99c2o/VylkF6y5pUxmDyxRHRb75HVBMhkdFRsOPUypD9I3M+yV8J+5jS2DrVOOD5BKXKeiAAPNu+oPi4h4Q95QmlLvruZEjLfrLSj2kfEU6kqF7CGOwmDOx8vW7PN+IGp+Yw3tehJfe6Z2q3iRkeSWuVZnLKq4+wXr5Sd/8fgBixiZ6kjsrLJCavIyp+mmyTckwWRoZng1w2QPyNH5KK8FweG7SKtJod/xXBSB6tMN5UuHa3jtQ6wy2ZAaPFHSGXCfkFlPd6icW6fIdhoO6RrRCbiCcRekHVvtLzn1EaABw==
+ b=i9pmOa1VP8ATjiq/xBjBi/q9ByPQHSLiyz4ioJ45ihk6MsF8v9lw/1dSVlS8Ljy9XtRcEctkg2mWT26z84+YT8/y5UtU0+R1dSjDXOG43aMwYa7KyHlJzHI1BKeYtUAeg+j7P0oJG6kVtzR2KBhMdYeVauAUmW4OatkcEHnigAVtEOXF6UnT4Dwg9Lopbj6xJVmeVnj9NvnIFA7XQ2UIV5M9kPwrpQr0/eC8rfu7cOAjQIKV6xEijtxGROAiGI5rDpB3Fevu66wM8v+E0UbthGzUimKnR9j0i68U55pQClkIbwtHOPvdUpNBouP2UEnGOKF43VepebGw5O35Ca3SEQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7U5W0Szfz/aC5n1h/WueOQRlnHfWWk6XeepKZcrpcsk=;
- b=nB07RP46pfBdgV2tq9lriz61m14N2CUALpEzoMkPaE12KJHpf0SIKwoOwS1ourJinG+0u2OlTx7mv0s6dG+glueID3j/thd/+NzBZ2CKFLU1Up5KyDP+b7IJOt8KnIjdkUio9iihmFKS0+7XJGfs4SUx50XzeV+0goKpjh9VLVsdXcHqekxTbv/w++NKp+UCe2N1kWqcqSZeGn4fzgGOGbEizo+H7ewyWt1goiTJnDnXaf4NpyO3U0i7TzbXG7WqxFv98SW4zNcTJFlRTWLrplsmkt86yqZWPdO9vkiq2uBiC12zq9+A1Y1QFCSH3HJCS/amH7/n34sb6zsnxLMZxg==
+ bh=wsyyQh4B8tRtQhmJ93CgZitiv6dSSFG7lgqnJ0z9BUk=;
+ b=Rh1VKSbBevD2GeTXLbI6ZlFf7WA5qQHVUWhgOPONZNAQi06P+CF/plQWA+y3B6rnAvVgnbFamjQaxGt8+yxRsUiHnYBlz0yVCclmKv1Of1umNePb+2kS5EAO2/lxjOFVpslRNnYKztaqhVns9QxA2KIXMeAONJR48pEIdUOlep7xGZ2ryhDKzuUMRymEDjcegt7moop8KwMbpKyMjcsIYrSOeJNJ4G9QbpoHnK19/0lLBivLA15GK+55/GlI54HGwBMOsbgqKVnR1SyeGoympVi9qGXEgI31wcxbmU2j03yUK6tHfz+NhgDGe1aPU1Xy8ojIQ+/XCdtdoF+HnRo4qA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7U5W0Szfz/aC5n1h/WueOQRlnHfWWk6XeepKZcrpcsk=;
- b=1jNeE/bYvzs9aaijSZY5KzGzESXkwk31WnXTnj6wgkaoVe5MDDborPxcPp8WRvLPN3fEspOMImXFgJeGFjvfJaL9v5wq/sP6UxsZBKjCCX9uWqRvIhHwmjhx1bXwd4oYff3gTODO4/MjNgOvjAgtw9d7fSm7+2Hnm2SVMuBFiDs=
-Received: from PH8P223CA0014.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:2db::33)
- by MW4PR12MB5627.namprd12.prod.outlook.com (2603:10b6:303:16a::8)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Thu, 31 Dec
- 2026 07:14:02 +0000
+ bh=wsyyQh4B8tRtQhmJ93CgZitiv6dSSFG7lgqnJ0z9BUk=;
+ b=qE9IHijDgU/DOyZuT1llAwD+6OnFI5uCkOzscknX5zZipWxyHo3NpAGHDB+qkuiMSWT8y8nnKOZE02UxnoD6E3B9Zueg9T92KytUwE+i3Lkl5KkwPzi/nbsCadT6IbpN9w+INECYxaVy6aZd9ezxnvJGlu6lX3+UsollqGSdwOQ=
+Received: from PH8P223CA0015.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:2db::34)
+ by DM4PR12MB6615.namprd12.prod.outlook.com (2603:10b6:8:8d::9) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.9; Thu, 31 Dec 2026 07:14:04 +0000
 Received: from CY4PEPF000392DD.namprd03.prod.outlook.com
- (2603:10b6:510:2db:cafe::15) by PH8P223CA0014.outlook.office365.com
- (2603:10b6:510:2db::33) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:510:2db:cafe::4c) by PH8P223CA0015.outlook.office365.com
+ (2603:10b6:510:2db::34) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
- Dec 2026 07:14:02 +0000
+ Dec 2026 07:14:04 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,19 +48,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb10.amd.com (165.204.84.17) by
  CY4PEPF000392DD.mail.protection.outlook.com (10.167.247.123) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 07:14:01 +0000
+ 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 07:14:04 +0000
 Received: from amd-03.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 31 Dec
- 2026 01:13:55 -0600
+ 2026 01:14:00 -0600
 From: YiPeng Chai <YiPeng.Chai@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
  <Stanley.Yang@amd.com>, Tao Zhou <tao.zhou1@amd.com>, YiPeng Chai
  <YiPeng.Chai@amd.com>
-Subject: [PATCH 13/46] drm/amd/ras: encapsulate UMC flip and cluster helpers
-Date: Thu, 31 Dec 2026 15:10:49 +0800
-Message-ID: <20261231071122.3105806-13-YiPeng.Chai@amd.com>
+Subject: [PATCH 15/46] drm/amd/ras: set flags for page reserved in early init
+ stage
+Date: Thu, 31 Dec 2026 15:10:51 +0800
+Message-ID: <20261231071122.3105806-15-YiPeng.Chai@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
 References: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
@@ -72,29 +73,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392DD:EE_|MW4PR12MB5627:EE_
-X-MS-Office365-Filtering-Correlation-Id: fceed17f-0c50-4385-fefb-08df670da59f
+X-MS-TrafficTypeDiagnostic: CY4PEPF000392DD:EE_|DM4PR12MB6615:EE_
+X-MS-Office365-Filtering-Correlation-Id: bf80d70c-ff72-4692-d193-08df670da6dc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|36860700016|23010399003|1800799024|82310400026|376014|18002099003|22082099003|10067099003|261026140227099003|261021121427099003|261102123227099003|261009223027099003|261022105027099003|261028144727099003|261021123027099003|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: yYSIRDrpI0YNAf9fLGSmeezQTXf+hnJA6cudngzuAVb2oaDyvP+xMwgmdiSLvYRczrwsoMIN7zANnszOohoOyuXHJ5wkdgJq/FaOxCEm85C/A6Or+MWDRySyrZqocDUJg0WpAmLb02WCnMlAgSAGbcZnJjllN6dkJB829h/9vfgF30CTmtYTHVBIeTY90zk7iDEJHW2xPumw4H+WgkFJ6mgUEin6HojUE47oz7LH+7Ai5nZPZudIA0z0Buoez49kJvoBJj3leCXq2lC1/TKEqDhvuxle67iMAlCAL+NYmFVDWbZI7sIqn8PSvU2Qs+fEd3IRIHfKXM8g8uVoQD/cHVzTYM3mzOBCJEanVlOSPEecWmlmE+VWq4TNFkQS59lXDrKGBwnepyWXAQz9ohCEJhX4Dz2DBfFHcmMFh7hmYJzhcbfqG/bsQXqoRV/uM5iKWmQ1NqiZ2qPxZePI1LP6XNaL6kCnX/WPrGpVwGH/Yl5P66rKikoFW+HbsnXS7gzux6mXv/4UNsqIEQdIAHCt5QIKUPBeesM+32STPN7u7Xfe0O8tJG3t3KpiObdnPJZS8XFfqsW8xxlXp/wU1E1iJx9jH9r8yBdpgTIE44PBAuS1UIKvzD5SfcwyuQTO4AD1LilGIMO28Id4i8XdybyINKPbLhKvdoM3lou0MPJHy45gbRC6Q2r7lr8yzsJdweVaJFZW3iXbl9hChZ7gb5NOGA==
+ ARA:13230040|261223233116899003|82310400026|36860700016|376014|23010399003|1800799024|11063799006|56012099006|3023799007|18002099003|22082099003|261028144727099003|261009223027099003|261021121427099003|261021123027099003|261022105027099003|261102123227099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: fSVKYJUAJCopBMr3cChfQq75GQAmQzEH8s2FiJXKBxzWvKh4HHw96sCE6NmJSuUaxlR4vg3QJDIl4xWVelY9zAhBvnhmmHXDSAgp4Ej/we+2gBEOv3LNBptjusJcp08dEPv8cwQx8h1gXrgg7zhOjutjNo4ZMcC1rnPTIsx5ISViLDBXNTKWgz8lSbeWzuQc3VlIrce/XPZKNzZvrxCUOGSeEy1xILPHvZ4Bzo0PvlPQqBk3enMYJPrvf1+OgnazSrZD0UuerIa3BjcU2ZISy24DF40fjTecgsB0lmmmkz9xKb4G/gRPCK4umhTdgMo+LfZuEZckF/eVORSuj7gRuLT4ajZb6X5HqPl1mBg8AMcD8nkStzzFz7NPJUdtJzZ8Movx+WxSngcp2uhDvYVQweUTkoRsUorQ3XRbi55/jsiBShiFGZDzV6KGTZY3M8UCmaKnVZGy8SB1YAtm34qWoQuGPRf0HFcN9fKjU48DAfWuKww0zH4D9+cZ0/OUDWwb/MxljhK+wu3+gXMT6hPMKR11EStd4uJzVtzEAKdpXTY30o0KJSF4AWqLiOwOvH+z9vvvWxpzF6zIOElDkrtoBWzhlBW2pwxbULc0LE5J+Sj2qr5UhbuZvGae/JtmJgakLiOvVzD9v27sN6jWnbf6/DHCDEB90RMxnLJwEC3LOPgiwL9aDIr3Cxft+yNEeRvNeIudx9laBe9WYoc9lHdJrw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(261223233116899003)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(18002099003)(22082099003)(10067099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022105027099003)(261028144727099003)(261021123027099003)(11063799006)(56012099006)(3023799007);
+ SFS:(13230040)(261223233116899003)(82310400026)(36860700016)(376014)(23010399003)(1800799024)(11063799006)(56012099006)(3023799007)(18002099003)(22082099003)(261028144727099003)(261009223027099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102123227099003)(261026140227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: esyNSRjbzPGkG6603GvZ8cAiAXtclDHdaz0cFCrMeYyCSbKcdEvQe8LqJpzIbviqNqBB4UfsEoKh2KO4vZqxQeYg3Uj9AYSMPfbMIE7iGY1mn41mDDUxDdJWb/r6Hh/cPIVfrKpv9JXN/zx0povssbyfglnRuhrjBLKd+RrNHtKHSbO7FKX2qvOrFxZqbArvr9fCMrE909sMj7Y71lsadsF9wRHK4AznMTFsjFthgPRvnTucWQ7cKJhlNRbiluO4AH1icYj0As7WBR1y9ar2kHyRYZxIej1/+ew01ZTNxEzM2xDIg4y3LdXh6Oy9qZeILsgrlwCFHV8exkWkkLCfnc19ZPWYGCSdATCn665+PzWpfYhv3QYF3BqoFwXhCFA0azENoy1v7iD7oO0jN2liixeCo4g/PS6gONLzQMhYJgVWKSBdYQR8seWOJxLjLGG4
+X-MS-Exchange-AntiSpam-MessageData-0: XNQitC5GQkTC+vVi0K58ftyC5sd8jX6KBsd7CLF1qF7KsX7xTIS12u/aU8k94WJKzFzXX9ztrCiBF79chepcjAOfsT1ZrJiWbmpXNaaG5LTqSg4oXNZKUlbkBV0/6kJxVnDBEBMY1rrHItjm2hJMm6PETQ5nkNDnPB+eR3dcAl19iVQeErtRIKNEIbCk3QPTJnKDuAGK24dnJ4ODsH7MGMRJIlYEuoa5lj+qDEHn3pelVfy13thJNuTuOWWyBFCNH9sZaKwd/ihxBEMaeZqbAoQezhHfMcom88DQIIvAj1dWP6iojbpWh10ZPVIBn/YtSgK+YgdnbVTRC8cYADj4vD/dAtueLyXoLrOR0BL0Vd50dcNfqy4hT1taHTLjc5JhjHLuVbepEs+PtxfRBPx2ag24uHB8x4PGDcJm6oiHnZLGbVnutQ97TTjqKxdVa3B6
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:14:01.9977 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fceed17f-0c50-4385-fefb-08df670da59f
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:14:04.1002 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: bf80d70c-ff72-4692-d193-08df670da6dc
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: CY4PEPF000392DD.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5627
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6615
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,403 +115,103 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Tao Zhou <tao.zhou1@amd.com>
 
-The flip-mask path and the TA cluster path each get their own helper
-for page expansion, retirement checks, and page logging. The callers
-only choose which path to use.
+No need to check this type of page from vram manager, since they are
+allocated directly instead of reserved.
 
 Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
 Reviewed-by: YiPeng Chai <YiPeng.Chai@amd.com>
 ---
- drivers/gpu/drm/amd/ras/core/ras_umc.c | 310 ++++++++++++++-----------
- 1 file changed, 172 insertions(+), 138 deletions(-)
+ drivers/gpu/drm/amd/ras/core/cmd.c     |  1 +
+ drivers/gpu/drm/amd/ras/core/cmd.h     |  4 +++-
+ drivers/gpu/drm/amd/ras/core/eeprom.h  |  9 +++++++++
+ drivers/gpu/drm/amd/ras/core/ras_umc.c | 10 +++++++++-
+ 4 files changed, 22 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/ras/core/cmd.c b/drivers/gpu/drm/amd/ras/core/cmd.c
+index 9f874800f38d..5cd2bccd4f8a 100644
+--- a/drivers/gpu/drm/amd/ras/core/cmd.c
++++ b/drivers/gpu/drm/amd/ras/core/cmd.c
+@@ -66,6 +66,7 @@ static void ras_cmd_update_bad_page_info(struct ras_cmd_bad_page_record *ras_cmd
+ 	ras_cmd_record->mcumc_id = record->mcumc_id;
+ 	ras_cmd_record->address = record->address;
+ 	ras_cmd_record->bank = record->bank;
++	ras_cmd_record->flags = record->flags;
+ 	ras_cmd_record->valid = 1;
+ }
+ 
+diff --git a/drivers/gpu/drm/amd/ras/core/cmd.h b/drivers/gpu/drm/amd/ras/core/cmd.h
+index d3f5ec3c8e5c..6e8d0f022770 100644
+--- a/drivers/gpu/drm/amd/ras/core/cmd.h
++++ b/drivers/gpu/drm/amd/ras/core/cmd.h
+@@ -245,7 +245,9 @@ struct ras_cmd_bad_page_record {
+ 	unsigned char mcumc_id;
+ 
+ 	unsigned char valid;
+-	unsigned char reserved[8];
++	/* save bad page status */
++	uint32_t flags;
++	unsigned char reserved[4];
+ };
+ 
+ struct ras_cmd_bad_pages_info_req {
+diff --git a/drivers/gpu/drm/amd/ras/core/eeprom.h b/drivers/gpu/drm/amd/ras/core/eeprom.h
+index 9d9147937e05..9a932d5c4a86 100644
+--- a/drivers/gpu/drm/amd/ras/core/eeprom.h
++++ b/drivers/gpu/drm/amd/ras/core/eeprom.h
+@@ -61,6 +61,13 @@ enum ras_eeprom_err_type {
+ 	RAS_EEPROM_ERR_COUNT,
+ };
+ 
++enum ras_eeprom_bad_page_reservation {
++	RAS_EEPROM_BAD_PAGE_RESERVED,
++	RAS_EEPROM_BAD_PAGE_PENDING,
++	RAS_EEPROM_BAD_PAGE_FAULT,
++	RAS_EEPROM_BAD_PAGE_EARLY_RESERVED,
++};
++
+ struct ras_eeprom_ip_func {
+ 	int (*init)(struct ras_core_context *ras_core, struct ras_eeprom_param *param);
+ 	int (*fini)(struct ras_core_context *ras_core);
+@@ -141,6 +148,8 @@ struct eeprom_umc_record {
+ 	uint32_t cur_nps_bank;
+ 	uint32_t cur_nps;
+ 	uint64_t ipid;
++	/* save bad page status */
++	uint32_t flags;
+ 	/*
+ 	 * Host-only TA address output for this conversion. Not saved to
+ 	 * EEPROM. Cleared on copies stored in the radix tree or rom/ram.
 diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-index f0fe775c775d..eaba512cbac1 100644
+index eaba512cbac1..2af8db57af78 100644
 --- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
 +++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-@@ -268,8 +268,10 @@ int ras_umc_free_row_pages(struct ras_core_context *ras_core,
- 	return 0;
- }
- 
--static int ras_umc_expand_row_pages(struct ras_core_context *ras_core,
--	struct eeprom_umc_record *record, uint64_t *page_pfns, uint32_t nr_page_pfns)
-+/* Legacy path: the driver derives the row from the PA flip mask. */
-+static int ras_umc_expand_flip_pages(struct ras_core_context *ras_core,
-+	struct eeprom_umc_record *record, uint64_t *page_pfns,
-+	uint32_t nr_page_pfns)
+@@ -396,17 +396,25 @@ static void ras_umc_reserve_row_pages(struct ras_core_context *ras_core,
+ 	struct eeprom_umc_record *record, uint64_t *pages, uint32_t nr_pages)
  {
- 	uint64_t retired_addr = RAS_PFN_TO_ADDR(record->cur_nps_retired_row_pfn);
- 	uint64_t flip_mask = record->cur_nps_pa_flip_mask;
-@@ -277,53 +279,70 @@ static int ras_umc_expand_row_pages(struct ras_core_context *ras_core,
- 	uint64_t row_pa, addr;
- 	uint32_t count = 0;
+ 	struct ras_umc *ras_umc = &ras_core->ras_umc;
++	bool is_early_init;
+ 	int i;
  
--	if (!page_pfns || !nr_page_pfns)
-+	if (!retired_addr)
- 		return -ENOEXEC;
+ 	if (!pages || !nr_pages ||
+ 		(nr_pages > ras_umc->max_pages_per_row))
+ 		return;
  
--	/* Legacy path: the driver derives the row from the PA flip mask. */
--	if (flip_mask) {
--		if (!retired_addr)
--			return -ENOEXEC;
-+	row_pa = retired_addr & ~(flip_mask);
- 
--		row_pa = retired_addr & ~(flip_mask);
-+	if ((count < nr_page_pfns) &&
-+	    !ras_core_check_address_sanity(ras_core, row_pa))
-+		page_pfns[count++] = RAS_ADDR_TO_PFN(row_pa);
- 
--		if ((count < nr_page_pfns) &&
--		    !ras_core_check_address_sanity(ras_core, row_pa))
--			page_pfns[count++] = RAS_ADDR_TO_PFN(row_pa);
-+	subset = flip_mask;
-+	while (subset) {
-+		addr = row_pa ^ subset;
- 
--		subset = flip_mask;
--		while (subset) {
--			addr = row_pa ^ subset;
-+		if (count >= nr_page_pfns)
-+			break;
- 
--			if (count >= nr_page_pfns)
--				break;
-+		if (!ras_core_check_address_sanity(ras_core, addr))
-+			page_pfns[count++] = RAS_ADDR_TO_PFN(addr);
- 
--			if (!ras_core_check_address_sanity(ras_core, addr))
--				page_pfns[count++] = RAS_ADDR_TO_PFN(addr);
-+		subset = (subset - 1) & flip_mask;
-+	}
- 
--			subset = (subset - 1) & flip_mask;
--		}
--	} else {
--		struct ras_ta_addr_output *addr_out = record->addr_out;
--		uint32_t i, nr = nr_page_pfns;
-+	return count;
-+}
++	is_early_init = ras_core_in_early_init(ras_core);
+ 	/* Reserve memory */
+ 	for (i = 0; i < nr_pages; i++)
+-		ras_core_event_notify(ras_core, ras_core_in_early_init(ras_core) ?
++		ras_core_event_notify(ras_core, is_early_init ?
+ 			RAS_EVENT_ID__EARLY_INIT_RESERVE_PAGE : RAS_EVENT_ID__RESERVE_BAD_PAGE,
+ 			&pages[i]);
 +
-+/* Pages come from the TA row cluster on this record. */
-+static int ras_umc_expand_cluster_pages(struct ras_core_context *ras_core,
-+	struct eeprom_umc_record *record, uint64_t *page_pfns,
-+	uint32_t nr_page_pfns)
-+{
-+	struct ras_ta_addr_output *addr_out = record->addr_out;
-+	uint64_t addr;
-+	uint32_t i, count = 0;
-+	uint32_t nr = nr_page_pfns;
- 
--		/* Pages come from the TA row cluster on this record. */
--		if (!addr_out || !addr_out->row_cluster)
--			return -EINVAL;
-+	if (!addr_out || !addr_out->row_cluster)
-+		return -EINVAL;
- 
--		nr = min3(nr, ras_core->ras_umc.max_pages_per_row,
--			  addr_out->cluster_para.actual_pgnum);
-+	nr = min3(nr, ras_core->ras_umc.max_pages_per_row,
-+		  addr_out->cluster_para.actual_pgnum);
- 
--		for (i = 0; i < nr; i++) {
--			addr = addr_out->row_cluster[i].pa;
--			if (!ras_core_check_address_sanity(ras_core, addr))
--				page_pfns[count++] = RAS_ADDR_TO_PFN(addr);
--		}
-+	for (i = 0; i < nr; i++) {
-+		addr = addr_out->row_cluster[i].pa;
-+		if (!ras_core_check_address_sanity(ras_core, addr))
-+			page_pfns[count++] = RAS_ADDR_TO_PFN(addr);
- 	}
- 
- 	return count;
++	/* rma status will be set if RAS_EVENT_ID__EARLY_INIT_RESERVE_PAGE
++	 * fails, so we set EARLY_RESERVED unconditionally.
++	 */
++	if (is_early_init)
++		record->flags = RAS_EEPROM_BAD_PAGE_EARLY_RESERVED;
  }
  
-+static int ras_umc_expand_row_pages(struct ras_core_context *ras_core,
-+	struct eeprom_umc_record *record, uint64_t *page_pfns, uint32_t nr_page_pfns)
-+{
-+	if (!page_pfns || !nr_page_pfns)
-+		return -ENOEXEC;
-+
-+	if (record->cur_nps_pa_flip_mask)
-+		return ras_umc_expand_flip_pages(ras_core, record, page_pfns,
-+						 nr_page_pfns);
-+
-+	return ras_umc_expand_cluster_pages(ras_core, record, page_pfns,
-+					    nr_page_pfns);
-+}
-+
- int ras_umc_convert_record_to_row_pages(struct ras_core_context *ras_core,
- 	struct eeprom_umc_record *record, uint64_t *page_pfns, uint32_t nr_page_pfns)
- {
-@@ -677,10 +696,40 @@ static bool ras_umc_check_logged_record(struct ras_core_context *ras_core,
- 	return res ? true : false;
- }
- 
--static bool ras_umc_check_retired_record(struct ras_core_context *ras_core,
-+/* An empty cluster is not a retired row. */
-+static bool ras_umc_check_retired_cluster(struct ras_core_context *ras_core,
- 				struct eeprom_umc_record *record)
- {
- 	struct ras_ta_addr_output *addr_out = record->addr_out;
-+	uint64_t saved_pfn;
-+	uint32_t i, nr;
-+	bool retired = true;
-+
-+	if (!addr_out || !addr_out->row_cluster ||
-+	    !addr_out->cluster_para.actual_pgnum)
-+		return false;
-+
-+	nr = min_t(uint32_t,
-+		   addr_out->cluster_para.actual_pgnum,
-+		   ras_core->ras_umc.max_pages_per_row);
-+
-+	saved_pfn = record->cur_nps_retired_row_pfn;
-+	for (i = 0; i < nr; i++) {
-+		record->cur_nps_retired_row_pfn =
-+			RAS_ADDR_TO_PFN(addr_out->row_cluster[i].pa);
-+		if (!ras_umc_check_logged_record(ras_core, record)) {
-+			retired = false;
-+			break;
-+		}
-+	}
-+	record->cur_nps_retired_row_pfn = saved_pfn;
-+
-+	return retired;
-+}
-+
-+static bool ras_umc_check_retired_record(struct ras_core_context *ras_core,
-+				struct eeprom_umc_record *record)
-+{
- 	uint32_t nps;
- 	int ret;
- 
-@@ -692,37 +741,10 @@ static bool ras_umc_check_retired_record(struct ras_core_context *ras_core,
- 		return true;
- 	}
- 
--	if (record->cur_nps_pa_flip_mask) {
--		if (ras_umc_check_logged_record(ras_core, record))
--			return true;
--	} else {
--		uint64_t saved_pfn;
--		uint32_t i, nr;
--		bool retired = true;
--
--		/* An empty cluster is not a retired row. */
--		if (!addr_out || !addr_out->row_cluster ||
--		    !addr_out->cluster_para.actual_pgnum)
--			return false;
--
--		nr = min_t(uint32_t,
--			   addr_out->cluster_para.actual_pgnum,
--			   ras_core->ras_umc.max_pages_per_row);
-+	if (record->cur_nps_pa_flip_mask)
-+		return ras_umc_check_logged_record(ras_core, record);
- 
--		saved_pfn = record->cur_nps_retired_row_pfn;
--		for (i = 0; i < nr; i++) {
--			record->cur_nps_retired_row_pfn =
--				RAS_ADDR_TO_PFN(addr_out->row_cluster[i].pa);
--			if (!ras_umc_check_logged_record(ras_core, record)) {
--				retired = false;
--				break;
--			}
--		}
--		record->cur_nps_retired_row_pfn = saved_pfn;
--		return retired;
--	}
--
--	return false;
-+	return ras_umc_check_retired_cluster(ras_core, record);
- }
- 
- static void ras_umc_copy_record(struct eeprom_umc_record *dst,
-@@ -733,98 +755,110 @@ static void ras_umc_copy_record(struct eeprom_umc_record *dst,
- 	dst->addr_out = NULL;
- }
- 
--static int ras_umc_log_record(struct ras_core_context *ras_core,
--				struct eeprom_umc_record *record,
--				uint64_t *page_pfns, uint32_t nr_page_pfns)
-+static int ras_umc_log_flip_record(struct ras_core_context *ras_core,
-+				struct eeprom_umc_record *record)
- {
- 	struct eeprom_umc_record *rec;
- 	int ret;
- 
--	if (!record || !page_pfns || !nr_page_pfns)
--		return -EINVAL;
--
--	if (record->cur_nps_pa_flip_mask) {
--		rec = kzalloc_obj(*rec);
--		if (!rec)
--			return -ENOMEM;
-+	rec = kzalloc_obj(*rec);
-+	if (!rec)
-+		return -ENOMEM;
- 
--		ras_umc_copy_record(rec, record);
-+	ras_umc_copy_record(rec, record);
- 
--		ret = ras_umc_log_ecc(ras_core, rec->cur_nps_retired_row_pfn, rec);
--		if (ret)
--			kfree(rec);
-+	ret = ras_umc_log_ecc(ras_core, rec->cur_nps_retired_row_pfn, rec);
-+	if (ret)
-+		kfree(rec);
- 
--		return ret;
--	}
-+	return ret;
-+}
- 
--	/*
--	 * Allocate every page record before inserting any of them.
--	 * The retirement check skips a cluster only when every PFN is
--	 * already logged, so a mixed cluster reaches this loop. An
--	 * existing PFN stays logged and the missing pages are retired.
--	 * A later failure removes only the pages inserted by this call.
--	 */
--	{
--		struct ras_umc *ras_umc = &ras_core->ras_umc;
--		struct eeprom_umc_record **recs;
--		uint32_t i;
-+/*
-+ * Allocate every page record before inserting any of them.
-+ * The retirement check skips a cluster only when every PFN is
-+ * already logged, so a mixed cluster reaches this loop. An
-+ * existing PFN stays logged and the missing pages are retired.
-+ * A later failure removes only the pages inserted by this call.
-+ */
-+static int ras_umc_log_cluster_pages(struct ras_core_context *ras_core,
-+	struct eeprom_umc_record *record, uint64_t *page_pfns,
-+	uint32_t nr_page_pfns)
-+{
-+	struct ras_umc *ras_umc = &ras_core->ras_umc;
-+	struct eeprom_umc_record **recs;
-+	uint32_t i;
-+	int ret;
- 
--		recs = kcalloc(nr_page_pfns, sizeof(*recs), GFP_KERNEL);
--		if (!recs)
--			return -ENOMEM;
-+	recs = kcalloc(nr_page_pfns, sizeof(*recs), GFP_KERNEL);
-+	if (!recs)
-+		return -ENOMEM;
- 
--		for (i = 0; i < nr_page_pfns; i++) {
--			recs[i] = kzalloc_obj(*recs[i]);
--			if (!recs[i]) {
--				ret = -ENOMEM;
--				goto free_unlogged;
--			}
--			ras_umc_copy_record(recs[i], record);
--			recs[i]->cur_nps_retired_row_pfn = page_pfns[i];
-+	for (i = 0; i < nr_page_pfns; i++) {
-+		recs[i] = kzalloc_obj(*recs[i]);
-+		if (!recs[i]) {
-+			ret = -ENOMEM;
-+			goto free_unlogged;
- 		}
-+		ras_umc_copy_record(recs[i], record);
-+		recs[i]->cur_nps_retired_row_pfn = page_pfns[i];
-+	}
- 
--		ret = 0;
--		for (i = 0; i < nr_page_pfns; i++) {
--			ret = ras_umc_log_ecc(ras_core,
--				recs[i]->cur_nps_retired_row_pfn, recs[i]);
--			if (ret == -EEXIST) {
--				kfree(recs[i]);
--				recs[i] = NULL;
--				ret = 0;
--				continue;
--			}
--			if (ret)
--				break;
-+	ret = 0;
-+	for (i = 0; i < nr_page_pfns; i++) {
-+		ret = ras_umc_log_ecc(ras_core,
-+			recs[i]->cur_nps_retired_row_pfn, recs[i]);
-+		if (ret == -EEXIST) {
-+			kfree(recs[i]);
-+			recs[i] = NULL;
-+			ret = 0;
-+			continue;
- 		}
-+		if (ret)
-+			break;
-+	}
- 
--		if (ret) {
--			void *slot;
--			uint32_t j;
-+	if (ret) {
-+		void *slot;
-+		uint32_t j;
-+
-+		kfree(recs[i]);
-+		recs[i] = NULL;
-+		for (j = i + 1; j < nr_page_pfns; j++)
-+			kfree(recs[j]);
-+		for (j = 0; j < i; j++) {
-+			if (!recs[j])
-+				continue;
- 
--			kfree(recs[i]);
--			recs[i] = NULL;
--			for (j = i + 1; j < nr_page_pfns; j++)
--				kfree(recs[j]);
--			for (j = 0; j < i; j++) {
--				if (!recs[j])
--					continue;
--
--				mutex_lock(&ras_umc->tree_lock);
--				slot = radix_tree_delete(&ras_umc->root,
--					recs[j]->cur_nps_retired_row_pfn);
--				mutex_unlock(&ras_umc->tree_lock);
--				kfree(slot);
--			}
-+			mutex_lock(&ras_umc->tree_lock);
-+			slot = radix_tree_delete(&ras_umc->root,
-+				recs[j]->cur_nps_retired_row_pfn);
-+			mutex_unlock(&ras_umc->tree_lock);
-+			kfree(slot);
- 		}
--		kfree(recs);
--		return ret;
-+	}
-+	kfree(recs);
-+	return ret;
- 
- free_unlogged:
--		while (i--)
--			kfree(recs[i]);
--		kfree(recs);
--		return ret;
--	}
-+	while (i--)
-+		kfree(recs[i]);
-+	kfree(recs);
-+	return ret;
-+}
-+
-+static int ras_umc_log_record(struct ras_core_context *ras_core,
-+				struct eeprom_umc_record *record,
-+				uint64_t *page_pfns, uint32_t nr_page_pfns)
-+{
-+	if (!record || !page_pfns || !nr_page_pfns)
-+		return -EINVAL;
-+
-+	if (record->cur_nps_pa_flip_mask)
-+		return ras_umc_log_flip_record(ras_core, record);
-+
-+	return ras_umc_log_cluster_pages(ras_core, record, page_pfns,
-+					 nr_page_pfns);
- }
- 
- /* alloc/realloc bps array */
+ /* When gpu reset is ongoing, ecc logging operations will be pended.
 -- 
 2.43.0
 
