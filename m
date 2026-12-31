@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12401606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F4A606A31F
 	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 07:14:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qE9IHijD
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2JPAX9Dv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A422B10F29F;
-	Thu, 31 Dec 2026 07:14:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E69310F2A7;
+	Thu, 31 Dec 2026 07:14:26 +0000 (UTC)
 Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011039.outbound.protection.outlook.com [40.107.208.39])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB30910F29A
- for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:14:14 +0000 (UTC)
+ (mail-westus3azon11011002.outbound.protection.outlook.com [40.107.208.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC26310F277
+ for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:14:11 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i9pmOa1VP8ATjiq/xBjBi/q9ByPQHSLiyz4ioJ45ihk6MsF8v9lw/1dSVlS8Ljy9XtRcEctkg2mWT26z84+YT8/y5UtU0+R1dSjDXOG43aMwYa7KyHlJzHI1BKeYtUAeg+j7P0oJG6kVtzR2KBhMdYeVauAUmW4OatkcEHnigAVtEOXF6UnT4Dwg9Lopbj6xJVmeVnj9NvnIFA7XQ2UIV5M9kPwrpQr0/eC8rfu7cOAjQIKV6xEijtxGROAiGI5rDpB3Fevu66wM8v+E0UbthGzUimKnR9j0i68U55pQClkIbwtHOPvdUpNBouP2UEnGOKF43VepebGw5O35Ca3SEQ==
+ b=DcuEFk96jkt2C/wYm5rBzjek2oleYCUwimBZ8vCjxyaNsuui4yxwZs30fFzRmRWWuZ3OPZtKS+mXS+iG9EpLMGLBgPFChsdPwoMZx61+7TIW4Nua3yE1Ayg/SmhyDSx6C4wa3nMsz5YDMdeNIg7nEr4i3v1aecL90jIrKZL2WSuWoGqgfE+WXKffvfRyCostzZvDK1tPmLZirn1h/PsZkRhN8QP01XJOSZeW+7UOIx4TPLZzZgyOqwLFE64keppaFsXZfiwnaysTMWZ6TEVy74bi6KhYlzkO1N/DRZRqTFH6DDFiB2gRmoTTBg8sM7V6eNnQPIXbpyDGXneYm1J+TA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wsyyQh4B8tRtQhmJ93CgZitiv6dSSFG7lgqnJ0z9BUk=;
- b=Rh1VKSbBevD2GeTXLbI6ZlFf7WA5qQHVUWhgOPONZNAQi06P+CF/plQWA+y3B6rnAvVgnbFamjQaxGt8+yxRsUiHnYBlz0yVCclmKv1Of1umNePb+2kS5EAO2/lxjOFVpslRNnYKztaqhVns9QxA2KIXMeAONJR48pEIdUOlep7xGZ2ryhDKzuUMRymEDjcegt7moop8KwMbpKyMjcsIYrSOeJNJ4G9QbpoHnK19/0lLBivLA15GK+55/GlI54HGwBMOsbgqKVnR1SyeGoympVi9qGXEgI31wcxbmU2j03yUK6tHfz+NhgDGe1aPU1Xy8ojIQ+/XCdtdoF+HnRo4qA==
+ bh=P7TJJJXf+QX/nbE1oRAG+JxxQ5MXr8+heKIbpt0Mz1I=;
+ b=Z4XQkAbfdBeCOtSZZZ0wSRzrH6qpBd21KUKS7NyayiZ2HBNdm9+lfLKChvNdRTDVwPpa/8lFI8ZAtUIGX38caX4xw2RonDrJbiHq8YueTizOzG0nvZV5Aa1Yrao+hHTMjHbnwWUCctA0BGlZwgDbWZHoVs8AhSBekVSufV144Xr6C9N0RQyPWQf0dLJS9KbZxc5Ww1fEe30APMhdpibIzZN5zqYdqQbLvgiiPrDX9rWsGwrSD9lQFSaaVLRzRbJYPaMhPSL6FjO4gSWXplYwZB/csx6IipnB0zJyxYHSlk7+2bxTvyKuZriVmUVzKFEPjL0wxHdPTHIsSp2pp+bs+g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wsyyQh4B8tRtQhmJ93CgZitiv6dSSFG7lgqnJ0z9BUk=;
- b=qE9IHijDgU/DOyZuT1llAwD+6OnFI5uCkOzscknX5zZipWxyHo3NpAGHDB+qkuiMSWT8y8nnKOZE02UxnoD6E3B9Zueg9T92KytUwE+i3Lkl5KkwPzi/nbsCadT6IbpN9w+INECYxaVy6aZd9ezxnvJGlu6lX3+UsollqGSdwOQ=
-Received: from PH8P223CA0015.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:2db::34)
- by DM4PR12MB6615.namprd12.prod.outlook.com (2603:10b6:8:8d::9) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.9; Thu, 31 Dec 2026 07:14:04 +0000
+ bh=P7TJJJXf+QX/nbE1oRAG+JxxQ5MXr8+heKIbpt0Mz1I=;
+ b=2JPAX9DvubQ4K+ZnDpbcYfVHJZLfYl/YxVFJGDvzIf2X+bGZ4ufC4s4qBYMpvRXgifw542LkdNhNj99WCf2kUyZKesJMYUKXQUOLG4t5uIYV4DwlPMgUsOvOhMW5RroeUVNlhDYhNxuS5KfHljiSJaabClTk/ZZopGzYyIABkfQ=
+Received: from PH8P223CA0011.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:2db::23)
+ by PH7PR12MB7869.namprd12.prod.outlook.com (2603:10b6:510:27e::7)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Thu, 31 Dec
+ 2026 07:14:07 +0000
 Received: from CY4PEPF000392DD.namprd03.prod.outlook.com
- (2603:10b6:510:2db:cafe::4c) by PH8P223CA0015.outlook.office365.com
- (2603:10b6:510:2db::34) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:510:2db:cafe::5b) by PH8P223CA0011.outlook.office365.com
+ (2603:10b6:510:2db::23) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
- Dec 2026 07:14:04 +0000
+ Dec 2026 07:14:07 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,20 +48,19 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb10.amd.com (165.204.84.17) by
  CY4PEPF000392DD.mail.protection.outlook.com (10.167.247.123) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 07:14:04 +0000
+ 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 07:14:07 +0000
 Received: from amd-03.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 31 Dec
- 2026 01:14:00 -0600
+ 2026 01:14:02 -0600
 From: YiPeng Chai <YiPeng.Chai@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
  <Stanley.Yang@amd.com>, Tao Zhou <tao.zhou1@amd.com>, YiPeng Chai
  <YiPeng.Chai@amd.com>
-Subject: [PATCH 15/46] drm/amd/ras: set flags for page reserved in early init
- stage
-Date: Thu, 31 Dec 2026 15:10:51 +0800
-Message-ID: <20261231071122.3105806-15-YiPeng.Chai@amd.com>
+Subject: [PATCH 16/46] drm/amdgpu: add EARLY_RESERVED for retired page
+Date: Thu, 31 Dec 2026 15:10:52 +0800
+Message-ID: <20261231071122.3105806-16-YiPeng.Chai@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
 References: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
@@ -73,29 +72,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392DD:EE_|DM4PR12MB6615:EE_
-X-MS-Office365-Filtering-Correlation-Id: bf80d70c-ff72-4692-d193-08df670da6dc
+X-MS-TrafficTypeDiagnostic: CY4PEPF000392DD:EE_|PH7PR12MB7869:EE_
+X-MS-Office365-Filtering-Correlation-Id: dde3b526-8346-4c3a-0d83-08df670da8cb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|82310400026|36860700016|376014|23010399003|1800799024|11063799006|56012099006|3023799007|18002099003|22082099003|261028144727099003|261009223027099003|261021121427099003|261021123027099003|261022105027099003|261102123227099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: fSVKYJUAJCopBMr3cChfQq75GQAmQzEH8s2FiJXKBxzWvKh4HHw96sCE6NmJSuUaxlR4vg3QJDIl4xWVelY9zAhBvnhmmHXDSAgp4Ej/we+2gBEOv3LNBptjusJcp08dEPv8cwQx8h1gXrgg7zhOjutjNo4ZMcC1rnPTIsx5ISViLDBXNTKWgz8lSbeWzuQc3VlIrce/XPZKNzZvrxCUOGSeEy1xILPHvZ4Bzo0PvlPQqBk3enMYJPrvf1+OgnazSrZD0UuerIa3BjcU2ZISy24DF40fjTecgsB0lmmmkz9xKb4G/gRPCK4umhTdgMo+LfZuEZckF/eVORSuj7gRuLT4ajZb6X5HqPl1mBg8AMcD8nkStzzFz7NPJUdtJzZ8Movx+WxSngcp2uhDvYVQweUTkoRsUorQ3XRbi55/jsiBShiFGZDzV6KGTZY3M8UCmaKnVZGy8SB1YAtm34qWoQuGPRf0HFcN9fKjU48DAfWuKww0zH4D9+cZ0/OUDWwb/MxljhK+wu3+gXMT6hPMKR11EStd4uJzVtzEAKdpXTY30o0KJSF4AWqLiOwOvH+z9vvvWxpzF6zIOElDkrtoBWzhlBW2pwxbULc0LE5J+Sj2qr5UhbuZvGae/JtmJgakLiOvVzD9v27sN6jWnbf6/DHCDEB90RMxnLJwEC3LOPgiwL9aDIr3Cxft+yNEeRvNeIudx9laBe9WYoc9lHdJrw==
+ ARA:13230040|261223233116899003|376014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|3023799007|18002099003|22082099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: S/skSYd6LQyiMtlaymF1rUMzcHG1l9zV+ZTaN5UeKrkx0zIxp39hb8BerN1V5+QkMDzW09EJj2mJgYsNRVtuiI9sqKBKUUqND+sFZUvBkka2dLD20BqYfcfrn/ok1A2jwgCbGd0dehpxnH77DV2MDhqS4xIXq1IeagdKgTBYJTTM0Vo8HcBU4gpmIm9axksjh7D6bPBYaULVr8spS7Zs6BhefGOeL5wDhEqK+BR5PThIPWLz1az8aBgNmQCSvls6SP8Yy8DRe4kYT2O9m4yeO3m9tzt4oG+5+jHO3SLnjJcS9EmdDLo1SKJL97rDLyJ5nq9nxftWIacdUQgCpLmObQ9P1o7DzCSVJ3TPbwToH0Znasr9jpC1r0e69KHqUxc+cqdNQN+Q7dGtRckY256S3H5q28yYUb6YC+w1poDRfR+OMjtlK7m8cQUAesGQ8O93C0ODH33WnijvC7OASs0VHe33llffoDSu4Udpsr/aPidqi/PVtmmPvNk/CJf2tHyLeyMwGh3lc34yO3VDH3HFvV80iH8clHCnOL4hYnhi9U3fIXVPolorX1BkwRd6jhMWbb6U15aSbaehg+3rKOuFsD1mAK2kQVOCWoZc3LXVzS2iAbLFOcqD8x9mIPrTCLQIqJRXXfhUmY990yazrRf9cxhIfHr0MrEeX0JHDg1HU/IH6L/U3jp5jpxgSRT+ph+PlyUy/8wjEtdW38b3mWeCbA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(261223233116899003)(82310400026)(36860700016)(376014)(23010399003)(1800799024)(11063799006)(56012099006)(3023799007)(18002099003)(22082099003)(261028144727099003)(261009223027099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102123227099003)(261026140227099003)(10067099003);
+ SFS:(13230040)(261223233116899003)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(3023799007)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: XNQitC5GQkTC+vVi0K58ftyC5sd8jX6KBsd7CLF1qF7KsX7xTIS12u/aU8k94WJKzFzXX9ztrCiBF79chepcjAOfsT1ZrJiWbmpXNaaG5LTqSg4oXNZKUlbkBV0/6kJxVnDBEBMY1rrHItjm2hJMm6PETQ5nkNDnPB+eR3dcAl19iVQeErtRIKNEIbCk3QPTJnKDuAGK24dnJ4ODsH7MGMRJIlYEuoa5lj+qDEHn3pelVfy13thJNuTuOWWyBFCNH9sZaKwd/ihxBEMaeZqbAoQezhHfMcom88DQIIvAj1dWP6iojbpWh10ZPVIBn/YtSgK+YgdnbVTRC8cYADj4vD/dAtueLyXoLrOR0BL0Vd50dcNfqy4hT1taHTLjc5JhjHLuVbepEs+PtxfRBPx2ag24uHB8x4PGDcJm6oiHnZLGbVnutQ97TTjqKxdVa3B6
+X-MS-Exchange-AntiSpam-MessageData-0: CyTMxPC0FsHq4rxHkbmhbhOsdZpbHbDLeeX1lchapQP/GYAy+7hVkSxZp4PFdmfoVep5bsveTpA7L1BEperfISjnKePRYt7R4VpRC/HAs8A3gGvBJgOXe/v/iIWkm42q0hHdmJIV6C/qT+QZJZhHRHr8ylyZ/pKGhjb/K4+7b0z8GwR5QldS8pMpr9t7srEZktOFmeHW19D7KoWcYvrWQbb3Yj5s2vQdtvZtbnEufRkpBklr7s+EfjQ4ZhKZArUY7jbR6RNye4gHtHDfsr/WZTlxKZEZVhSoYigZ+99dhDEnydJGwQcXO35P8TKQxwx511i0hUdwyKvaGXAcFJDbJgeIeYPMZwCdu5rtAPLJp5jHYIQu6NS0VMOdDtHamk3rnJ2TGRpuPHTaamU51Ua56V8AnBTRA1shonspdN7NbZYvJe/COLfY5F+bGS9LYczE
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:14:04.1002 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bf80d70c-ff72-4692-d193-08df670da6dc
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:14:07.3372 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: dde3b526-8346-4c3a-0d83-08df670da8cb
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: CY4PEPF000392DD.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6615
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7869
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,103 +114,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Tao Zhou <tao.zhou1@amd.com>
 
-No need to check this type of page from vram manager, since they are
-allocated directly instead of reserved.
+EARLY_RESERVED page is allocated in early init stage, add a new flag for
+it.
 
 Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
 Reviewed-by: YiPeng Chai <YiPeng.Chai@amd.com>
 ---
- drivers/gpu/drm/amd/ras/core/cmd.c     |  1 +
- drivers/gpu/drm/amd/ras/core/cmd.h     |  4 +++-
- drivers/gpu/drm/amd/ras/core/eeprom.h  |  9 +++++++++
- drivers/gpu/drm/amd/ras/core/ras_umc.c | 10 +++++++++-
- 4 files changed, 22 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c | 30 ++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/cmd.c b/drivers/gpu/drm/amd/ras/core/cmd.c
-index 9f874800f38d..5cd2bccd4f8a 100644
---- a/drivers/gpu/drm/amd/ras/core/cmd.c
-+++ b/drivers/gpu/drm/amd/ras/core/cmd.c
-@@ -66,6 +66,7 @@ static void ras_cmd_update_bad_page_info(struct ras_cmd_bad_page_record *ras_cmd
- 	ras_cmd_record->mcumc_id = record->mcumc_id;
- 	ras_cmd_record->address = record->address;
- 	ras_cmd_record->bank = record->bank;
-+	ras_cmd_record->flags = record->flags;
- 	ras_cmd_record->valid = 1;
- }
- 
-diff --git a/drivers/gpu/drm/amd/ras/core/cmd.h b/drivers/gpu/drm/amd/ras/core/cmd.h
-index d3f5ec3c8e5c..6e8d0f022770 100644
---- a/drivers/gpu/drm/amd/ras/core/cmd.h
-+++ b/drivers/gpu/drm/amd/ras/core/cmd.h
-@@ -245,7 +245,9 @@ struct ras_cmd_bad_page_record {
- 	unsigned char mcumc_id;
- 
- 	unsigned char valid;
--	unsigned char reserved[8];
-+	/* save bad page status */
-+	uint32_t flags;
-+	unsigned char reserved[4];
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
+index b6c42af2ed3b..a5849d5e10eb 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
+@@ -135,6 +135,7 @@ enum amdgpu_ras_retire_page_reservation {
+ 	AMDGPU_RAS_RETIRE_PAGE_RESERVED,
+ 	AMDGPU_RAS_RETIRE_PAGE_PENDING,
+ 	AMDGPU_RAS_RETIRE_PAGE_FAULT,
++	AMDGPU_RAS_RETIRE_PAGE_EARLY_RESERVED,
  };
  
- struct ras_cmd_bad_pages_info_req {
-diff --git a/drivers/gpu/drm/amd/ras/core/eeprom.h b/drivers/gpu/drm/amd/ras/core/eeprom.h
-index 9d9147937e05..9a932d5c4a86 100644
---- a/drivers/gpu/drm/amd/ras/core/eeprom.h
-+++ b/drivers/gpu/drm/amd/ras/core/eeprom.h
-@@ -61,6 +61,13 @@ enum ras_eeprom_err_type {
- 	RAS_EEPROM_ERR_COUNT,
- };
- 
-+enum ras_eeprom_bad_page_reservation {
-+	RAS_EEPROM_BAD_PAGE_RESERVED,
-+	RAS_EEPROM_BAD_PAGE_PENDING,
-+	RAS_EEPROM_BAD_PAGE_FAULT,
-+	RAS_EEPROM_BAD_PAGE_EARLY_RESERVED,
-+};
-+
- struct ras_eeprom_ip_func {
- 	int (*init)(struct ras_core_context *ras_core, struct ras_eeprom_param *param);
- 	int (*fini)(struct ras_core_context *ras_core);
-@@ -141,6 +148,8 @@ struct eeprom_umc_record {
- 	uint32_t cur_nps_bank;
- 	uint32_t cur_nps;
- 	uint64_t ipid;
-+	/* save bad page status */
-+	uint32_t flags;
- 	/*
- 	 * Host-only TA address output for this conversion. Not saved to
- 	 * EEPROM. Cleared on copies stored in the radix tree or rom/ram.
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-index eaba512cbac1..2af8db57af78 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-@@ -396,17 +396,25 @@ static void ras_umc_reserve_row_pages(struct ras_core_context *ras_core,
- 	struct eeprom_umc_record *record, uint64_t *pages, uint32_t nr_pages)
+ atomic_t amdgpu_ras_in_intr = ATOMIC_INIT(0);
+@@ -1734,6 +1735,7 @@ static char *amdgpu_ras_badpage_flags_str(unsigned int flags)
  {
- 	struct ras_umc *ras_umc = &ras_core->ras_umc;
-+	bool is_early_init;
- 	int i;
+ 	switch (flags) {
+ 	case AMDGPU_RAS_RETIRE_PAGE_RESERVED:
++	case AMDGPU_RAS_RETIRE_PAGE_EARLY_RESERVED:
+ 		return "R";
+ 	case AMDGPU_RAS_RETIRE_PAGE_PENDING:
+ 		return "P";
+@@ -1813,18 +1815,23 @@ static ssize_t amdgpu_ras_sysfs_badpages_read(struct file *f,
  
- 	if (!pages || !nr_pages ||
- 		(nr_pages > ras_umc->max_pages_per_row))
- 		return;
+ 		bps[i].size = AMDGPU_GPU_PAGE_SIZE;
  
-+	is_early_init = ras_core_in_early_init(ras_core);
- 	/* Reserve memory */
- 	for (i = 0; i < nr_pages; i++)
--		ras_core_event_notify(ras_core, ras_core_in_early_init(ras_core) ?
-+		ras_core_event_notify(ras_core, is_early_init ?
- 			RAS_EVENT_ID__EARLY_INIT_RESERVE_PAGE : RAS_EVENT_ID__RESERVE_BAD_PAGE,
- 			&pages[i]);
-+
-+	/* rma status will be set if RAS_EVENT_ID__EARLY_INIT_RESERVE_PAGE
-+	 * fails, so we set EARLY_RESERVED unconditionally.
-+	 */
-+	if (is_early_init)
-+		record->flags = RAS_EEPROM_BAD_PAGE_EARLY_RESERVED;
- }
+-		status = amdgpu_vram_mgr_query_page_status(&adev->mman.vram_mgr,
+-					address);
+-		if (status == -EBUSY)
+-			bps[i].flags = AMDGPU_RAS_RETIRE_PAGE_PENDING;
+-		else if (status == -ENOENT)
+-			bps[i].flags = AMDGPU_RAS_RETIRE_PAGE_FAULT;
+-		else
+-			bps[i].flags = AMDGPU_RAS_RETIRE_PAGE_RESERVED;
++		/* for AMDGPU_RAS_RETIRE_PAGE_EARLY_RESERVED,  badpages_read will
++		 * set the flags directly, no need to query the page status
++		 */
++		if (!bps[i].flags) {
++			status = amdgpu_vram_mgr_query_page_status(&adev->mman.vram_mgr,
++						address);
++			if (status == -EBUSY)
++				bps[i].flags = AMDGPU_RAS_RETIRE_PAGE_PENDING;
++			else if (status == -ENOENT)
++				bps[i].flags = AMDGPU_RAS_RETIRE_PAGE_FAULT;
++			else
++				bps[i].flags = AMDGPU_RAS_RETIRE_PAGE_RESERVED;
  
- /* When gpu reset is ongoing, ecc logging operations will be pended.
+-		if ((bps[i].flags != AMDGPU_RAS_RETIRE_PAGE_RESERVED) &&
+-		    amdgpu_ras_check_critical_address(adev, address))
+-			bps[i].flags = AMDGPU_RAS_RETIRE_PAGE_RESERVED;
++			if ((bps[i].flags != AMDGPU_RAS_RETIRE_PAGE_RESERVED) &&
++				amdgpu_ras_check_critical_address(adev, address))
++				bps[i].flags = AMDGPU_RAS_RETIRE_PAGE_RESERVED;
++		}
+ 
+ 		s += scnprintf(&buf[s], element_size + 1,
+ 				"0x%08x : 0x%08x : %1s\n",
+@@ -2692,6 +2699,7 @@ static int amdgpu_uniras_badpages_read(struct amdgpu_device *adev,
+ 				continue;
+ 
+ 			bps[r].bp = output->records[i].retired_page;
++			bps[r].flags = output->records[i].flags;
+ 			r++;
+ 			if (r >= count)
+ 				goto out;
 -- 
 2.43.0
 
