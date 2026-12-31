@@ -2,43 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23816606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 20:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65DE3606A31F
+	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 07:13:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyBtLfhu
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lJcJq9NC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B1D5510E566;
-	Wed, 30 Dec 2026 20:37:39 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CC91710E566
- for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 20:37:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B49C160104;
- Wed, 30 Dec 2026 20:37:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5115F1F000DA;
- Wed, 30 Dec 2026 20:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798663051;
- bh=gEIBhCQXKKHBquRElKANGxuqOxR70mo642+77QGkmhg=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=fyBtLfhud7FLTHJ3ieLQ1LnK4zFcXP/e/QzS7Ew0BNMyPnEfsdRmSnlRhWitVvoPx
- /0YVTw25kOCtGYquHxEFp7ba8W8OHlu6Q1Lget/6LfimIdxO0uBLv900Z9L7zqhysb
- CgIfXSTgmVQjpJf6uoPhvmg9xzLk1MCJw5cEhz5Inbp1xXNxLImQ6FFjm5F1HylU9N
- qqLFz+CFoEk+PF4G0vnFDbtfnaSg5s+GUt+8j7zzuPapUl75pKkz06nu+K3hhdCqD0
- k/ssQB1XavKiWxhbBNhlkJpzEnCACdtpdwP65wNopZ91k9KPZ1WbGVUVrBQuOrl8l9
- jKwM8SUO+IEug==
-Message-ID: <sashiko-outbox-293298@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdgpu: fix the ISP power domain membership and
- teardown
-To: "Pratap Nirujogi" <pratap.nirujogi@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261230202010.2723337-1-pratap.nirujogi@amd.com>
-References: <20261230202010.2723337-1-pratap.nirujogi@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0295110F26B;
+	Thu, 31 Dec 2026 07:13:46 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010026.outbound.protection.outlook.com [52.101.201.26])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BA8F010F26B
+ for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:13:39 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tgbHkcaDzkRdr7H56mdol8N6MX1ZYEFiEZAmoT2da3Crs/ubj+GMKUp7EbFJRvgVOcwHMTTmnWWoXW6wR0OrOBTXgc/REIdP2aTlKu6KFGFPkhQqk0D/IspMWzPgCZyGwht9iw5hZnPJOC3Elej4TjKddFH/UVC+NwPhOZp1RSIYv6uxqPyS0/CyAnjH+GpXuVuUd2qWv+OC28T/r+4mJisDv4UvdAn2Hsjemma537+0uJ2wFiZjIZSy5zUkiCvGuq2NFePAjk3O2iDirRm8DVXxoNDY04up9XQ67WMafVFnsJ2TeOgv8Z2rMjqTo2oHRbo/RclO2gZXSXNKBqKJGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TEEjjF9DbgPSSesdPV3OVKZclSUP7nty+jK/ZxqJqH0=;
+ b=GDtHkTWPgWijzYirK8ks8YtuWC2V1jgaD/JxA2FrUHXZj9Kg1OYB9cF+H+IEEVrzIR0MTMvicF+bZn9EHqwXqDykhKXH00zu30G8oYBMBlNZhG+uEMxtt7+O91HhcgAED0voCSOOU3yexJejfhDll2Lage8QizMbcBYnYhC7o7gb+YtOxdgkls/KL6m9YTOaNcjZP1jAWI/4lKY9DlMvFCapYmk6ouBVVR8Ho+gWKwRGfQrY8dOXvHvn1pC3wdyAsygpvgN85/zlGBj9akdXCBnHmzNVjHacizeIR4z9Y3SzA5cQaMS0ivLkouq3540rAs+pMt2QRLbytBwDGgOuqA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TEEjjF9DbgPSSesdPV3OVKZclSUP7nty+jK/ZxqJqH0=;
+ b=lJcJq9NCucXJQAy3NJs1Ay2aCAziAVCO+hDxVe/XXyd9kXvGlHLMryyOhG5N9G7Dy3bfOGLhA2TStFnExQ0VIsUt4X2bgAZzW6k6uVL4+HjMwHuI7x9D5gQkoByRzUMrj0GjfpJK190cgK923HCAwoBI1JQnRpUTmSG0aN7+sT0=
+Received: from PH8P221CA0036.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:346::25)
+ by SN7PR12MB7153.namprd12.prod.outlook.com (2603:10b6:806:2a4::12)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Thu, 31 Dec
+ 2026 07:13:35 +0000
+Received: from SJ1PEPF000037B8.namprd05.prod.outlook.com
+ (2603:10b6:510:346:cafe::5b) by PH8P221CA0036.outlook.office365.com
+ (2603:10b6:510:346::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
+ Dec 2026 07:13:34 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ SJ1PEPF000037B8.mail.protection.outlook.com (10.167.244.197) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 07:13:34 +0000
+Received: from amd-03.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 31 Dec
+ 2026 01:13:31 -0600
+From: YiPeng Chai <YiPeng.Chai@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
+ <Stanley.Yang@amd.com>, Tao Zhou <tao.zhou1@amd.com>, YiPeng Chai
+ <YiPeng.Chai@amd.com>
+Subject: [PATCH 02/46] drm/amd/ras: add interface for PSP QUERY_ADDRESS2 cmd
+Date: Thu, 31 Dec 2026 15:10:38 +0800
+Message-ID: <20261231071122.3105806-2-YiPeng.Chai@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
+References: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 20:37:30 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B8:EE_|SN7PR12MB7153:EE_
+X-MS-Office365-Filtering-Correlation-Id: f7e5bf5b-bc21-4c4b-018c-08df670d953a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|1800799024|36860700016|376014|82310400026|261223233116899003|22082099003|18002099003|10067099003|261022113327099003|261022075727099003|261022105027099003|261021123027099003|261021133027099003|261021135927099003|261026140227099003|261021130227099003|261026135527099003|261026121527099003|261026130827099003|261022115727099003|261102123227099003|261028144727099003|261021121427099003|6133799003|5023799004|11063799006|56012099006|261009223027099003|3023799007;
+X-Microsoft-Antispam-Message-Info: lwy4ustTirwLwFnu8RekiFWbMw9iNGuDqn+vKmWDsswZjGSrWx+7jSWlTSn3//FAvzJSr9MOLKXwKQSVojDQvsa046VOiXtNw6d35gvCYJTeiHmTzOlqhSL8IhXzrC3+jY/9kW+dLoTnOC7eeFhG145+R8kHb7/lIecQtjrr4cXawAHx8p5FNZ6LNHz448i7CpCAUOSqs1fOu7+AjHoEEpDvOAgVYjOOWuTxb1TcRwoNK3fUZmdezlHp91lCuXiI0G6/n9jY++NosMyogrGuncz9v56DnWVa6u8ANizTOfV+MIiB71UK/38gPCwXh0agQ8zL3KHyOQK/nAPlfy8yq70a50tQlLsXLsfSA9tEZG20Oc2Lls1VoDxvqh+JsHajMu/7+jr3zThGLdBlsNyDptHekG5lACuu+R0G2yB11yGOHbc92ZSkZwgfUqTdUeuS58kim/tE7Z9NQP6y8Y2O2ofhQw8wvao5marQImWVCEqoZsqf58KNKB5xLd+I1cGJiCssKv2711xXCQlxMsmHqh+CVcTpO8y230l+Ts7R6xXt1kFwwb6IHmVRg5Kk7nIxApDYq/9vwnzAbUhK+bMho65VyK8X3xw+evv8Jkf8EdHpfRN8IT4E/yzNg2vUWmfc5YNUhXMoQnzF/Mbdd9SX4kI/vobCpmcy0FTJPqMGyxpNyRNIyentBqpJBOO6ZRdrxVV+vVUspsMuW4KjVTZqUw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(36860700016)(376014)(82310400026)(261223233116899003)(22082099003)(18002099003)(10067099003)(261022113327099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021133027099003)(261021135927099003)(261026140227099003)(261021130227099003)(261026135527099003)(261026121527099003)(261026130827099003)(261022115727099003)(261102123227099003)(261028144727099003)(261021121427099003)(6133799003)(5023799004)(11063799006)(56012099006)(261009223027099003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: dM7DxMVnEr532Mt4RWXT66tvRgxapOCuwrjLyepbvHSy9erWbIeF46Liopl2OVy2XP3032BiA92hcv+foraXLRQ5ARrdW1cX0+i4HESbOqAZ9MVUR+6p5Z0B3k3tJUE64/gMkJP2sJ7fhBnQ+t9nOHOSinhlAlSCYG2iudFSeh7a/fLKROkkVKmXKzRR4rVIK2FpLfMiRBiYi3ZMD3oEtHZhAPlMyZFMUzuvkHGnxtSukwXRpDAg++o5SbpT30KOoZSNzIdIA63uMx75tAQOwyXCzx1aR4Gigkhmh7B05aYXIztFIO+ryfDJLkgEfjBve9jPqO8jYEj2VT3DMd/aG6VUr9aLCqyvcfjB8V0Dai8mcARioRRaHLB3bzyXeC/vUfsyvx9SLSZUK9x4raWDzngOqiEsiIfh9WOKgqbws+FKPyT090E3JIQJZ2IeMvTW
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:13:34.4482 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f7e5bf5b-bc21-4c4b-018c-08df670d953a
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B8.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7153
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,361 +104,167 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] drm/amdgpu: i2c probe leaves ISP genpd powered on across s2idle
-- [Medium] drm/amdgpu: isp_early_fini() tears down suspended ISP causing
-  MMIO/SMU errors
-- [Medium] drm/amdgpu: isp_genpd_remove_device() leaves ispgpd powered
-  on at runtime
-- [Medium] drm/amdgpu: unbound ISP child left in ispgpd on re_probe
-  failure causes UAF
-- [Medium] drm/amdgpu: isp_v4_1_1_remove_genpd() reads status unlocked
-  before remove
-- [Medium] drm/amdgpu: UAF racing isp_genpd_notify() with
-  isp_suspend_device()
-- [Low] drm/amdgpu: data race on isp->genpd_add_err during ISP device
-  binding
---
+From: Tao Zhou <tao.zhou1@amd.com>
 
-commit ab646806f15da19d0bf21bd5bd56a4cba739884e
-Author: Pratap Nirujogi <pratap.nirujogi@amd.com>
+The command can support more functions than QUERY_ADDRESS cmd for RAS
+address conversion.
 
-drm/amdgpu: fix the ISP power domain membership and teardown
+The row cluster is not part of the fixed TA output. On success,
+ras_psp_cp_addr2_row_cluster() copies it into the caller buffer,
+limited by actual_pgnum, max_pages_per_row, and the PSP command buffer.
+Only the typed response gets that extra copy. A raw invoke already
+receives the inline page list in the output union.
+The call passes the TA session id, matching send_ras_ta_runtime_cmd().
 
-This commit ties ISP power domain membership to driver binding via a
-platform bus notifier and adds power domain teardown in both hw_fini()
-and early_fini().
+Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
+Reviewed-by: YiPeng Chai <YiPeng.Chai@amd.com>
+---
+ drivers/gpu/drm/amd/ras/core/ras_psp.c | 81 +++++++++++++++++++++++++-
+ drivers/gpu/drm/amd/ras/core/ras_psp.h |  3 +
+ 2 files changed, 83 insertions(+), 1 deletion(-)
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_isp.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_isp.c
-> index 976b65f90bc12..e7a2d72993b5a 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_isp.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_isp.c
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_psp.c b/drivers/gpu/drm/amd/ras/core/ras_psp.c
+index 7c58ad129856..9b22be61b37d 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_psp.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_psp.c
+@@ -431,6 +431,50 @@ static int __check_ras_ta_cmd_resp(struct ras_core_context *ras_core,
+ 	}
+ }
+ 
++/*
++ * row_cluster is a host pointer and is not part of the fixed TA
++ * output. The typed call copies only that prefix; the page list
++ * follows it in the command buffer. A raw invoke copies the whole
++ * output union, which already contains the inline page list.
++ */
++static void ras_psp_cp_addr2_row_cluster(struct ras_core_context *ras_core,
++			struct gpu_mem_block *cmd_mem, struct ras_ta_cmd *ras_cmd,
++			enum ras_ta_cmd_id cmd_id, void *out, uint32_t out_size)
++{
++	struct ras_ta_addr_output *addr2_out = out;
++	uint8_t *cluster_src, *cmd_end;
++	uint32_t row_cluster_nr, row_cluster_sz;
++
++	if (ras_cmd->ras_status || cmd_id != RAS_TA_CMD_ID__QUERY_ADDRESS2 ||
++	    !out || out_size != offsetof(struct ras_ta_addr_output, row_cluster))
++		return;
++
++	/* row cluster is optional */
++	if (!addr2_out->row_cluster)
++		return;
++
++	row_cluster_nr = min_t(uint32_t, addr2_out->cluster_para.actual_pgnum,
++			       ras_core->ras_umc.max_pages_per_row);
++	row_cluster_sz = row_cluster_nr * sizeof(*addr2_out->row_cluster);
++	cluster_src = (uint8_t *)&ras_cmd->ras_out_message + out_size;
++	cmd_end = (uint8_t *)cmd_mem->mem_cpu_addr + cmd_mem->mem_size;
++	if (cluster_src < (uint8_t *)cmd_mem->mem_cpu_addr ||
++	    cluster_src > cmd_end ||
++	    cmd_end - cluster_src < row_cluster_sz) {
++		RAS_DEV_WARN(ras_core->dev,
++			    "RAS: QUERY_ADDRESS2 row cluster exceeds command buffer\n");
++		return;
++	}
++
++	if (addr2_out->cluster_para.actual_pgnum >
++	    ras_core->ras_umc.max_pages_per_row)
++		RAS_DEV_WARN(ras_core->dev,
++			"RAS: QUERY_ADDRESS2 cluster size %u exceeds max pages\n",
++			addr2_out->cluster_para.actual_pgnum);
++
++	memcpy(addr2_out->row_cluster, cluster_src, row_cluster_sz);
++}
++
+ static int send_ras_ta_runtime_cmd(struct ras_core_context *ras_core,
+ 			uint32_t session_id, enum ras_ta_cmd_id cmd_id,
+ 			void *in, uint32_t in_size,
+@@ -505,6 +549,9 @@ static int send_ras_ta_runtime_cmd(struct ras_core_context *ras_core,
+ 	if (out && out_size)
+ 		memcpy(out, &ras_cmd->ras_out_message, out_size);
+ 
++	ras_psp_cp_addr2_row_cluster(ras_core, cmd_mem, ras_cmd,
++				cmd_id, out, out_size);
++
+ 	/* cmd from user space requires special handling for CHECK_ACA_BANK_ERROR_TYPES */
+ 	if (cmd_id == RAS_TA_CMD_ID__CHECK_ACA_BANK_ERROR_TYPES)
+ 		__check_ras_ta_cmd_resp(ras_core, ras_cmd);
+@@ -889,6 +936,31 @@ int ras_psp_query_address(struct ras_core_context *ras_core,
+ 		addr_out, sizeof(*addr_out));
+ }
+ 
++int ras_psp_query_address2(struct ras_core_context *ras_core,
++		struct ras_ta_addr_input *addr_in,
++		struct ras_ta_addr_output *addr_out)
++{
++	struct ras_ta_ctx *ta_ctx = &ras_core->ras_psp.ta_ctx;
++
++	if (!ta_ctx->ras_ta_initialized) {
++		RAS_DEV_ERR(ras_core->dev, "RAS: ras firmware not initialized!");
++		return -ENOEXEC;
++	}
++
++	/* QUERY_ADDRESS2 in TA is supported since ta version 0x1b44000c */
++	if (!addr_in || !addr_out || !addr_out->row_cluster ||
++	    (ta_ctx->ta_version < 0x1b44000c))
++		return -EINVAL;
++
++	/*
++	 * Copy only the fixed output. row_cluster is a host pointer;
++	 * the page list after it is copied by ras_psp_copy_addr2_row_cluster().
++	 */
++	return send_ras_ta_runtime_cmd(ras_core, ta_ctx->session_id,
++		RAS_TA_CMD_ID__QUERY_ADDRESS2,
++		addr_in, sizeof(*addr_in), addr_out,
++		offsetof(struct ras_ta_addr_output, row_cluster));
++}
+ int ras_psp_sw_init(struct ras_core_context *ras_core)
+ {
+ 	struct ras_psp *psp = &ras_core->ras_psp;
+@@ -979,7 +1051,8 @@ int ras_psp_hw_fini(struct ras_core_context *ras_core)
+ bool ras_psp_check_supported_cmd(struct ras_core_context *ras_core,
+ 		enum ras_ta_cmd_id cmd_id)
+ {
+-	struct ras_ta_ctx *ta_ctx = &ras_core->ras_psp.ta_ctx;
++	struct ras_psp *psp = &ras_core->ras_psp;
++	struct ras_ta_ctx *ta_ctx = &psp->ta_ctx;
+ 	bool ret = false;
+ 
+ 	if (!ta_ctx->ras_ta_initialized)
+@@ -989,6 +1062,12 @@ bool ras_psp_check_supported_cmd(struct ras_core_context *ras_core,
+ 	case RAS_TA_CMD_ID__QUERY_ADDRESS:
+ 		ret = true;
+ 		break;
++	case RAS_TA_CMD_ID__QUERY_ADDRESS2:
++		/* fallback to addrlib in uniras if QUERY_ADDRESS2 is not
++		 * supported by TA
++		 */
++		ret = (psp->psp_ip_version >= IP_VERSION(15, 0, 0));
++		break;
+ 	case RAS_TA_CMD_ID__TRIGGER_ERROR:
+ 		ret = true;
+ 		break;
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_psp.h b/drivers/gpu/drm/amd/ras/core/ras_psp.h
+index 91d17fdd6bda..e9c361426677 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_psp.h
++++ b/drivers/gpu/drm/amd/ras/core/ras_psp.h
+@@ -206,6 +206,9 @@ int ras_psp_trigger_error(struct ras_core_context *ras_core,
+ int ras_psp_query_address(struct ras_core_context *ras_core,
+ 		struct ras_ta_query_address_input *addr_in,
+ 		struct ras_ta_query_address_output *addr_out);
++int ras_psp_query_address2(struct ras_core_context *ras_core,
++		struct ras_ta_addr_input *addr_in,
++		struct ras_ta_addr_output *addr_out);
+ bool ras_psp_check_supported_cmd(struct ras_core_context *ras_core,
+ 		enum ras_ta_cmd_id cmd_id);
+ int ras_psp_get_block_ta_id(struct ras_core_context *ras_core,
+-- 
+2.43.0
 
-[ ... ]
-
-> @@ -62,12 +67,34 @@ static int isp_hw_fini(struct amdgpu_ip_block *ip_blo=
-ck)
->  {
->  	struct amdgpu_isp *isp =3D &ip_block->adev->isp;
-> =20
-> +	/* Nothing to undo: hw_init() did not succeed, or was undone already. */
-> +	if (!isp->hw_init_done)
-> +		return 0;
-> +
-> +	isp->hw_init_done =3D false;
-> +
->  	if (isp->funcs->hw_fini !=3D NULL)
->  		return isp->funcs->hw_fini(isp);
-> =20
->  	return -ENODEV;
->  }
-> =20
-> +/*
-> + * amdgpu calls hw_fini() only for a block that is not suspended. After a
-> + * failed resume or GPU reset the ISP block stays suspended, and the ISP
-> + * devices, the power domain and the platform bus notifier would outlive
-> + * struct amdgpu_device. early_fini() runs for every block, so undo
-> + * hw_init() from here in that case.
-> + */
-> +static int isp_early_fini(struct amdgpu_ip_block *ip_block)
-> +{
-> +	/* The regular hw_fini() call undoes a block that is not suspended. */
-> +	if (ip_block->status.hw)
-> +		return 0;
-> +
-> +	return isp_hw_fini(ip_block);
-> +}
-
-[Severity: Medium]
-Is it safe for isp_early_fini() to tear down the ISP children and power
-domain while the block is still suspended?
-
-After a failed resume or GPU reset, isp_v4_1_1_hw_suspend() has left the
-children force-suspended with runtime PM disabled.  Calling
-mfd_remove_devices() triggers amd_isp_dw_i2c_plat_remove(), where
-pm_runtime_get_sync() fails with -EACCES and is ignored, so
-i2c_dw_disable() performs MMIO reads and writes against the power-gated
-ISP and hits polling timeouts.
-
-In addition, if isp->ispgpd.status is still GENPD_STATE_ON after
-smu_suspend() cleared adev->pm.dpm_enabled, isp_v4_1_1_remove_genpd()
-calls isp_poweroff() into a suspended SMU, triggering a dev_WARN() stack
-trace in smu_dpm_set_power_gate().
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/isp_v4_1_1.c b/drivers/gpu/drm/am=
-d/amdgpu/isp_v4_1_1.c
-> index 363266f3e0a3e..18a48c90c7c0d 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/isp_v4_1_1.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/isp_v4_1_1.c
-
-[ ... ]
-
-> -static int isp_genpd_remove_device(struct device *dev, void *data)
-> +static void isp_genpd_remove_device(struct amdgpu_isp *isp, struct devic=
-e *dev)
->  {
-> -	struct generic_pm_domain *gpd =3D data;
-> -	struct platform_device *pdev =3D container_of(dev, struct platform_devi=
-ce, dev);
-> -	struct amdgpu_isp *isp =3D container_of(gpd, struct amdgpu_isp, ispgpd);
-> -	struct amdgpu_device *adev =3D isp->adev;
->  	int ret;
-> =20
-> -	if (!pdev)
-> -		return -EINVAL;
-> -
-> -	if (!dev->type || !dev->type->name) {
-> -		drm_dbg(&adev->ddev, "Invalid device type to remove\n");
-> -		goto exit;
-> -	}
-> -
-> -	if (strcmp(dev->type->name, "mfd_device")) {
-> -		drm_dbg(&adev->ddev, "Invalid isp mfd device %s to remove\n",
-> -			pdev->mfd_cell->name);
-> -		goto exit;
-> -	}
-> +	if (dev->pm_domain !=3D &isp->ispgpd.domain)
-> +		return;
-> =20
->  	ret =3D pm_genpd_remove_device(dev);
->  	if (ret) {
-> -		drm_err(&adev->ddev, "Failed to remove dev from genpd %d\n", ret);
-> -		return -ENODEV;
-> +		drm_err(&isp->adev->ddev, "Failed to remove dev %s from genpd %d\n",
-> +			to_platform_device(dev)->mfd_cell->name, ret);
-> +		return;
->  	}
-> +
->  	dev_pm_syscore_device(dev, false);
-> +}
-
-[Severity: Medium]
-Can isp_genpd_remove_device() leave ispgpd powered on after a runtime
-unbind or failed probe?
-
-Unlike genpd_dev_pm_detach(), pm_genpd_remove_device() does not queue
-power_off_work or power off the domain when detaching a device.  If
-ispgpd is GENPD_STATE_ON when a child unbinds (for example,
-amd_isp_dw_i2c_plat_remove() with power/control set to on) or fails probe
-after powering on, nothing gates the ISP until amdgpu is unloaded,
-blocking s2idle.
-
-[ ... ]
-
-> +static int isp_genpd_notify(struct notifier_block *nb, unsigned long act=
-ion,
-> +			    void *data)
-> +{
-> +	struct amdgpu_isp *isp =3D container_of(nb, struct amdgpu_isp, genpd_nb=
-);
-> +	struct device *dev =3D data;
-> +	int r;
-> +
-> +	if (dev->parent !=3D isp->parent || !isp_genpd_member(dev))
-> +		return NOTIFY_DONE;
-> +
-> +	switch (action) {
-> +	case BUS_NOTIFY_BIND_DRIVER:
-> +		r =3D isp_genpd_add_device(isp, dev);
-> +		/*
-> +		 * probe() runs next, whatever the notifier returns. A device
-> +		 * that did not join keeps a NULL pm_domain; its probe may fail
-> +		 * against the unpowered ISP, and hw_init() then removes the
-> +		 * devices.
-> +		 */
-> +		if (r && !isp->genpd_add_err)
-> +			isp->genpd_add_err =3D r;
-> +		return NOTIFY_OK;
-
-[Severity: High]
-Does attaching amd_isp_i2c_designware before probe still leave ispgpd
-powered on across s2idle?
-
-amd_isp_dw_i2c_plat_probe() brackets i2c_dw_probe() with
-dev_pm_genpd_resume() and dev_pm_genpd_suspend(), which call
-genpd_switch_state().  The resume powers ispgpd on and underflows
-suspended_count from 0 to UINT_MAX, and the suspend wraps it back to 0;
-genpd_sync_power_off() then returns early because suspended_count (0)
-does not equal device_count (>=3D 1).
-
-Probe finishes with pm_runtime_set_suspended() and pm_runtime_enable(),
-leaving ispgpd in GENPD_STATE_ON.  During s2idle, dev_pm_syscore_device()
-skips genpd_suspend_noirq() and isp_v4_1_1_hw_suspend() calls
-pm_runtime_force_suspend(), which returns early for an already
-RPM_SUSPENDED device, so the ISP stays powered if no later runtime-PM
-transition occurs (or until unload if i2c_dw_probe() fails).
-
-genpd_switch_state() also skips genpd_lock() for non-IRQ-safe domains,
-racing with concurrent runtime PM on amd_isp_capture.
-
-> +	case BUS_NOTIFY_DRIVER_NOT_BOUND:
-> +	case BUS_NOTIFY_UNBOUND_DRIVER:
-> +		isp_genpd_remove_device(isp, dev);
-> +		return NOTIFY_OK;
-> +	default:
-> +		return NOTIFY_DONE;
-> +	}
->  }
-
-[Severity: Medium]
-Can dynamic pm_genpd_remove_device() on unbind race with
-isp_suspend_device() and cause a use-after-free in genpd?
-
-During live GPU recovery (amdgpu_device_pre_asic_reset() ->
-isp_suspend()), isp_v4_1_1_hw_suspend() runs pm_runtime_force_suspend()
-on each child without taking device_lock(child), while rmmod or sysfs
-unbind can detach the child from ispgpd concurrently:
-
-CPU0 (GPU recovery)                CPU1 (driver unbind)
-isp_v4_1_1_hw_suspend()
-  isp_suspend_device(child)
-    pm_runtime_force_suspend()
-      cb =3D genpd_runtime_suspend
-                                   __device_release_driver(child)
-                                     isp_genpd_notify()
-                                       pm_genpd_remove_device(child)
-                                         genpd_free_dev_data()
-                                           domain_data =3D NULL
-                                           kfree(gpd_data->td)
-                                           kfree(gpd_data)
-      genpd_runtime_suspend(child)
-        gpd_data =3D dev_gpd_data(child)
-        gpd_data->td  <-- NULL deref / use-after-free
-
-The same race applies symmetrically between isp_resume_device() ->
-pm_runtime_force_resume() and genpd_runtime_resume().  Acquiring
-device_lock(dev) around pm_runtime_force_suspend() and
-pm_runtime_force_resume() would serialize against driver unbind.
-
-[ ... ]
-
-> @@ -222,6 +258,26 @@ static int isp_v4_1_1_hw_resume(struct amdgpu_isp *i=
-sp)
->  	return r;
->  }
-> =20
-> +/*
-> + * Power the ISP off and remove its power domain. Neither taking the last
-> + * device out of the domain nor unregistering the domain gates the hardw=
-are,
-> + * and the I2C driver powers the ISP on to remove its adapter, so the do=
-main
-> + * can be left on. Gate it explicitly, so the hardware matches the state=
- that
-> + * pm_genpd_init(..., true) and the SMU assume on the next load.
-> + */
-> +static int isp_v4_1_1_remove_genpd(struct amdgpu_isp *isp)
-> +{
-> +	int r;
-> +
-> +	if (isp->ispgpd.status =3D=3D GENPD_STATE_ON) {
-> +		r =3D isp_poweroff(&isp->ispgpd);
-> +		if (r)
-> +			drm_err(&isp->adev->ddev, "failed to power off ISP (%d)\n", r);
-> +	}
-> +
-> +	return pm_genpd_remove(&isp->ispgpd);
-> +}
-
-[Severity: Medium]
-Does reading isp->ispgpd.status and calling isp_poweroff() before
-pm_genpd_remove() race with genpd_power_off_work_fn()?
-
-While ispgpd is still on gpd_list, genpd_power_off_work_fn() can run
-concurrently until pm_genpd_remove() drains power_off_work:
-
-CPU0 (teardown)                    kworker
-isp_v4_1_1_remove_genpd()
-  ispgpd.status =3D=3D GENPD_STATE_ON
-                                   genpd_power_off_work_fn()
-                                     genpd_lock()
-                                     isp_poweroff()
-  isp_poweroff()  <-- concurrent SMU power-off
-                                     status =3D GENPD_STATE_OFF
-                                     genpd_unlock()
-  pm_genpd_remove()
-    cancel_work_sync(...)
-
-This is also a data race on genpd->status, and if pm_genpd_remove()
-fails with -EBUSY the hardware is gated while ispgpd stays registered as
-GENPD_STATE_ON.  Calling pm_genpd_remove() first drains power_off_work
-while preserving genpd->status, avoiding the race.
-
-[ ... ]
-
-> +	if (isp->genpd_add_err) {
-> +		r =3D isp->genpd_add_err;
-> +		drm_err(&adev->ddev, "failed to add devices to genpd (%d)\n", r);
-> +		goto remove_devices;
->  	}
-
-[Severity: Low]
-Is there a data race on isp->genpd_add_err when child drivers bind
-concurrently?
-
-blocking_notifier_call_chain() holds only a shared read lock on the
-notifier rwsem, and MFD children take distinct per-device locks.  With
-driver_async_probe or parallel udev module loading, isp_genpd_notify()
-and isp_v4_1_1_hw_init() can concurrently write and read plain int
-genpd_add_err.  Making it an atomic_t with atomic_cmpxchg() and
-atomic_read() avoids the data race.
-
-[ ... ]
-
->  static int isp_v4_1_1_hw_fini(struct amdgpu_isp *isp)
->  {
-> -	device_for_each_child(isp->parent, NULL,
-> -			      isp_genpd_remove_device);
-> +	int r;
-> +
-> +	/*
-> +	 * Nothing to undo if hw_init() returned early without the ISP: it
-> +	 * never reached pm_genpd_init(), and pm_genpd_remove() would fault on
-> +	 * the uninitialized domain.
-> +	 */
-> +	if (!isp->isp_cell)
-> +		return 0;
-> =20
-> +	/* The capture and I2C devices left the domain as their drivers unbound=
-. */
->  	mfd_remove_devices(isp->parent);
-> +	bus_unregister_notifier(&platform_bus_type, &isp->genpd_nb);
-> +
-> +	r =3D isp_v4_1_1_remove_genpd(isp);
-> +	if (r)
-> +		drm_err(&isp->adev->ddev, "failed to remove genpd (%d)\n", r);
-
-[Severity: Medium]
-Can an unbound ISP child stay attached to ispgpd and cause a
-use-after-free here under CONFIG_DEBUG_TEST_DRIVER_REMOVE?
-
-After the first probe succeeds and test_remove jumps to re_probe in
-really_probe(), a failure in pinctrl_bind_pins() or dma_configure()
-jumps to pinctrl_bind_failed and skips BUS_NOTIFY_DRIVER_NOT_BOUND.
-The child is left unbound (blocking genpd_power_off()) while still a
-member of ispgpd.
-
-On teardown, mfd_remove_devices() unregisters and frees that unbound
-child without emitting BUS_NOTIFY_UNBOUND_DRIVER.  Because
-isp_genpd_notify() ignores BUS_NOTIFY_DEL_DEVICE and hw_fini() no longer
-sweeps children, the freed platform_device stays on ispgpd.dev_list and
-pm_genpd_remove() fails with -EBUSY, leaving isp->ispgpd on gpd_list
-after struct amdgpu_device is freed.  Detaching on BUS_NOTIFY_DEL_DEVICE
-would close this gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230202010.2723=
-337-1-pratap.nirujogi@amd.com?part=3D1
