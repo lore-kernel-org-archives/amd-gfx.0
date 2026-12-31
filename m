@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BF1606A31F
-	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 17:00:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711B2606A31F
+	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 17:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=353GC8D4
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jtcQrJlc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 83F3E10F478;
-	Thu, 31 Dec 2026 17:00:16 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012005.outbound.protection.outlook.com
- [40.93.195.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D3FAF10F478
- for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 17:00:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0BE8E10F47A;
+	Thu, 31 Dec 2026 17:00:38 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013025.outbound.protection.outlook.com
+ [40.107.201.25])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1FFF610F47A
+ for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 17:00:31 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mwTHugPRxnBT4TKWXjpNy9zmlH2xhBEOgwV+AEGMqwyAngTVlTfsyb7GpUGcajXbJE8tW80J3ldGwYm7GFWmp7ST11YPKR9rJt3gwn5rt6idyy9ouuf0hLz/o4KxQiSHl0jyvt2dSXOBKfxt4oC3DQyEn54+244k8DYjzDIFP8nxcemq6VWlk155OYffpmw9ksdkh9X9duLHdyQyr7arUd4H3sA1zowsZI3PVjeWcrHYRBXvza/WJlO3PnadvI9/jE/Ji1riP94EXLbfP21bMq3XTAK38VqM/d/dX/fOVbyNw3bTaQ36gN0xWk70kzho3Mdg+Qg1O7YVxhn7B79kGw==
+ b=NHR1D91ZYhokznF9nIHIKJk03W5e3vIIwkujZvSfTIFQv8igBQCJ9k4c8S2/uiBSXP1aiGCtxrZl5gmTBh345CP1Zp/7xWYZQu/CzAGxXj8X4UBvDZwz26R+43GGocA0Ts7qMBVCuI2V4IinTIyH3sEQRs0AsubtZzk28xoeRh4PAXg0lUl5vRKj4cUbe+E7hCiGeeKjUJJPwQiYcAXkoo59qKosC2zGajXAIH9w2drXbMBrNfPg11//ngdnebzUKF+I913BZcLjCLiS3OJt9+zN14FU9aCB64EzMo6QLqVBkLhijqQUILVjK2wuXZQFO7lRGt4dk//IscwBUCdx6w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LzZnTmC3qZKym5ekkCSw08wuOSZryi0QYpZ7UVTA6KU=;
- b=wAzER14Y5dDmtowRz5SsU9f8NVBBDOfLWsMMZotsA2I1CVmBRkXp+/VQb5URcqX7NIBnWnqOn8w8DowXqXQGSU348SXNaOQ7xRW/uKYEjUtDvvozF139eUVNRf2f85TvMxEIsv07GBmgDSnaBAYyreXVqsmW1LnwHgbGHPURxq896g71sLLQqjlhpZUcGL3d3jlHhP4hh4/aZlVci4BRFD9rcZWAMDCmO7r+zgpsHiwJ9N8gWGqoCnjnWiEJoDBIRVQbV/9AIz4JZpPTqUMZ4Fl1D+WH6zZ4kfZMOMhED9X/uTBlajA6ZuKlcAM2oMrNBwbTKuHOS1OBOIGDYl/rcA==
+ bh=KQliF4OcnfTm2mVP1DeopjXWLdDg+sU2R7SgpcBvFuI=;
+ b=sDpfiR4wY26vS4gzrUWhwEOIdR5XIatKOos9Sn5cHK7LzNTvlc6yQ/Jp952/c1SFptQA/i4MksdvojhN2mDtSZ/13qc82VOE2y1ZDEZCtP6X5VXWdEWX9tedk8CcDNGGqF8CNqtplTLMFrlOuE+BeiSo7cylI8VkOM83WvFu4NaaIMeFdtrg/Jk/8+OIFXz3TzDAvzJU6aleE6GBan3vvBna3mL2tZk6OFRdX4KiOsnHJ/DZBCfnF1/83czTGwgdP8G0UdYMMvVF4KKGoKIrwzLaYE0WOFY3xVQdmwcrFdoQRJe9jYbYh1mPwfEk1g+G4pUmdu5GcGABC3st7NI+Pg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LzZnTmC3qZKym5ekkCSw08wuOSZryi0QYpZ7UVTA6KU=;
- b=353GC8D4A881tkNYHir70EH81FA7EDJFFYhSvkVFH/Av9bwAPjJRQI51boAj4dfaXDHz508WL50tCw9RYNBYEK15zAtmd/8FVIwojAx0Go4nbZi1acaVhG3t1GN7oVd6LIO8lMa43alulqHtZTHQAVmokHMZ/wTl+iEgwjbMk8E=
-Received: from SJ0PR13CA0086.namprd13.prod.outlook.com (2603:10b6:a03:2c4::31)
- by PH7PR12MB6468.namprd12.prod.outlook.com (2603:10b6:510:1f4::15)
+ bh=KQliF4OcnfTm2mVP1DeopjXWLdDg+sU2R7SgpcBvFuI=;
+ b=jtcQrJlc9W2Gi09f4rGgIRRCO4/5LO6/TqxYBJigtiB4WjvotMJKMl0DyLPL6l8nSwoPuB0UrMqshxgreQgvcoKrV1ZzAT39dRPALFPXx1cy8lPMwq4Oof+XkwehJDTpUd1IWWB5Wl39owMJAX5BARn6OcwyYSAbjaMhPhLtaZc=
+Received: from MW4PR03CA0102.namprd03.prod.outlook.com (2603:10b6:303:b7::17)
+ by BL3PR12MB6524.namprd12.prod.outlook.com (2603:10b6:208:38c::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Thu, 31 Dec
- 2026 17:00:00 +0000
-Received: from MW3PEPF00001656.namprd21.prod.outlook.com
- (2603:10b6:a03:2c4:cafe::6c) by SJ0PR13CA0086.outlook.office365.com
- (2603:10b6:a03:2c4::31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend
- Transport; Thu, 31 Dec 2026 16:59:59 +0000
+ 2026 17:00:25 +0000
+Received: from MW3PEPF00001654.namprd21.prod.outlook.com
+ (2603:10b6:303:b7:cafe::33) by MW4PR03CA0102.outlook.office365.com
+ (2603:10b6:303:b7::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend
+ Transport; Thu, 31 Dec 2026 17:00:24 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,22 +47,25 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- MW3PEPF00001656.mail.protection.outlook.com (10.167.249.200) with Microsoft
+ MW3PEPF00001654.mail.protection.outlook.com (10.167.249.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.2 via Frontend Transport; Thu, 31 Dec 2026 16:59:59 +0000
+ 15.21.804.2 via Frontend Transport; Thu, 31 Dec 2026 17:00:24 +0000
 Received: from MKMANAATHAN01.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 31 Dec
- 2026 10:59:58 -0600
+ 2026 11:00:23 -0600
 From: Abishek Naathan <anaathan@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Alexander Deucher <alexander.deucher@amd.com>, Mario Limonciello
  <mario.limonciello@amd.com>, Christian Koenig <christian.koenig@amd.com>,
- Maharshii Patel <Maharshii.Patel@amd.com>
-Subject: [PATCH v2 0/3] drm/amdgpu: use BACO/BOCO/PX for dGPUs in s2idle
-Date: Thu, 31 Dec 2026 11:59:21 -0500
-Message-ID: <20261231165924.2082-1-anaathan@amd.com>
+ Maharshii Patel <Maharshii.Patel@amd.com>, Abishek Naathan <anaathan@amd.com>
+Subject: [PATCH v2 2/3] drm/amdgpu: split BACO/BOCO/PX entry and exit into
+ helpers
+Date: Thu, 31 Dec 2026 11:59:23 -0500
+Message-ID: <20261231165924.2082-3-anaathan@amd.com>
 X-Mailer: git-send-email 2.54.0.windows.1
+In-Reply-To: <20261231165924.2082-1-anaathan@amd.com>
+References: <20261231165924.2082-1-anaathan@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -71,29 +74,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PEPF00001656:EE_|PH7PR12MB6468:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0f4b7ab6-1caa-49cb-6c38-08df675f8119
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001654:EE_|BL3PR12MB6524:EE_
+X-MS-Office365-Filtering-Correlation-Id: d32d7ec2-08ce-4c2d-43a9-08df675f9016
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|261223233116899003|23010399003|376014|1800799024|36860700016|56012099006|5023799004|11063799006|261009223027099003|3023799007|18002099003|261102123227099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Txwl5dx40qYaz2Ro/Qa4CA/B7SGSOX88ntohl5R4hJZYcIg2AZwbMYqRiehLMoBr8SoTi2pNcAQCeFuR6cdROjuUoz2GG7pHneGbV+X02KdCZeUncjubfFc4YipnXgw6CYkkSnlTtaScxTXFaka6ocWkWlh2rnedCs7i5OAz1WmQrtYleAD9rxTMs4FIDEJN9OlmCeKBEgg7o7X6ioAV6JiPYjsJwQJAOISvZBjH2VCBw2mZ3DZcFnpsKXnzPq3TyY42ISESBtaerFePEIF210TyzE0aN3xWi2M6sieJiUv9LfziZovJXe++cDot2ePZ6ogbxVUu2azsvJl9xICphBXUO6ow9cmyQsz8Txufv/29SSUZbMRrhKTfxZXravjxW0l/Sh7hoxxWOQIjMBKURCUtZySDnLRSRt42vWHElltY1s+hQHtrYk/sjWC2sgm9PhYug5+BwKfc/XaPJnV3LafPQmlcV9XGtaP9TO+LdsmBqa5L8C/fuUSMuAukMbycACiumllWtzAayAiaKbWySPRogd5ReB+8XiY1shD4HKhv+TnDQAJGHtThgKxiZLWOg7xDPo1zCrz8uB2FCmTDvf1eShZOxpSA3kaqsmkalZ6osmYwzTI5XmPbZAXsks3b7VGTa2XtVtq1ERU/QcqG8Q==
+ ARA:13230040|82310400026|261223233116899003|376014|36860700016|23010399003|1800799024|5023799004|11063799006|56012099006|6133799003|18002099003|22082099003|261021123027099003|261021121427099003|261102123227099003|261026121527099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 1ECb1EhYWOehAFJ38OXLxjYcvzVCJVL3OCb0VdLsJzIRPgGWepr+V/B2UMMsp6Vb1bBMR2yM+4efRF+Y8UpGJFrrn9I4iqBGvpau2QcsaPS46g/3LcYi9uUeG41/YjrGI4Ij3yXz03G5MW9+/qJXeOB5tLAFu5m9pdIU5xrmZLQ9THAg2dBueoa4ARgUjkqIzM1MKQmD/TS8rDXjcHwG35IBiaxugMmudy70n6ihkyTdBmzvK974mlnNg0W/2RyMia1O+XU1j0NYz3uERZ+PIkWgQFlDcRaA/3lj5E5slsN036cQCX8/cM4NJaPtHqpyKtcdzXY+pCLTYEgpPPyaiEH08IFyKNCshD/JC95+3WOiU0OU5Pua3SVRKMnZvqcYG90h2/aW2ZFPVqKPwgpAPSeydV8NxGUerDeMWFvTTb5hdUWolsuZM7686G54UoN6j9hTaB8krh7TsT1aWcRlb6u1GcE4XYPAjxGqNDB6T/W9r+GEq9RuHuzROOi6QUWAQRShTATcFt31e29zkzlc4iRnfOZ51NlWmXabjF4mbvcTardLE5V8tMAozDhg1L4H0lzu4A2B+RMBraph9RszM7zSzfD8RzcZZhXFVSFaJfzsu6t53AUI7lLCe+yKm8x0ROBMPANU8Uj1mJRld3zsmXwKbl8hjKAGVBqBAgZ+v4jq/1k3esu6lGQFtOEylcVb
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(261223233116899003)(23010399003)(376014)(1800799024)(36860700016)(56012099006)(5023799004)(11063799006)(261009223027099003)(3023799007)(18002099003)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(10067099003);
+ SFS:(13230040)(82310400026)(261223233116899003)(376014)(36860700016)(23010399003)(1800799024)(5023799004)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261009223027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: WS28elZNnxTVtKTqfiWpVEBX300AMHHx27Lc35xoikjycqKSC2BU9Kv1JGWYsdEVs0Kei57S60tNyaIC1t4X5YuQvRmDa8OcSCMCrvEpUlogqI53YGaDj0NRZf5Rvh4Zl89nMm3PwFwbREDQY4phlhbFYT2IqJ9liVsbxI4/6+IACGGmKpODrLjbQ5R3PwnLQ83uvN9+7iopXZfAxrFLtM9MZc8ZJ62lDAdpmIxNcducQeG/mcdeq3rzCd4ss9miCpLBT5/TGKVxS6KsrN3aM/tMRaitAAuz/KZHpL99+y3MfKkDDC6QKLh3ch/gxW+0dkDkFM1c8rUKy74UButoa6We6d0y3o8059IWGedP2NVmXiCV4UAHbwcrRV+FI5Qy3krbILlG6WYPUgOsGbchjDaLzkrBXggjCqNbBh6n5g1Cwgg94WKW2LyWczUWM0DJ
+X-MS-Exchange-AntiSpam-MessageData-0: fXSyTo/AkAwseSYu54UVTaruNN0DiZeSqCiNdSi3BumqtKetXrH14cJKz7pJD/i8OK6fDzHxstYEu5BQ2TLNL/KGYR1d7+S82+qI6ZDVrOgF3h+QKZ2YDxCB0ZNOcO0JVU2yFAHXsoOh0eeN4Kx08Z5nbZ3ZXGWlNrFGHN3JVZVUGPe7AqVsyDbAnuarXhXmQKyPTgK/wXABvvH8kf1OS9nowgsLaYH7a/3Cvzd+tr9dF6VeaawkWya4c4z40JTJ3q0CAiiMyOT909/K2O6w9pA5Dgxw6oahlZVNm6Vo0E206UNPqM/VLqgAr7fsCTMDGT17UE+/LIqCwwFw1LDxdDEDrTgS3ksLeYPK7buNLPkHDvTLxApEX+lTe43Xqh7evlByVPoUXxJkhasoGYKc3TSR+zNuL36e8rBGuIxm8JDShMuVz8uNPZ+FdZp5Er2C
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 16:59:59.4046 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f4b7ab6-1caa-49cb-6c38-08df675f8119
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 17:00:24.6072 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d32d7ec2-08ce-4c2d-43a9-08df675f9016
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001656.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001654.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6468
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6524
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,94 +107,148 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On desktop systems that keep the GPU powered in s2idle, the dGPU takes
-the S3 path and is left powered on with the SMU turned off for the
-whole sleep. On an RX 9070 the junction temperature rises roughly 13 C
-over 60s and the fan ramps until the system wakes. On wake, the driver
-logs "S3 suspend aborted, resetting...". Reported in
-https://github.com/ROCm/TheRock/issues/9344 (and related #9296).
+From: Alex Deucher <alexander.deucher@amd.com>
 
-The dgpu_s0i3 branch doesn't take effect on these GPUs. in_s3 is set
-for every dGPU on every system suspend, even when the system is really
-doing s2idle. amdgpu_dpm_is_baco_supported() returns 0 while in_s3
-because of the "no BACO in S3" rule, so amdgpu_bxcx_supported() is
-false. Since the suspend is labelled S3, the dgpu_s0i3 part of the code
-gets skipped.
+No functional change, just split the code into helper functions
+so we can use them for s0ix as well.
 
-This set instead sends dGPUs through the runtime PM path in s2idle,
-before in_s3 is decided, using Alex's BXCX helpers so BACO/BAMACO/BOCO/PX
-all go through the same code.
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Abishek Naathan <anaathan@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 97 ++++++++++++++++---------
+ 1 file changed, 63 insertions(+), 34 deletions(-)
 
-1/3: allow the data fabric to sleep (DF cstates) again on resume. The
-     driver disallows it while suspending. After S3 the SMU is
-     reloaded on wake, which clears that, but in BACO the SMU stays
-     alive and the disallow sticks.
-2/3: Alex's patch splitting BACO/BOCO/PX entry and exit into helpers,
-     unchanged.
-3/3: use the helpers on s2idle suspend and resume for dGPUs.
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index d671471fb..99713c90e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -2628,6 +2628,61 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)
+ 	adev->mp1_state = PP_MP1_STATE_NONE;
+ }
+ 
++static int amdgpu_bxcx_enter(struct device *dev)
++{
++	struct pci_dev *pdev = to_pci_dev(dev);
++	struct drm_device *drm_dev = pci_get_drvdata(pdev);
++	struct amdgpu_device *adev = drm_to_adev(drm_dev);
++
++	if (adev->pm.rpm_mode == AMDGPU_RUNPM_PX) {
++		/* Only need to handle PCI state in the driver for ATPX
++		 * PCI core handles it for _PR3.
++		 */
++		amdgpu_device_cache_pci_state(pdev);
++		pci_disable_device(pdev);
++		pci_ignore_hotplug(pdev);
++		pci_set_power_state(pdev, PCI_D3cold);
++		drm_dev->switch_power_state = DRM_SWITCH_POWER_DYNAMIC_OFF;
++	} else if (adev->pm.rpm_mode == AMDGPU_RUNPM_BOCO) {
++		/* nothing to do */
++	} else if ((adev->pm.rpm_mode == AMDGPU_RUNPM_BACO) ||
++		   (adev->pm.rpm_mode == AMDGPU_RUNPM_BAMACO)) {
++		amdgpu_device_baco_enter(adev);
++	}
++
++	return 0;
++}
++
++static int amdgpu_bxcx_exit(struct device *dev)
++{
++	struct pci_dev *pdev = to_pci_dev(dev);
++	struct drm_device *drm_dev = pci_get_drvdata(pdev);
++	struct amdgpu_device *adev = drm_to_adev(drm_dev);
++	int ret;
++
++	if (adev->pm.rpm_mode == AMDGPU_RUNPM_PX) {
++		/* Only need to handle PCI state in the driver for ATPX
++		 * PCI core handles it for _PR3.
++		 */
++		pci_set_power_state(pdev, PCI_D0);
++		amdgpu_device_load_pci_state(pdev);
++		ret = pci_enable_device(pdev);
++		if (ret)
++			return ret;
++		pci_set_master(pdev);
++	} else if (adev->pm.rpm_mode == AMDGPU_RUNPM_BOCO) {
++		/* Only need to handle PCI state in the driver for ATPX
++		 * PCI core handles it for _PR3.
++		 */
++		pci_set_master(pdev);
++	} else if ((adev->pm.rpm_mode == AMDGPU_RUNPM_BACO) ||
++		   (adev->pm.rpm_mode == AMDGPU_RUNPM_BAMACO)) {
++		amdgpu_device_baco_exit(adev);
++	}
++
++	return 0;
++}
++
+ static int amdgpu_pmops_prepare(struct device *dev)
+ {
+ 	struct drm_device *drm_dev = dev_get_drvdata(dev);
+@@ -2944,21 +2999,9 @@ static int amdgpu_pmops_runtime_suspend(struct device *dev)
+ 	if (adev->pm.rpm_mode == AMDGPU_RUNPM_BOCO)
+ 		adev->mp1_state = PP_MP1_STATE_NONE;
+ 
+-	if (adev->pm.rpm_mode == AMDGPU_RUNPM_PX) {
+-		/* Only need to handle PCI state in the driver for ATPX
+-		 * PCI core handles it for _PR3.
+-		 */
+-		amdgpu_device_cache_pci_state(pdev);
+-		pci_disable_device(pdev);
+-		pci_ignore_hotplug(pdev);
+-		pci_set_power_state(pdev, PCI_D3cold);
+-		drm_dev->switch_power_state = DRM_SWITCH_POWER_DYNAMIC_OFF;
+-	} else if (adev->pm.rpm_mode == AMDGPU_RUNPM_BOCO) {
+-		/* nothing to do */
+-	} else if ((adev->pm.rpm_mode == AMDGPU_RUNPM_BACO) ||
+-			(adev->pm.rpm_mode == AMDGPU_RUNPM_BAMACO)) {
+-		amdgpu_device_baco_enter(adev);
+-	}
++	ret = amdgpu_bxcx_enter(dev);
++	if (ret)
++		return ret;
+ 
+ 	dev_dbg(&pdev->dev, "asic/device is runtime suspended\n");
+ 
+@@ -2979,27 +3022,13 @@ static int amdgpu_pmops_runtime_resume(struct device *dev)
+ 	if (!pci_device_is_present(adev->pdev))
+ 		adev->no_hw_access = true;
+ 
+-	if (adev->pm.rpm_mode == AMDGPU_RUNPM_PX) {
++	if (adev->pm.rpm_mode == AMDGPU_RUNPM_PX)
+ 		drm_dev->switch_power_state = DRM_SWITCH_POWER_CHANGING;
+ 
+-		/* Only need to handle PCI state in the driver for ATPX
+-		 * PCI core handles it for _PR3.
+-		 */
+-		pci_set_power_state(pdev, PCI_D0);
+-		amdgpu_device_load_pci_state(pdev);
+-		ret = pci_enable_device(pdev);
+-		if (ret)
+-			return ret;
+-		pci_set_master(pdev);
+-	} else if (adev->pm.rpm_mode == AMDGPU_RUNPM_BOCO) {
+-		/* Only need to handle PCI state in the driver for ATPX
+-		 * PCI core handles it for _PR3.
+-		 */
+-		pci_set_master(pdev);
+-	} else if ((adev->pm.rpm_mode == AMDGPU_RUNPM_BACO) ||
+-			(adev->pm.rpm_mode == AMDGPU_RUNPM_BAMACO)) {
+-		amdgpu_device_baco_exit(adev);
+-	}
++	ret = amdgpu_bxcx_exit(dev);
++	if (ret)
++		return ret;
++
+ 	ret = amdgpu_device_resume(drm_dev, false);
+ 	if (ret) {
+ 		if (adev->pm.rpm_mode == AMDGPU_RUNPM_PX)
+-- 
+2.43.0
 
-Changes after v1
-(https://lists.freedesktop.org/archives/amd-gfx/2026-December/160579.html):
-- Based on Alex's dgpu_s0i3 helper split (now 2/3) and cover all of
-  BACO/BAMACO/BOCO/PX through it, instead of just the BACO case.
-- Dropped the in_s2idle_baco flag. The s2idle path now checks in_runpm
-  and the suspend target state.
-- Squashed the old 3/3 patch into the s2idle patch. BACO is entered in
-  suspend_noirq and left in resume_noirq, so the chip is out of BACO
-  before the GPU's HDMI audio (HDA) function restores its state.
-- KFD processes are suspended and resumed in the s2idle path, as
-  in_runpm makes amdgpu_device_suspend() skip them.
-- DF cstates are re-allowed on every resume, not only after runtime PM,
-  to match the disallow on every suspend. Added the Fixes tag.
-- If suspend fails, the state is put back to its original.
-
-Tested on amd-staging-drm-next e7b61e848, RX 9070, Ryzen 9 5900X.
-
-s2idle via rtcwake -m freeze, 60 s per cycle, headless:
-- with the patches: 3/3 cycles, no suspend-abort reset. Idle: 49 -> 46 C,
-  fan 0 RPM. After a compute load: 65-72 C -> 56-59 C, fan 0 RPM
-- without: 52 -> 65 C, fan 535 -> 1168 RPM, "S3 suspend aborted,
-  resetting..."
-- a ROCm compute job running through the sleeps keeps running with
-  correct results
-- HDMI audio plays on all outputs after resume, no CORB errors
-- idle power 9 W before and after resume
-
-Runtime PM (display off, GPU woken via power/control):
-- without 1/3: 8 W -> 14 W after one BACO cycle
-- with 1/3: stays at 8 W after every BACO cycle
-
-S3 via rtcwake -m mem: 3/3 cycles with a compute job running through
-them, audio works after, normal MODE1 reset at suspend.
-
-With a display attached (DP-3) on the RX 9070: 3/3 cycles, no
-suspend-abort reset, fan 0 RPM after wake, display still enabled.
-Without: 51 -> 61 C, fan 534 -> 1095 RPM, "S3 suspend aborted,
-resetting..."
-
-Also tested s2idle (same tree, 3/3 cycles) on two Ryzen 9000 (Granite
-Ridge) desktops with an iGPU and a dGPU, a Navi 33 (Ryzen 9 9950X3D) and
-a Navi 44 (Ryzen 7 9700X):
-- with the patches: no suspend-abort reset, fan 0 RPM, edge stays at
-  36-37 C, dGPU HDMI audio plays on all outputs after resume
-- without: Navi 33 35 -> 47 C, fan 0 -> 1615 RPM; Navi 44 36 -> 51 C,
-  fan 0 -> 1581 RPM; both "S3 suspend aborted, resetting..."
-- on the Navi 33 system the iGPU's own audio function (not the dGPU's)
-  logs "CORB reset timeout" on every sleep, with and without the patches
-
-1/3 also runs on APUs, so I checked a Strix Point system (Ryzen AI 9 HX
-370, no dGPU) with it off and on: 3/3 s2idle cycles each, last_hw_sleep
-59.7 s out of 60 s both ways, same amdgpu log, no errors.
-
-BOCO/PX (and BAMACO) are not yet tested, as I have no hardware for them
-at the moment. I also don't have an APU + dGPU system that reports
-last_hw_sleep yet, so I can't answer Mario's question about
-last_hw_sleep and the dGPU removed. last_hw_sleep is not available on
-the desktops above (no amd_pmc).
