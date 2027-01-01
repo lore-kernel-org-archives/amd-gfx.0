@@ -2,91 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DFDE606A683
-	for <amd-gfx@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A30606A31F
+	for <amd-gfx@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=INQ5HfaY
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=BtuXYoa8;
+	dkim=fail reason="signature verification failed" header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ajhi0vnT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 35F8E10EC49;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3050610EC46;
 	Sat,  2 Jan 2027 10:51:38 +0000 (UTC)
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
- [209.85.221.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9A7710F55D
- for <amd-gfx@lists.freedesktop.org>; Fri,  1 Jan 2027 00:21:23 +0000 (UTC)
-Received: by mail-wr1-f54.google.com with SMTP id
- ffacd0b85a97d-4efc9afdbe8so5008884f8f.1
- for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 16:21:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798762882; x=1799367682; darn=lists.freedesktop.org;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=JV29fnO0Lg990ytLPFJGSziGbvRzE4DmGHd0p34tDjk=;
- b=INQ5HfaYlqAX+P5mXHR7ZaMwj28IIkNEkcqHY3kpJummj4GcUyD9ZubANctvfVTH+k
- v/jrQpfHT5KE1PJiCu8sR7OJWzflis40zI/CNo+/oLap7pGuNn/AA75zZvHx/GMs0Xqf
- JlvW8rF4/pChCPvu5poPHWD1tnZVcLGqioqHi60tbjwgT8yXbi/v7KfdKgc7t8nK/zjj
- u4b2AscQ6OMow4FKzvvj2aA9BOlr7MWZ1Z0+ybrd55w7jtjA05kEQPNY5/cRj2RBOvzO
- HQaKvtB4ue95Qg7Zpwqbpx+VMhgZQE+6nGCBwfv9xV/dfmXbvHZXJhDIMAenEOpjOmzo
- /JLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798762882; x=1799367682;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=JV29fnO0Lg990ytLPFJGSziGbvRzE4DmGHd0p34tDjk=;
- b=oYu5LFNj4nitrZ/wlEsrOz0qfOSR//xxYxEQOcOIAO08hXsh6gIoU7TzaCBxi+nprP
- 7gAjo8zNUced4g5mutqqo7B+oUYdLlY1XiFpv46Qtg4xo8/3ovonNejYlJkCuklFRssB
- xQT8vkAkEHSAp39tdJXj2WQMEjuBbxeT27xlY16k6e8K0tmoT+KHGEjmdRY0UTPVfDYS
- jSCjiG/adjOWKZqdGtNI1DXWQYVCu1FguN3p5amvik7gM+IuGk+XBxvhft6Bvw8xEPli
- Ra82ddPG8kP3eQT4+zv5cO0OvPmMmBkRwO3JlMVGieqJWZXxpzCYzgUBynuZR6rgEMix
- kGsg==
-X-Forwarded-Encrypted: i=1;
- AL+hErGPpHqUXyufvBTbi1BY/YU05CE/VlgbAJYr7fMD7sd2ABcLwx6xZ7znbwDg+oN6Etj7eEFgicwQ@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGliGnNAlwRlU8QdzoIMMsHWdU7Dl+pVbKaPmOdmzYLW9BZBuaX
- 4lIVWnxqrsIWGeEbsHeGsm1duN/dPOG4ERYrrzfg6AHr7tTY3PkZcXLT
-X-Gm-Gg: AZFdTZe4QzWesq4mmMNONKcL3BRN47HpHfIQYVmHuKwPqE9VFn2EdcSXx+QvXaWyMbo
- WYG6nu9donnCympSud7diNq0cUTwh1i6pJOlpV77rJs8cPPlny/jilEhung1I/Wvq2Vo1r+x3uE
- 2FdTS329uxyekMIwTL7tZCiBMEZms1yUMO87y3Y9Esp5JeEVVgQqYL4ALp5nHVgXidsDChvTwsE
- 4E/dHyZDKqma6BSnyg6n6TAhqx3Z1jZ7brUPkiKsBnDmO2f27y8TVTjrudmO5+X8uq6zOooma95
- qLVUk5CjS1kpTA90IdUcAx+Wk4pAwmXGh7xAKqGGG5xbiAiMC0Kn3KclKhXE+q3ZKYaTNXrdIgZ
- 61Ajj9B9GSJtyphbZpRkTYhmd1y2xvEfSVbBfW1hN1qazgyKZg7PdR97hbgH6dPL0gpvxSVSuDF
- JTfgd1fbFsvg5stv0G3GA/Mr0/EMNLYv7lXImcMH7gKdZL1+GDc1h8jZb9ACq5ENT3g5AnB4IAk
- 70RTdQPInSesS5SFg3jijV4NyBDID5wZVxf6KIteLbQZ3XfjaF/AEObSSSjFfkeF+vpotTevr2e
- p/RZE3NRiJoUw0HGaB/LmXIF7NAoPD9lkm81k9SsR+MrQiHMU/fT0y6kOeE+HuUQfr3l3tCynUm
- WQpY=
-X-Received: by 2002:a05:6000:4515:b0:4f1:71dc:aca2 with SMTP id
- ffacd0b85a97d-4f171dcadcdmr11355389f8f.44.1798762882161; 
- Thu, 31 Dec 2026 16:21:22 -0800 (PST)
-Received: from [192.168.0.13] ([24.133.120.15])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ef86d7efacsm72849226f8f.38.2026.12.31.16.21.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 16:21:21 -0800 (PST)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:21:13 +0300
-Subject: [PATCH 2/2] drm/radeon: Check that async DMA packets fit in the IB
+X-Greylist: delayed 528 seconds by postgrey-1.36 at gabe;
+ Fri, 01 Jan 2027 19:19:24 UTC
+Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de
+ [85.215.255.22])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DAD7310E478
+ for <amd-gfx@lists.freedesktop.org>; Fri,  1 Jan 2027 19:19:24 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1798830438; cv=none;
+ d=strato.com; s=strato-dkim-0002;
+ b=EJ6+F4mVDoynkjmsF/ZR628+5JX2pMCLMoRJxCDk9BapcdDNAKRY/XtT89mC+dRI3R
+ fFK5ccn885r7PQECc/REYk1/5iXN685yKe+B3BEB6QdN4mkFC5JHNgnngNrtD7jUhjK3
+ MvZ0H7vhDvsqdhgekx4Wy0VEV5cA0e0/JzK6LG8vlLj4pyaOKIEn7y8UoVUToOnznf8y
+ B5Eptk/Evug42M3wm0inBGN8x42k7SZ2YjTNR6ZMGl5EuGfwkFCJF2WrVUvzUpP+R+YQ
+ iQGIjC07Ro5Rg8EfyAHj8vcwETwEks/Dxq8igcLNYy7U6wY9jpwn9NNzk5F+sGSgfzl1
+ a4Dw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798830438;
+ s=strato-dkim-0002; d=strato.com;
+ h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+ bh=p+Qoz9S+qSdY+x3x5xdkHCCBsDT7TZSWFLe0y9knjAE=;
+ b=ATPWmSuV2zagb5FMddPp/47YeN7lNbbDn5QQlkCexqk70Jnzbck18Y1WpwWxZoiOSQ
+ GIxPGNNzXWvOfeABqk3LQxx6gtu+/JMvyzL0Bj2xfBZhonOznULye+uLZRndcUPP1abH
+ 8ML7BHQIp/LecO7/ufX5XXEtpiPPueqd0TH8DSOEu2s5qLhEVl6qhBwAy/3637QZtJAm
+ eNANmGFGS7vFU5YH532B7EOfVag05aQA5pPRZMoNnJz4IsQN+/aLcVpuFqnIyCvIHvpn
+ 5loR8kiMyz4Hw0b/4sApIzoxtOOD/dTYcbgllW5VWeRr3qUSSFAXMd7kk7W009k/I5mC
+ OZuA==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798830438;
+ s=strato-dkim-0002; d=hartkopp.net;
+ h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+ bh=p+Qoz9S+qSdY+x3x5xdkHCCBsDT7TZSWFLe0y9knjAE=;
+ b=BtuXYoa8b946tsA/TQqr4P+Zv51apR5DXHzma9LPuKraSeIIKQ58Vxxf1+lnSrNCHh
+ rEd/QOVblaz27HlHmkneqO3q9oW9I+I4oNhJuiPfgoZJYU3+9yqvnZKV72of5lvKmnQe
+ Ka0T51DH8YkdykgMDwuXh+M7aJO/7pztmJUoVYR7B1bet0xH0/dZirCnvq7Dn5QP1SMr
+ +bfaGONskDDaK25gIoguZOm9MDirmXymvb7srl2JEvVxxK+V/ECauTx1xChENU5Ge0WQ
+ UCfobbk6zAb3vwOEpEJebPFL8Loc8FR4frpdeuRh9jrdcQNqMZp+k2YBMSSthX/97Kcq
+ HGfw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798830438;
+ s=strato-dkim-0003; d=hartkopp.net;
+ h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+ bh=p+Qoz9S+qSdY+x3x5xdkHCCBsDT7TZSWFLe0y9knjAE=;
+ b=ajhi0vnTljR0DfwhFSdxDvm1z/zBi3EuQ8Rkko0FC+P3I/vyFSawYxeVbeEhuAVrrR
+ JIHYRIsBnur+ROmyNaBQ==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from vivo.lan by smtp.strato.de (RZmta 55.6.9 AUTH)
+ with ESMTPSA id K2124d301J7IchL
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Fri, 1 Jan 2027 20:07:18 +0100 (CET)
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+To: amd-gfx@lists.freedesktop.org
+Cc: ray.wu@amd.com, alexander.deucher@amd.com, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Oliver Hartkopp <socketcan@hartkopp.net>
+Subject: [PATCH] Revert "drm/amd/display: Enable Replay timing sync by default"
+Date: Fri,  1 Jan 2027 20:07:07 +0100
+Message-ID: <20270101190707.4299-1-socketcan@hartkopp.net>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-radeon-reloc-idx-v1-2-2ccc54b3363c@gmail.com>
-References: <20270101-radeon-reloc-idx-v1-0-2ccc54b3363c@gmail.com>
-In-Reply-To: <20270101-radeon-reloc-idx-v1-0-2ccc54b3363c@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762878; l=10562;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=Y9JYHVcEB60Ly4UJSaEGx0y0FAOpNn7sNTCTNP6m6BI=;
- b=q+lPiK/y83hj/CN46FjPtQBOTG6HhKzkY0+yFTEVYcvxYS5cmfLY57KhpXhUEFeG4j6PumaH8
- 93RZ7m+a51kD0d+lB5WYuaaKEmaL/tU1JkHfezakUbdAZNq2Ic9Si5G
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
+Content-Type: text/plain; charset="us-ascii"
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:51:37 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,272 +83,60 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-r600_dma_cs_parse() and evergreen_dma_cs_parse() only check that the
-packet header is within the IB. They then read and patch the dwords at
-fixed offsets after the header, up to idx + 6 on r6xx/r7xx and idx + 9
-on evergreen/cayman, without checking that those are part of the IB as
-well, and several of the patches happen before the buffer size checks
-that can reject the packet.
+This reverts commit b0b4928e1b282017be0bb7049768d078d01e7816.
 
-So an IB that ends with, for example, a DMA_PACKET_WRITE or a tiled
-DMA_PACKET_COPY header makes the parser read past the IB and add
-relocation offsets to the dwords that follow it. p->ib.ptr comes from
-the shared IB pool, so these are the first dwords of whatever IB was
-allocated after it, possibly another client's IB that was already
-checked, or the guard page at the end of the pool. Any user with access
-to the render node can do this on the DMA rings of these chips.
+Since this commit, an ASUS Vivobook 18 (Ryzen 7 260 / Radeon 780M)
+freezes shortly after the XFCE4 desktop starts and has to be powered
+off:
 
-Check that the whole packet, with the size the parsers already use to
-advance to the next packet, fits in the IB before touching it.
+  Workqueue: amdgpu_dm_irq dm_irq_work_func [amdgpu]
+  RIP: 0010:dmub_replay_enable+0xea/0x100 [amdgpu]
+   edp_set_replay_allow_active+0x169/0x1a0 [amdgpu]
+   dp_handle_hpd_rx_irq+0x4e7/0x720 [amdgpu]
+   handle_hpd_rx_irq+0xed/0x3b0 [amdgpu]
 
-An IB that ends in an incomplete packet used to pass when only the
-header was inspected; it is now rejected. Mesa's r600 driver emits
-complete DMA packets and pads DMA IBs with NOPs, so it isn't affected.
+Disabling PSR and Replay with amdgpu.dcdebugmask=0x410 avoids the
+freeze. v7.4 and f2ff61f518c3, the mainline parent of the drm merge
+361e242db296, are stable without it. Reverting this commit makes the
+machine stable again without the parameter.
 
-Fixes: cf4ccd016bae ("drm/radeon/kms: add 6xx/7xx CS parser for async DMA (v2)")
-Fixes: d2ead3eaf8a4 ("drm/radeon/kms: add evergreen/cayman CS parser for async DMA (v2)")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+Fixes: b0b4928e1b28 ("drm/amd/display: Enable Replay timing sync by default")
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 ---
- drivers/gpu/drm/radeon/evergreen_cs.c | 28 ++++++++++++++++++++++++++++
- drivers/gpu/drm/radeon/r600.h         |  1 +
- drivers/gpu/drm/radeon/r600_cs.c      | 31 +++++++++++++++++++++++++++++++
- 3 files changed, 60 insertions(+)
+Panel: AUO B180UAN01.2 (model 0xa3b2), 48-144 Hz
+DMUB firmware: 0x08006500
+Tested with the revert on AC power only.
 
-diff --git a/drivers/gpu/drm/radeon/evergreen_cs.c b/drivers/gpu/drm/radeon/evergreen_cs.c
-index 9196f85db9..17ec5f49da 100644
---- a/drivers/gpu/drm/radeon/evergreen_cs.c
-+++ b/drivers/gpu/drm/radeon/evergreen_cs.c
-@@ -2919,6 +2919,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 			switch (sub_cmd) {
- 			/* tiled */
- 			case 8:
-+				if (!r600_dma_cs_packet_fits(p, idx, count + 7))
-+					return -EINVAL;
- 				dst_offset = radeon_get_ib_value(p, idx+1);
- 				dst_offset <<= 8;
- 
-@@ -2927,6 +2929,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* linear */
- 			case 0:
-+				if (!r600_dma_cs_packet_fits(p, idx, count + 3))
-+					return -EINVAL;
- 				dst_offset = radeon_get_ib_value(p, idx+1);
- 				dst_offset |= ((u64)(radeon_get_ib_value(p, idx+2) & 0xff)) << 32;
- 
-@@ -2958,6 +2962,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 			switch (sub_cmd) {
- 			/* Copy L2L, DW aligned */
- 			case 0x00:
-+				if (!r600_dma_cs_packet_fits(p, idx, 5))
-+					return -EINVAL;
- 				/* L2L, dw */
- 				src_offset = radeon_get_ib_value(p, idx+2);
- 				src_offset |= ((u64)(radeon_get_ib_value(p, idx+4) & 0xff)) << 32;
-@@ -2981,6 +2987,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2T/T2L */
- 			case 0x08:
-+				if (!r600_dma_cs_packet_fits(p, idx, 9))
-+					return -EINVAL;
- 				/* detile bit */
- 				if (radeon_get_ib_value(p, idx + 2) & (1 << 31)) {
- 					/* tiled src, linear dst */
-@@ -3017,6 +3025,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2L, byte aligned */
- 			case 0x40:
-+				if (!r600_dma_cs_packet_fits(p, idx, 5))
-+					return -EINVAL;
- 				/* L2L, byte */
- 				src_offset = radeon_get_ib_value(p, idx+2);
- 				src_offset |= ((u64)(radeon_get_ib_value(p, idx+4) & 0xff)) << 32;
-@@ -3040,6 +3050,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2L, partial */
- 			case 0x41:
-+				if (!r600_dma_cs_packet_fits(p, idx, 9))
-+					return -EINVAL;
- 				/* L2L, partial */
- 				if (p->family < CHIP_CAYMAN) {
- 					dev_warn_once(p->dev, "L2L Partial is cayman only !\n");
-@@ -3054,6 +3066,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2L, DW aligned, broadcast */
- 			case 0x44:
-+				if (!r600_dma_cs_packet_fits(p, idx, 7))
-+					return -EINVAL;
- 				/* L2L, dw, broadcast */
- 				r = r600_dma_cs_next_reloc(p, &dst2_reloc);
- 				if (r) {
-@@ -3091,6 +3105,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2T Frame to Field */
- 			case 0x48:
-+				if (!r600_dma_cs_packet_fits(p, idx, 10))
-+					return -EINVAL;
- 				if (radeon_get_ib_value(p, idx + 2) & (1 << 31)) {
- 					dev_warn_once(p->dev, "bad L2T, frame to fields DMA_PACKET_COPY\n");
- 					return -EINVAL;
-@@ -3129,6 +3145,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2T/T2L, partial */
- 			case 0x49:
-+				if (!r600_dma_cs_packet_fits(p, idx, 12))
-+					return -EINVAL;
- 				/* L2T, T2L partial */
- 				if (p->family < CHIP_CAYMAN) {
- 					dev_warn_once(p->dev, "L2T, T2L Partial is cayman only !\n");
-@@ -3152,6 +3170,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2T broadcast */
- 			case 0x4b:
-+				if (!r600_dma_cs_packet_fits(p, idx, 10))
-+					return -EINVAL;
- 				/* L2T, broadcast */
- 				if (radeon_get_ib_value(p, idx + 2) & (1 << 31)) {
- 					dev_warn_once(p->dev, "bad L2T, broadcast DMA_PACKET_COPY\n");
-@@ -3191,6 +3211,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2T/T2L (tile units) */
- 			case 0x4c:
-+				if (!r600_dma_cs_packet_fits(p, idx, 9))
-+					return -EINVAL;
- 				/* L2T, T2L */
- 				/* detile bit */
- 				if (radeon_get_ib_value(p, idx + 2) & (1 << 31)) {
-@@ -3228,6 +3250,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy T2T, partial (tile units) */
- 			case 0x4d:
-+				if (!r600_dma_cs_packet_fits(p, idx, 13))
-+					return -EINVAL;
- 				/* T2T partial */
- 				if (p->family < CHIP_CAYMAN) {
- 					dev_warn_once(p->dev, "L2T, T2L Partial is cayman only !\n");
-@@ -3239,6 +3263,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				break;
- 			/* Copy L2T broadcast (tile units) */
- 			case 0x4f:
-+				if (!r600_dma_cs_packet_fits(p, idx, 10))
-+					return -EINVAL;
- 				/* L2T, broadcast */
- 				if (radeon_get_ib_value(p, idx + 2) & (1 << 31)) {
- 					dev_warn_once(p->dev, "bad L2T, broadcast DMA_PACKET_COPY\n");
-@@ -3287,6 +3313,8 @@ int evergreen_dma_cs_parse(struct radeon_cs_parser *p)
- 				dev_warn_once(p->dev, "bad DMA_PACKET_CONSTANT_FILL\n");
- 				return -EINVAL;
- 			}
-+			if (!r600_dma_cs_packet_fits(p, idx, 4))
-+				return -EINVAL;
- 			dst_offset = radeon_get_ib_value(p, idx+1);
- 			dst_offset |= ((u64)(radeon_get_ib_value(p, idx+3) & 0x00ff0000)) << 16;
- 			if ((dst_offset + (count * 4)) > radeon_bo_size(dst_reloc->robj)) {
-diff --git a/drivers/gpu/drm/radeon/r600.h b/drivers/gpu/drm/radeon/r600.h
-index c3e7ef4e0e..db7e2278e9 100644
---- a/drivers/gpu/drm/radeon/r600.h
-+++ b/drivers/gpu/drm/radeon/r600.h
-@@ -54,5 +54,6 @@ void r600_hdmi_enable(struct drm_encoder *encoder, bool enable);
- 
- int r600_dma_cs_next_reloc(struct radeon_cs_parser *p,
- 			   struct radeon_bo_list **cs_reloc);
-+bool r600_dma_cs_packet_fits(struct radeon_cs_parser *p, u32 idx, u32 ndw);
- 
- #endif				/* __R600_H__ */
-diff --git a/drivers/gpu/drm/radeon/r600_cs.c b/drivers/gpu/drm/radeon/r600_cs.c
-index 17b2ff2387..60e1026b75 100644
---- a/drivers/gpu/drm/radeon/r600_cs.c
-+++ b/drivers/gpu/drm/radeon/r600_cs.c
-@@ -2373,6 +2373,25 @@ int r600_dma_cs_next_reloc(struct radeon_cs_parser *p,
- #define GET_DMA_COUNT(h) ((h) & 0x0000ffff)
- #define GET_DMA_T(h) (((h) & 0x00800000) >> 23)
- 
-+/**
-+ * r600_dma_cs_packet_fits() - check that a DMA packet is within the IB
-+ * @p:		parser structure holding parsing context.
-+ * @idx:	index of the packet header.
-+ * @ndw:	size of the packet in dwords.
-+ *
-+ * The DMA parsers read and patch dwords at fixed offsets from the packet
-+ * header, so make sure the whole packet is part of the IB first.
-+ **/
-+bool r600_dma_cs_packet_fits(struct radeon_cs_parser *p, u32 idx, u32 ndw)
-+{
-+	if ((u64)idx + ndw <= p->chunk_ib->length_dw)
-+		return true;
-+
-+	dev_warn_once(p->dev, "DMA packet at %d past CS end %d !\n",
-+		      idx, p->chunk_ib->length_dw);
-+	return false;
-+}
-+
- /**
-  * r600_dma_cs_parse() - parse the DMA IB
-  * @p:		parser structure holding parsing context.
-@@ -2412,12 +2431,16 @@ int r600_dma_cs_parse(struct radeon_cs_parser *p)
- 				return -EINVAL;
- 			}
- 			if (tiled) {
-+				if (!r600_dma_cs_packet_fits(p, idx, count + 5))
-+					return -EINVAL;
- 				dst_offset = radeon_get_ib_value(p, idx+1);
- 				dst_offset <<= 8;
- 
- 				ib[idx+1] += (u32)(dst_reloc->gpu_offset >> 8);
- 				p->idx += count + 5;
- 			} else {
-+				if (!r600_dma_cs_packet_fits(p, idx, count + 3))
-+					return -EINVAL;
- 				dst_offset = radeon_get_ib_value(p, idx+1);
- 				dst_offset |= ((u64)(radeon_get_ib_value(p, idx+2) & 0xff)) << 32;
- 
-@@ -2443,6 +2466,8 @@ int r600_dma_cs_parse(struct radeon_cs_parser *p)
- 				return -EINVAL;
- 			}
- 			if (tiled) {
-+				if (!r600_dma_cs_packet_fits(p, idx, 7))
-+					return -EINVAL;
- 				idx_value = radeon_get_ib_value(p, idx + 2);
- 				/* detile bit */
- 				if (idx_value & (1 << 31)) {
-@@ -2469,6 +2494,8 @@ int r600_dma_cs_parse(struct radeon_cs_parser *p)
- 				p->idx += 7;
- 			} else {
- 				if (p->family >= CHIP_RV770) {
-+					if (!r600_dma_cs_packet_fits(p, idx, 5))
-+						return -EINVAL;
- 					src_offset = radeon_get_ib_value(p, idx+2);
- 					src_offset |= ((u64)(radeon_get_ib_value(p, idx+4) & 0xff)) << 32;
- 					dst_offset = radeon_get_ib_value(p, idx+1);
-@@ -2480,6 +2507,8 @@ int r600_dma_cs_parse(struct radeon_cs_parser *p)
- 					ib[idx+4] += upper_32_bits(src_reloc->gpu_offset) & 0xff;
- 					p->idx += 5;
- 				} else {
-+					if (!r600_dma_cs_packet_fits(p, idx, 4))
-+						return -EINVAL;
- 					src_offset = radeon_get_ib_value(p, idx+2);
- 					src_offset |= ((u64)(radeon_get_ib_value(p, idx+3) & 0xff)) << 32;
- 					dst_offset = radeon_get_ib_value(p, idx+1);
-@@ -2513,6 +2542,8 @@ int r600_dma_cs_parse(struct radeon_cs_parser *p)
- 				dev_warn_once(p->dev, "bad DMA_PACKET_WRITE\n");
- 				return -EINVAL;
- 			}
-+			if (!r600_dma_cs_packet_fits(p, idx, 4))
-+				return -EINVAL;
- 			dst_offset = radeon_get_ib_value(p, idx+1);
- 			dst_offset |= ((u64)(radeon_get_ib_value(p, idx+3) & 0x00ff0000)) << 16;
- 			if ((dst_offset + (count * 4)) > radeon_bo_size(dst_reloc->robj)) {
+Possibly related, same laptop model and DMUB firmware but a BOE panel:
+https://gitlab.freedesktop.org/drm/amd/-/issues/6175
 
+ drivers/gpu/drm/amd/display/modules/power/power_replay.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/display/modules/power/power_replay.c b/drivers/gpu/drm/amd/display/modules/power/power_replay.c
+index 6b1955ff2109..8e2fab1db13c 100644
+--- a/drivers/gpu/drm/amd/display/modules/power/power_replay.c
++++ b/drivers/gpu/drm/amd/display/modules/power/power_replay.c
+@@ -160,11 +160,11 @@ static bool mod_power_update_replay_active_status(unsigned int active_replay_eve
+ 
+ 	*coasting_vtotal = link->replay_settings.coasting_vtotal_table[PR_COASTING_TYPE_NOM];
+ 	ASSERT(link->replay_settings.frame_skip_number_table[PR_COASTING_TYPE_NOM] <= 0xFFFF);
+ 	*frame_skip_number = (uint16_t)link->replay_settings.frame_skip_number_table[PR_COASTING_TYPE_NOM];
+ 
+-	link->replay_settings.config.replay_timing_sync_supported = true;
++	link->replay_settings.config.replay_timing_sync_supported = false;
+ 
+ 	*is_full_screen_video = false;
+ 
+ 	*is_ultra_sleep_mode = false;
+ 
 -- 
-2.98.0
+2.53.0
 
