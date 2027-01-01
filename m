@@ -2,78 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EB7606A31F
-	for <amd-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 22:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42BC606A31F
+	for <amd-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 23:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bomRWKZr
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xm0gS5wQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA4C810E008;
-	Fri,  1 Jan 2027 22:38:45 +0000 (UTC)
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
- [209.85.221.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 79D9E10E008
- for <amd-gfx@lists.freedesktop.org>; Fri,  1 Jan 2027 22:38:39 +0000 (UTC)
-Received: by mail-wr1-f49.google.com with SMTP id
- ffacd0b85a97d-4f221208dadso134477f8f.2
- for <amd-gfx@lists.freedesktop.org>; Fri, 01 Jan 2027 14:38:39 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1A21310EA6D;
+	Fri,  1 Jan 2027 23:55:24 +0000 (UTC)
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
+ [209.85.128.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EC5BC10EA6D
+ for <amd-gfx@lists.freedesktop.org>; Fri,  1 Jan 2027 23:55:17 +0000 (UTC)
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a14so82051945e9.1
+ for <amd-gfx@lists.freedesktop.org>; Fri, 01 Jan 2027 15:55:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798843118; x=1799447918; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798847716; x=1799452516; darn=lists.freedesktop.org;
  h=mime-version:user-agent:content-transfer-encoding:content-type
  :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=ZuoZoVR0kQpwhneInLMBN0BAQs0RR3odPelOJEjJhgg=;
- b=bomRWKZrYvZ5xgzikdLYmhwVnCSyp7zlak64ypQLGvVIlVPo70Qc+2Ris6tOHZd0c2
- b5ptigN0/bAYxtwoh1JN4q91pHCsSxBhYQXaMPNNJmVaf8NeJgos2N7Wp3FeT2D+gVUQ
- +awHaEaMnVHJenY2+3+dKSbiv5y6n6IL9ZGbs7o/asdNDAIE6S0xvkaGYSncKKZkX/3t
- 8013rski4u0Z+d97bF5B7oYpyoekny6X7/e5AQVk3Lm0oGxFRaSspJfWOWsee26lW9cj
- SzgFFLi0j+Sj1Pi3OGXUDECO9NgV4DBE3Reo1CVUJo4mkx9Piq2ARHIrVyyggEfBmiNW
- aZYg==
+ bh=0/DxF35C23Z8j8wLoCYqrxxDvCVehrK2qK4hUnR1HfI=;
+ b=xm0gS5wQ1XRyWssSWHJKfc58+S9FtJlPDUNa/hGS8W0KqTS2MqjceAvEGseAMCPvIs
+ mblhE+qL8rmEVQAktXLUMBeurUZE95XUMYcdS7Q5mzf1jgbt4i6TkhL90dgM3tpweHEz
+ T9fXBBgjXWP911RnqufDJm5hF4qD/oFc3P4Q3DP5iKD3gyvF1SUXJy/PZa7pNhdy+SAi
+ wOru7VHtwQRILHIKZ72XiM6S4/TFchBd49vvgfmSGqfPnWgEzXSdnITeT4JxkCq5lBIS
+ ing7rH3orjIc4DZCdBtgbsIi82z4n47iPQ3yFlavnStdXl2UmExPRBGR2liT3oQVmICF
+ 99SQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798843118; x=1799447918;
+ d=1e100.net; s=20260707; t=1798847716; x=1799452516;
  h=mime-version:user-agent:content-transfer-encoding:content-type
  :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ZuoZoVR0kQpwhneInLMBN0BAQs0RR3odPelOJEjJhgg=;
- b=x1tHnJTW9yiriyhxlyfB57EgrlYZmpwRKuTtdKg4qc2tBk7ZYDdKWTa1Su/gVSNito
- l7EgHocxLo+Goa0MUWC21zeYlshF77GZeb39Cdz03mpDy8Y0MrlNhZBcM6NulmD8Vhp7
- gIo0ZlLaaUtNZiplk1bKtOW3QGpgEEkrxBuLixSGuzTRwmbXanKIcGQ7E10CRKdJY6pl
- gEa5453z/3MZD0h9aDAOieCUHZ8a1V7YK5tWXdSrXjlwDx7GMzzWQkRal7tk0cFlcZae
- 6M6RYSCq5V612V6OhMd4vv7VOv5cx/CPmhEATFPVekZfbteys8nJ4JeqOxQ4RTUsewv9
- Uq1w==
+ bh=0/DxF35C23Z8j8wLoCYqrxxDvCVehrK2qK4hUnR1HfI=;
+ b=lPCxmnAVkSR5QaccLz7PFxKzmEXPZkQGCY/bS2j/gB65k9TkTkWUbE9i/rq6tJCdE1
+ DeIqyHhMCq6L2fZlRZg1C6MzFbuvHVgSbSrGpGeFZcmeOVzO8eiPHkwdMaXOyQhlEmGR
+ PH82ci1jJU6vyzXAUqCLZ1KV0QZtgzM6xe2U9hFroQcCAkwuRgqsKPubpdT9u4NEuFFO
+ wAK0rmPvoCidvEeUtwn4Cv5icSQZR7MY3BEnWXz6AzX5UTgYIxNCRkc3jXvR60cDGhpH
+ USOck8lPJPA47yGy4ZgbZ2trekQtgLmlsh/Fx/IMueNtq/8kPhZivQ2MJUXgDKk7IoT2
+ 4kjw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGOw00A+RZRUy8I+6qF4vvwzgtVjPvISLGJwGphdpB6QhbKAVsBpqEW89hKKwyTrDVKRrc7rkuX@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uElaRWHZDLCnhGhZMfEgV6bvHgg8HbVmh9coiVgB/oMbH7hCngY
- WAhzS1smBq09ShZskpp4ASMhuHwqbstGpTqt0Cd/81AlQMvs9dKmaPMe
-X-Gm-Gg: AZFdTZftOKDHANwozvw39X67PXtbGlqefKqIJlbhpPpbBKiOFfIZkX+Uc/t17s4ttgf
- AAL3fMJSuffZwv4927YYVQAA1pqWfLe1V3gVXeL+e24asFB7RQ5bUudFMfHKFNDh2265PR9HpTz
- VA4Y25SRTmCRfUDfQa/pI1Mr9dJ0qE2Y61jI5aaPLCwIuBNu2X2lrYidhVb7jRkTI+Gf83rdWdN
- yQLBKuZUxYw3+BVnQHpqGpKbi7xPl9q8NdF4zuZdRq+VSRcL0ZeJc4TNts01jlizGc1bZ5/Uc45
- h1zSyC7AeZphIyzDfDEgNVqTrF/UbjTH2GxV0Xf/4qZcXvlmif7+vh7VjkzUjsLbemmDeSXvzr5
- aUJRZMJmZyeb1TR4M757hT8vF8afcGtSADXdWLNhMx84ItBR0oQyKQsB70IsVCiRr9rQYhnAhJx
- WFrgXVFDa82JHLtj8BBz9nPNa6iZXqNL0WNRYPNiyx1t/RsjAuWtfBwMmTtRZVQIk20vvEzMTbV
- /EgwaAOtLn/t9tKZJj/9zOijpbrFu5cJhBUX6e4DRf3R3W4xp9u4oyEzgvKe1O0gldLi2riJKGR
- +6J0e3btHgDyz5hS1cVtLK0IY4I1fLwOnkR1HTEf8CQjkkVdTlu9LgMv2axS0Qxeiu5qJvfwMcs
- mtMnoVvW2npOmo8gAq64nz4ZEvyf+mXIe
-X-Received: by 2002:a05:6000:1889:b0:4ef:b21f:b240 with SMTP id
- ffacd0b85a97d-4effe7bd1fbmr51401297f8f.40.1798843117788; 
- Fri, 01 Jan 2027 14:38:37 -0800 (PST)
+ AL+hErE6VeNd8lql0YKzBy8tBKmS4y5HkuDQEBakCUSHHfPuU0gpLHKX7wPIryMM8L+lB1X5sMxrlHdA@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH3cpQ2be2EYkUnwRSYH1KZBrewAvkB/ntJSHOj6ZnkCT6Z2PNZ
+ H+6zKHn/1HyRs16ppSqzPQKtqgi5l5beq4uFdmDep9Ozn2XUxwOxWHrG
+X-Gm-Gg: AZFdTZcNTSgQjs4XojwD0EWJjqF9QMzTHeyUa++FvoFTzBc+RnJWzQgHUQkJpvdJyPr
+ 9KUuznoJ6U2LilpnVsCBhvyVMCmIUVV7ONESR6VI5CTEt8e4iP4+w3rJeO3GYfbBwI4DBBBfm4x
+ Lg8FOnZznUTBy+QMhRn5FWekqmMY+In851OHxWvqqMYTGLqw1ezZdcKUBwQkLtHUijDeD4IrrjA
+ pV5RMOODdtV+hg/zjiZkj/udZaF7LKiL6k9BexM7Cgp80ltsfagoKqrcG2iGhivOrdiPPe/DpvF
+ MdQazUbhK+HfvM7MyOk91U8ZDLS7IAilkNmXJ8iidd6eao/G5HVff7iLsl7vCS9FJwysdPF2jmq
+ Fj28K1QvDVbQwRpopsdQYj/Ixdk3KoOtWePMrEED/ZUXALqMrRn/IhICsGMKUPhrx5oWg7rL9Uw
+ DGDElizOExghehvd1iaidNSd+7j/ovx3aGfjts/LknPXUg22jm46x8vlekY/i4EcBqO9sOynCnW
+ VCM3JG1NBQMgZhwJKbQPwUABTItdVxBhlOOkpePI2jiRd5WCZ9cd8Vt2zrmRFavZR1T7brCM4BR
+ YxGEsrR/iTGgUXLDse0a9lZ3ozJfCm552h5WJyqXPSUelogbsMMTNqxVMZq3zB2W06f3Gvwm3Zd
+ U7fiEFVg2jIYyWPgleuSKcT5nxse0PHO/
+X-Received: by 2002:a05:600c:3e0e:b0:4bd:d23e:5aa3 with SMTP id
+ 5b1f17b1804b1-4bdd23e5ed3mr501485075e9.15.1798847716126; 
+ Fri, 01 Jan 2027 15:55:16 -0800 (PST)
 Received: from ?IPv6:2a0c:5a87:340b:a900:5d75:ba7d:6381:f5b5?
  ([2a0c:5a87:340b:a900:5d75:ba7d:6381:f5b5])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f14e68a588sm52558213f8f.5.2027.01.01.14.38.34
+ 5b1f17b1804b1-4bdae4edd25sm1024851895e9.11.2027.01.01.15.55.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 01 Jan 2027 14:38:36 -0800 (PST)
-Message-ID: <da82419ac8661d5eff991243f471de70b8e14650.camel@gmail.com>
-Subject: Re: [PATCH v7 08/14] drm/amdgpu/gfx12: add a gfx engine soft reset
+ Fri, 01 Jan 2027 15:55:14 -0800 (PST)
+Message-ID: <f6d38a03c03809042287737758bb0ce62677dccd.camel@gmail.com>
+Subject: Re: [PATCH 02/11] drm/amdgpu/ring: preserve pending backups across
+ reset escalation
 From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
 To: Jesse Zhang <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
 Cc: Alexander.Deucher@amd.com, Christian Koenig <christian.koenig@amd.com>, 
- lijo.lazar@amd.com, mnovales@amd.com
-Date: Fri, 01 Jan 2027 23:38:33 +0100
-In-Reply-To: <20261217063402.2388301-8-Jesse.Zhang@amd.com>
-References: <20261217063402.2388301-1-Jesse.Zhang@amd.com>
- <20261217063402.2388301-8-Jesse.Zhang@amd.com>
+ Lijo.Lazar@amd.com
+Date: Sat, 02 Jan 2027 00:55:12 +0100
+In-Reply-To: <20261222090629.653594-2-Jesse.Zhang@amd.com>
+References: <20261222090629.653594-1-Jesse.Zhang@amd.com>
+ <20261222090629.653594-2-Jesse.Zhang@amd.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -96,54 +97,51 @@ X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-12-17 at 14:32 +0800, Jesse Zhang wrote:
-> Some hangs leave the gfx streaming engine of the CP front-end stuck,
-> eg.
-> waiting for packet data that never arrives. Neither a queue nor a
-> pipe
-> reset can stop it, so they end in a full GPU reset.
+On Tue, 2026-12-22 at 17:05 +0800, Jesse Zhang wrote:
+> From: Timur Krist=C3=B3f <timur.kristof@gmail.com>
 >=20
-> Implement soft_reset_engine() for the graphics engine: halt PFP/ME,
-> pulse GRBM_SOFT_RESET.SOFT_RESET_CPF/CPG with
-> CP_SOFT_RESET_CNTL.GFX_ONLY_SOFT_RESET and GFX_HQD_REG_RESET, restart
-> PFP/ME and map the kernel gfx queue again.
-> MEC, MES and the compute queues keep running. The MES lock is held
-> across
-> the pulse, as MES fetches its queues through CPF, and the CP DMA is
-> drained around it, as a request in flight leaves the ME busy. The
-> hung
-> PFP leaves a VMID reset pending, which the CP must not be doing while
-> it
-> is reset and which survives the pulse: clear CP_VMID_RESET before the
-> pulse and before PFP boots again.
+> A failed queue or pipe reset may already have cleared a ring whose
+> commands are still needed for replay. Comparing guilty fences cannot
+> tell whether that backup is still pending or was replayed on a
+> previous
+> timeout of the same fence.
 >=20
-> MES is suspended meanwhile, and the gfx user queues the reset clears
-> are
-> saved and restored around it. If the CP doesn't go idle, the reset
-> fails
-> and a full reset follows.
+> Track pending backups per ring. Preserve the first backup on
+> escalation,
+> including an empty backup that suppresses replay of a repeated guilty
+> fence. Keep the guilty fence for error completion in that case.
 >=20
-> v4: Implement soft_reset_engine() directly instead of a reset_engine
-> gfx
-> =C2=A0=C2=A0=C2=A0 callback (Timur).
-> v5: Clear CP_VMID_RESET, before and after the pulse (Timur).
-> =C2=A0=C2=A0=C2=A0 Don't restore CP_PFP_IB_CONTROL: RLC sets it again by =
-itself
-> (Timur).
-> v6: Check the HQD restore result and take the existing reset failure
-> =C2=A0=C2=A0=C2=A0 path if the queue owner is busy.
+> Consume the backup after a successful ring test and replay decision.
+> A failed ring test leaves the backup available to the next recovery
+> step. Discard it when full recovery forces fence completion or when
+> pipe recovery leaves the original ring running.
+>=20
+> v2: Skip the begin helper for a guilty ring already backed up by the
+> =C2=A0=C2=A0=C2=A0 failed ring reset (Jesse).
+> v6: Preserve each ring's backup across reset escalation, even if
+> empty.
+> =C2=A0=C2=A0=C2=A0 Clear the pending flag before schedulers resume.
 
-I've got one more concern for this (and GFX11):
-Have you checked stability and power consumption before and after the
-new GFX engine soft reset?
+I see that you've reworked this patch so I took a look.
+I mainly have two concerns about the current version:
 
-The reason I ask that is because on older GPUs, the clock and power
-gating settings need to be re-initialized, ie. UNGATE before the soft
-reset and GATE afterwards (see gfx_v8_0_soft_reset).
-Without that, GFX8 consumes more power after the reset, and GFX6
-becomes unstable (even falls off the PCIe bus).
+1. Now that we introduce the ring_backup_pending field, we can remove
+the guilty_fence field to avoid some confusion because the two are
+somewhat redundant.
 
-Is that not a concern for GFX11-12?
+2. I think the gfx pipe reset change is unnecessary because
+amdgpu_ring_reset_helper_begin() already handles the case when the
+backup is pending so we don't need to add any special casing there.
+Note that amdgpu_gfx_pipe_reset_prepare() already excludes the guilty
+ring from the loop so there is also no need to add any extra code
+there. We just need to make sure to mark the backup as not pending for
+the queues where we didn't call amdgpu_ring_reset_helper_end().
+
+I pushed a new version of this patch here:
+https://gitlab.freedesktop.org/Venemo/linux/-/commit/286f33a80c59c9e3b55329=
+c76a41aabfa5919cbf
+
+Please let me know what you think.
 
 Thanks & best regards,
 Timur
