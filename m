@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11696606A31F
-	for <amd-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 00:29:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10AA606A31F
+	for <amd-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 00:31:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOHLg6mq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N469Vpjo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A425D10E8FE;
-	Fri,  1 Jan 2027 00:29:24 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5B12810E8FE;
- Fri,  1 Jan 2027 00:29:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2412510E917;
+	Fri,  1 Jan 2027 00:31:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1AF0B10E914;
+ Fri,  1 Jan 2027 00:31:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C4921600E3;
- Fri,  1 Jan 2027 00:29:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530CB1F000C4;
- Fri,  1 Jan 2027 00:29:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B4CF941E4B;
+ Fri,  1 Jan 2027 00:31:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721771F000C4;
+ Fri,  1 Jan 2027 00:31:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798763357;
- bh=qSvy1Lwkof2yCFp22Pidc6CsG79B4mAOV8m3zu2kOtE=;
+ s=k20260515; t=1798763463;
+ bh=IlI/qZ9S4bosix6j+X0+1eLYRhLd14U41kgBZESMg7E=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=XOHLg6mq74ln/2I2oJLg41YFiinnA8m6qT9J6KCP2He7AJSJEcBaZDIq6e3yCMaMz
- X+FdCeue4dmp8oPlPUTirSpGLyIzbIlHtDtJg5zOWoCfg7GUGewJzgUvLRwLzmqQVE
- R58bB4YsQDHoJTscMh1/yFxsIHhdYnZsv+7FSoGUFmi4IWjovsBOzQSfR67tKtHwBN
- rYt2hCbjsBPNvHpvraCFlC0M4yK6cISbY92qNZ8gO7W0Ct4Yy0mIxci3J1Lzkjr04+
- 16KIy+YWvwBj3R8BoLSm8sOQ7Wre2fw2exMVIyoVVrc3LNFFE/dUzLyKlD0AGWQK/A
- Cmv/PRcxmoAOA==
-Message-ID: <sashiko-outbox-294383@kernel.org>
+ b=N469VpjorWxL7lKihaj+ojViSxpuOElq0ZwUJ6Db8FHh+NoaUkNmJ+BL/1ErpZbRA
+ tnwKid2UtBOGoRjE3HOjeCITqalEWO6btKEUR+FyhSa1CDkt2+iYAckprtKqjfHKyL
+ g0Wv6aGs5hFH1HK7V8S6oTUN+hlXclMWe+XZiuBwfxval6kMosINcQ6MgNMIEvtjKI
+ OT7+8UkyF/qB32DP0EMtIv5eUeuWD6wVO9+Sf/4heQoE2A7rU/svg5SeF6MUIeTlU1
+ HfF/MK7ipUkmbOZ/ubz+st7DeRVGiS9Yp+8iILEFHBhFOqkQepduysO6Y+c65h3KR1
+ 8rc4V3wMNs4pg==
+Message-ID: <sashiko-outbox-294387@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 2/5] drm/amdgpu: release the display lock when a
- GPU recovery fails
+Subject: Re: [RFC PATCH v3 4/5] drm/amdgpu: restart the schedulers of a
+ failed GPU recovery
 To: "Aaron Dyck" <aaron.p.dyck@gmail.com>, amd-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20270101000016.2000279-3-aaron.p.dyck@gmail.com>
+In-Reply-To: <20270101000016.2000279-5-aaron.p.dyck@gmail.com>
 References: <20270101000016.2000279-1-aaron.p.dyck@gmail.com>
- <20270101000016.2000279-3-aaron.p.dyck@gmail.com>
+ <20270101000016.2000279-5-aaron.p.dyck@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:29:16 +0000
+Date: Fri, 01 Jan 2027 00:31:02 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,522 +54,463 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [High] drm/amd/display: skipped amdgpu_dm_fini() causes UAF and leaks
-  on unload
-- [High] drm/amd/display: CRTC-off commits stall dead DMUB in
-  amdgpu_dm_commit_streams()
-- [High] drm/amd/display: amdgpu_dm_ism_commit_event() ignores
-  dm->ism_disabled
-- [Medium] drm/amd/display: unguarded dc_commit_streams() while
-  display_reset_failed
-- [Medium] drm/amd/display: stale cached_dc_state on overlay-to-native
-  cursor switch
-- [Medium] drm/amd/display: failed S3 dm_suspend() unwinds into full
-  dm_resume()
-- [Medium] drm/amd/display: missing abm_sent on !status drops
-  cached_dc_state
-- [Medium] drm/amd/display: dm_resume() clears display_reset_failed with
-  0 streams
-- [Medium] drm/amd/display: vblank refcount leak and stuck event after
-  failed reset
-- [Medium] drm/amd/display: atomic_remove_fb() fails on multi-CRTC or
-  non-primary FBs
-- [Medium] drm/amd/display: unguarded DMUB and IRQ calls in
-  amdgpu_dm_commit_planes()
-- [Medium] drm/amd/display: unsynchronized dm->ism_disabled races ISM
-  quiesce and enable
-- [Low] drm/amd/display: dc_lock lockdep recursion and order inversion
-  on hive retry
+- [High] drm/amdgpu: amdgpu_device_resume() deadlocks on stopped kept
+  SDMA rings
+- [High] drm/amdgpu: AB-BA deadlock between RPM_SUSPENDING and
+  reset_domain->sem
+- [High] drm/amdgpu: kept unready SDMA rings stay active across runtime
+  resume
+- [High] drm/amdgpu: failed reset restarts schedulers on dead rings with
+  stale ready
+- [Medium] drm/amdgpu: amdgpu_device_sched_reset_failed() skips newly
+  ready rings
+- [Medium] drm/amdgpu: complete_failed_work() starts unready rings
+  without reset flag
+- [Medium] drm/amdgpu: amdgpu_device_settle_kept_rings() races with
+  unbind and runpm
+- [Medium] drm/amdgpu: pcie_reset_ctx.reset_prepared cleared unlocked
+  with plain stores
+- [Medium] drm/amdgpu: restarted non-ready rings silently fail cleaner
+  and UALink jobs
+- [Medium] drm/amdgpu: scheduler workqueues started while holding
+  reset_domain->sem
+- [Low] drm/amdgpu: sched_stopped_for_reset set on
+  need_emergency_restart path
 --
 
-commit ffc3a96ef36621734d64fcb2fc2254607acf10d3
+commit b871af542338e3ad43f98dee379efeb1c9abbf0e
 Author: Aaron Dyck <aaron.p.dyck@gmail.com>
 
-drm/amdgpu: release the display lock when a GPU recovery fails
+drm/amdgpu: restart the schedulers of a failed GPU recovery
 
-This commit tracks when dm_suspend() holds dm->dc_lock for a GPU reset and
-releases the lock on GPU recovery and PCI slot reset failure paths so later
-resets and commits do not deadlock.  It also keeps the saved DC state for t=
-he
-next reset, rejects commits that leave CRTCs active while display recovery
-has failed, updates saved plane addresses for in-flight flips, and tracks I=
-SM
-disable state.
+This commit restarts ring schedulers on the failed GPU recovery path,
+keeping unready TTM buffer-move and VM page-table rings stopped until a
+recovery makes them ready again.  It tracks recovery-stopped rings with a
+new sched_stopped_for_reset flag and adds amdgpu_device_settle_kept_rings()
+to re-stop kept rings after suspend failures, system resumes, and
+vga_switcheroo switch-ons.
 
 Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index 83eb5a7a15c60..8ee583f8e7301 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_device.c
+> index bc5167ba3fcf0..1737b72f13300 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 
 [ ... ]
 
-> @@ -1225,6 +1234,16 @@ STATIC_IFN_KUNIT int dm_sw_fini(struct amdgpu_ip_b=
-lock *ip_block)
->  	struct amdgpu_device *adev =3D ip_block->adev;
->  	struct dal_allocation *da;
+> @@ -1696,6 +1697,8 @@ static void amdgpu_switcheroo_set_state(struct pci_=
+dev *pdev,
+>  		amdgpu_device_resume(dev, true);
 > =20
-> +	/*
-> +	 * Saved by a GPU reset that failed before dm_resume(). hw_fini, and
-> +	 * with it amdgpu_dm_fini(), is skipped for a block left suspended, so
-> +	 * the state is still here and DC was not destroyed.
-> +	 */
-> +	if (adev->dm.cached_dc_state) {
-> +		dc_state_release(adev->dm.cached_dc_state);
-> +		adev->dm.cached_dc_state =3D NULL;
-> +	}
-> +
->  	list_for_each_entry(da, &adev->dm.da_list, list) {
+>  		dev->switch_power_state =3D DRM_SWITCH_POWER_ON;
+> +		/* As at the end of a system resume, see amdgpu_device_complete() */
+> +		amdgpu_device_settle_kept_rings(drm_to_adev(dev));
+>  	} else {
+>  		dev_info(&pdev->dev, "switched off\n");
+>  		dev->switch_power_state =3D DRM_SWITCH_POWER_CHANGING;
 
 [Severity: High]
-Does skipping amdgpu_dm_fini() on unload after a failed reset leave active
-workqueues and sysfs attributes behind that cause use-after-free?
+Can amdgpu_device_resume() deadlock here when a kept SDMA ring is still
+stopped?
 
-When dm_suspend() leaves the display block with status.hw =3D=3D false,
-amdgpu_device_ip_fini_early() skips dm_hw_fini() and amdgpu_dm_fini().
-dm_sw_fini() then frees adev->dm.dmub_srv and drm_dev_put() frees adev while
-resources torn down in amdgpu_dm_fini() remain live:
+On VGA_SWITCHEROO_OFF, amdgpu_switcheroo_set_state() ignores the return
+values of amdgpu_device_prepare() and amdgpu_device_suspend().  If either
+fails after a failed GPU recovery, its error path calls
+amdgpu_device_settle_kept_rings() and stops the kept SDMA scheduler before
+switch-off still powers the GPU down.
 
-- hdcp_destroy() never removes the mode-0664 hdcp_srm sysfs attribute from
-  &adev->dev->kobj, so any unprivileged reader after PCI unbind invokes
-  srm_data_read() on freed adev (or unmapped module text after rmmod).
-- drm_atomic_helper_shutdown() disables all CRTCs and calls
-  dc_allow_idle_optimizations(dm->dc, true), which can schedule
-  adev->dm.idle_workqueue->work; without amdgpu_dm_fini() disabling and
-  flushing it (along with vblank_control_workqueue,
-  hdmi_frl_status_polling_work, and HDCP delayed works), workers keep
-  accessing dc_lock, dm->dc, and freed adev/dmub_srv.
-- Pinned kernel BOs (dmub_bo and boot_time_crc_info.bo_ptr) and dm->dc are
-  also leaked before GMC teardown.
+On the next VGA_SWITCHEROO_ON, amdgpu_device_resume() runs before
+amdgpu_device_settle_kept_rings().  amdgpu_device_ip_resume() re-enables
+TTM buffer functions while pause_submit is still true on the SDMA
+scheduler, and display resume then calls dm_plane_helper_prepare_fb() ->
+amdgpu_bo_pin() -> amdgpu_move_blit() and waits uninterruptibly for a move
+fence that never gets pulled from the entity queue.
 
-[ ... ]
-
-> @@ -1730,8 +1749,18 @@ static int dm_suspend(struct amdgpu_ip_block *ip_b=
-lock)
->  	struct amdgpu_display_manager *dm =3D &adev->dm;
-> =20
->  	if (amdgpu_in_reset(adev)) {
-> +		bool saved_now =3D false;
-> +		/* A failed reset leaves the ISM work disabled */
-> +		bool ism_disabled_here =3D !dm->ism_disabled;
->  		enum dc_status res;
-> =20
-> +		/*
-> +		 * A retry of the same reset (hive, -EAGAIN): this device was
-> +		 * suspended and still holds dc_lock. Its state is saved.
-> +		 */
-> +		if (dm->dc_lock_held_for_reset)
-> +			return 0;
-
-[Severity: Low]
-Can returning early here trigger a lockdep lock-order inversion warning on =
-an
-XGMI hive -EAGAIN retry?
-
-On a multi-GPU DC-enabled hive (such as Vega 20), pass 1 of
-amdgpu_device_asic_reset() acquires dev0->dm.dc_lock then dev1->dm.dc_lock =
-on
-the same thread (which also share one static lockdep class from
-mutex_init()).  If amdgpu_device_reinit_after_reset() resumes dev0 (unlocki=
-ng
-dev0->dm.dc_lock) and then fails amdgpu_ib_ring_tests(dev0) with -EAGAIN
-before resuming dev1, the retry acquires dev0->dm.dc_lock while
-dev1->dm.dc_lock is still held, inverting the lock order relative to pass 1.
+Hibernation rollback hits the same deadlock: dpm_complete(PMSG_THAW) stops
+the kept SDMA ring via amdgpu_device_complete() after amdgpu_pmops_thaw()
+skipped resuming the GPU, and a rollback in hibernation_platform_enter()
+then enters amdgpu_device_resume() via amdgpu_pmops_restore() before
+dpm_complete(PMSG_RESTORE) can restart it.
 
 [ ... ]
 
-> @@ -2020,6 +2113,20 @@ static int dm_resume(struct amdgpu_ip_block *ip_bl=
-ock)
->  	int i, r, j;
->  	struct dc_commit_streams_params commit_params =3D {};
-> =20
-> +	/*
-> +	 * In a GPU reset, dm_resume() can run without a completed dm_suspend()
-> +	 * for that reset: the unwind of a failed suspend calls it before the
-> +	 * ASIC reset when the display was left suspended by an earlier failed
-> +	 * reset. dc_lock is not held for this reset, so the displays cannot be
-> +	 * restored yet. A state saved by the earlier reset, if one is kept,
-> +	 * stays for the next successful reset. Return an error, so that the
-> +	 * block is not marked as resumed and that reset suspends and restores =
-it.
-> +	 */
-> +	if (amdgpu_in_reset(adev) && !dm->dc_lock_held_for_reset) {
-> +		drm_warn(ddev, "display not suspended for this GPU reset, not resuming=
- it\n");
-> +		return -EINVAL;
-> +	}
-
-[Severity: Medium]
-Does this guard miss the unwind of a failed non-reset suspend when an earli=
-er
-GPU reset left the display suspended?
-
-If a later S3 suspend calls dm_suspend() and dm_cache_state() fails,
-dm_suspend() returns early with dm->cached_state =3D=3D NULL while status.h=
-w is
-still false from the earlier failed reset.  amdgpu_device_ip_suspend_phase1=
-()
-then unwinds via amdgpu_device_ip_resume_phase3() -> dm_resume() with
-amdgpu_in_reset(adev) =3D=3D 0.
-
-Because this guard only checks amdgpu_in_reset(adev), dm_resume() runs the
-full S3 resume path, releases cached_dc_state, clears display_reset_failed,
-runs unpaired HDMI CEC and MST resume calls, and returns 0 with 0 streams
-committed while DRM CRTCs remain active.  Subsequent active-CRTC commits th=
-en
-hit DC ASSERT(false) and WARN_ON(!dm->display_reset_failed).
-
-[ ... ]
-
-> @@ -2097,6 +2208,8 @@ static int dm_resume(struct amdgpu_ip_block *ip_blo=
-ck)
-> =20
->  		amdgpu_dm_irq_resume_late(adev);
-> =20
-> +		WRITE_ONCE(dm->display_reset_failed, false);
-> +		dm->dc_lock_held_for_reset =3D false;
->  		mutex_unlock(&dm->dc_lock);
-
-[Severity: Medium]
-Should display_reset_failed be cleared here when cached_dc_state was
-discarded earlier and 0 streams were restored?
-
-Whenever amdgpu_dm_update_saved_planes() releases cached_dc_state as stale
-while DRM CRTCs remain active, the next successful reset copies the 0-stream
-dc->current_state in dm_suspend() and commits 0 streams here.  Clearing
-display_reset_failed then lets subsequent commits on those still-active CRT=
-Cs
-through amdgpu_dm_atomic_check(), causing DC ASSERT(false) on plane flips a=
-nd
-repeated WARN_ON(!dm->display_reset_failed) on connector property updates
-until a full modeset.
-
-In addition, the plane-removal loop in amdgpu_dm_update_saved_planes() does
-not skip native cursor planes, so a combined flip that hides a native cursor
-needlessly discards cached_dc_state even though the disable was already
-written into the shared stream.
-
-[ ... ]
-
-> @@ -4030,6 +4155,84 @@ static void dm_release_self_refresh(struct amdgpu_=
-display_manager *dm,
-
-[ ... ]
-
-> +	/* A plane that leaves the CRTC would stay in the saved state */
-> +	for_each_oldnew_plane_in_state(state, plane, old_plane_state,
-> +				       new_plane_state, i) {
-> +		if (old_plane_state->crtc =3D=3D pcrtc && old_plane_state->fb &&
-> +		    (new_plane_state->crtc !=3D pcrtc || !new_plane_state->fb))
-> +			goto stale;
-> +	}
-> +
-> +	for (i =3D 0; i < count; i++) {
-> +		if (updates[i].plane_info || updates[i].scaling_info)
-> +			goto stale;
-> +
-> +		for (j =3D 0; j < status->plane_count; j++)
-> +			if (status->plane_states[j] =3D=3D updates[i].surface)
-> +				break;
-> +		if (j =3D=3D status->plane_count)
-> +			goto stale;
-> +	}
-
-[Severity: Medium]
-Can an in-flight overlay-to-native cursor transition leave a removed overlay
-cursor plane in cached_dc_state pointing to an unpinned framebuffer?
-
-When a commit switches a CRTC from DM_CURSOR_OVERLAY_MODE to
-DM_CURSOR_NATIVE_MODE, dm_update_plane_state() removes the overlay cursor
-dc_plane_state from dm_state->context while leaving the primary plane point=
-er
-unchanged.  If dc_commit_streams() fails on the unresumed hardware,
-amdgpu_dm_commit_planes() only sets stream_update_needed for
-NATIVE-to-OVERLAY transitions, and the cursor plane still has crtc =3D=3D p=
-crtc
-and fb !=3D NULL.
-
-For a cursor-only commit, planes_count is 0 so amdgpu_dm_update_saved_plane=
-s()
-is skipped; if the primary plane also flips, neither loop above detects the
-cursor_mode change or the orphaned overlay plane in status->plane_states[].
-The old cursor framebuffer is then unpinned while cached_dc_state still
-references it, so the next successful GPU reset scans out unpinned memory.
-
-[ ... ]
-
-> @@ -4423,11 +4640,13 @@ static void amdgpu_dm_commit_planes(struct drm_at=
-omic_commit *state,
->  			dc_exit_ips_for_hw_access(dm->dc);
->  			sr_hold =3D dm_hold_self_refresh(dm, acrtc_state->stream);
->  		}
-> -		update_planes_and_stream_adapter(dm->dc,
-> -					 planes_count,
-> -					 acrtc_state->stream,
-> -					 stream_update_needed ? &bundle->stream_update : NULL,
-> -					 bundle->surface_updates);
-> +		if (!dm->display_reset_failed ||
-> +		    dc_stream_get_status(acrtc_state->stream))
-> +			update_planes_and_stream_adapter(dm->dc,
-> +							 planes_count,
-> +							 acrtc_state->stream,
-> +							 stream_update,
-> +							 bundle->surface_updates);
->  		dm_release_self_refresh(dm, acrtc_state->stream, sr_hold);
->  		updated_planes_and_streams =3D true;
-
-[Severity: Medium]
-Are the surrounding DMUB and interrupt calls in amdgpu_dm_commit_planes()
-also unsafe when display_reset_failed is set?
-
-While update_planes_and_stream_adapter() is skipped above, an in-flight
-commit still runs dc_exit_ips_for_hw_access() and synchronous PSR/Replay
-waits (on PSR-SU dirty-rect changes, immediate flips, ABM updates, and
-amdgpu_dm_enable_self_refresh()) against uninitialized DMUB, which stalls f=
-or
-500 ms with IRQs disabled in dm_execute_dmub_cmd() and busy-waits for ~30.5=
- s
-under dc_lock in set_psr_enable() / dmub_psr_get_state().  On DCE,
-dm_update_pflip_irq_state() also reprograms pageflip interrupts in hardware
-while the display block is suspended.
-
-[Severity: Medium]
-When update_planes_and_stream_adapter() is skipped here, does this leak a
-vblank reference and strand acrtc->event?
-
-Earlier in amdgpu_dm_commit_planes(), dm_arm_vblank_event_pre_programming()
-acquires a vblank reference via drm_crtc_vblank_get().  On DCE,
-dm_arm_vblank_event() has already moved state->event to acrtc->event and set
-AMDGPU_FLIP_SUBMITTED before this point; on DCN, a cursor-only commit with =
-an
-event arms acrtc->event afterwards without setting AMDGPU_FLIP_SUBMITTED,
-bypassing the optimistic-delivery block.
-
-Because display interrupts are disabled and no flip is programmed, no IRQ
-delivers acrtc->event or calls drm_crtc_vblank_put(), causing a 10-second
-flip_done timeout, a leaked vblank refcount, and a stranded event.
-
-[ ... ]
-
-> @@ -5046,6 +5293,7 @@ static void amdgpu_dm_commit_streams(struct drm_ato=
-mic_commit *state,
-> =20
->  	dm_enable_per_frame_crtc_master_sync(dc_state);
->  	mutex_lock(&dm->dc_lock);
-> +	amdgpu_dm_release_stale_dc_state(dm, state);
->  	dc_exit_ips_for_hw_access(dm->dc);
->  	WARN_ON(!dc_commit_streams(dm->dc, &params));
-
-[Severity: High]
-Can accepted all-CRTC-off commits stall on uninitialized DMUB in
-amdgpu_dm_commit_streams() while display_reset_failed is set?
-
-amdgpu_dm_atomic_check() admits commits that leave all CRTCs inactive (for
-client teardown, S3 suspend, or unload) while DMUB is uninitialized and
-PSR/Replay feature flags remain set.  amdgpu_dm_commit_streams() then calls
-amdgpu_dm_pause_self_refresh() and amdgpu_dm_mod_power_update_streams() with
-wait=3Dtrue, holding dm->dmub_lock with local IRQs disabled for 500 ms in
-dm_execute_dmub_cmd() and busy-waiting ~30.5 s under dc_lock in
-set_psr_enable() / dmub_psr_get_state() with ASSERT(0) splats.
-
-Right after dc_commit_streams(), dc_allow_idle_optimizations(dm->dc, true)
-also sets dc_dmub_srv->idle_allowed =3D true against dead DMUB, which sends
-later IPS exit paths into unbounded udelay(1) loops in
-dc_dmub_srv_exit_low_power_state().
-
-[Severity: Medium]
-Should dc_commit_streams() and the post-modeset hardware setup also be
-guarded when display_reset_failed is true and params.stream_count > 0?
-
-An in-flight modeset or plane-topology commit that passed atomic_check befo=
-re
-the reset failed still runs dc_exit_ips_for_hw_access() and
-dc_commit_streams() on the unresumed display block, then starts
-hdmi_frl_status_polling_work, sets panel backlight, re-enables display
-interrupts via manage_dm_interrupts(), and runs mod_power/PSR/Replay setup.
-Even if dc_commit_streams() fails, amdgpu_dm_release_stale_dc_state() has
-already dropped cached_dc_state while acrtc->enabled and interrupts are left
-enabled for an uncommitted stream.
-
-[ ... ]
-
-> @@ -5583,13 +5824,39 @@ static void amdgpu_dm_atomic_commit_tail(struct d=
-rm_atomic_commit *state)
->  		dummy_updates =3D kzalloc(sizeof(struct dc_surface_update) * MAX_SURFA=
-CES, GFP_KERNEL);
->  		if (!dummy_updates)
->  			continue;
-> +
-> +		mutex_lock(&dm->dc_lock);
-> +
-> +		/*
-> +		 * The status is part of the DC state, which only changes with
-> +		 * dc_lock held. After a failed reset the stream is not in it.
-> +		 */
-> +		status =3D dc_stream_get_status(dm_new_crtc_state->stream);
-> +		if (!status) {
-> +			WARN_ON(!dm->display_reset_failed);
-> +
-> +			/*
-> +			 * The other changes are already in the stream. Keep the
-> +			 * HDR packet there too, for the restore after the next
-> +			 * good reset.
-> +			 */
-> +			if (hdr_changed)
-> +				dm_new_crtc_state->stream->hdr_static_metadata =3D
-> +					hdr_packet;
-> +
-> +			mutex_unlock(&dm->dc_lock);
-> +			kfree(dummy_updates);
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Does continuing here without setting abm_sent cause amdgpu_dm_commit_planes=
-()
-to drop cached_dc_state on an ABM change?
-
-When an in-flight commit changes abm_level, amdgpu_dm_atomic_check() adds t=
-he
-affected planes, and the connector loop writes the new abm_level into the
-stream before hitting this continue.  Because abm_sent stays false,
-amdgpu_dm_commit_planes() later sets bundle->stream_update.abm_level and
-stream_update_needed =3D true, which makes amdgpu_dm_update_saved_planes()
-discard cached_dc_state and triggers dc_exit_ips_for_hw_access() and
-dm_hold_self_refresh() on the unresumed hardware.
-
-[ ... ]
-
-> @@ -6602,6 +6869,39 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_check(struct=
- drm_device *dev,
->  		goto fail;
+> @@ -4422,8 +4425,20 @@ void amdgpu_device_complete_failed_work(struct amd=
+gpu_device *adev)
+>  			amdgpu_fence_driver_force_completion(ring, NULL);
 >  	}
 > =20
+> -	for_each_set_bit(i, stopped, AMDGPU_MAX_RINGS)
 > +	/*
-> +	 * A GPU reset failed before the displays were restored: the DC state
-> +	 * saved for the next reset must stay the state of the displays. Reject
-> +	 * a commit after which a CRTC of the commit is active. A commit that
-> +	 * allows a modeset is also rejected when any CRTC of the device is
-> +	 * active after it. A commit after which no CRTC is active is accepted.
-> +	 * -EINVAL lets atomic_remove_fb() retry with the CRTC turned off.
+> +	 * The schedulers that the failed recovery kept stopped start with the
+> +	 * others: their jobs would never be freed (see
+> +	 * amdgpu_ring.sched_stopped_for_reset).
 > +	 */
-> +	if (READ_ONCE(adev->dm.display_reset_failed)) {
-> +		bool active =3D false;
-> +
-> +		if (state->allow_modeset) {
-> +			drm_for_each_crtc(crtc, dev) {
-> +				new_crtc_state =3D drm_atomic_get_crtc_state(state, crtc);
-> +				if (IS_ERR(new_crtc_state)) {
-> +					ret =3D PTR_ERR(new_crtc_state);
-> +					goto fail;
-> +				}
-> +				active |=3D new_crtc_state->active;
-> +			}
-> +		} else {
-> +			for_each_new_crtc_in_state(state, crtc, new_crtc_state, i)
-> +				active |=3D new_crtc_state->active;
-> +		}
-> +
-> +		if (active) {
-> +			drm_dbg_atomic(dev,
-> +				       "display not resumed after a GPU reset, commit rejected\n");
-> +			ret =3D -EINVAL;
-> +			goto fail;
-> +		}
+> +	for_each_set_bit(i, stopped, AMDGPU_MAX_RINGS) {
+>  		drm_sched_wqueue_start(&adev->rings[i]->sched);
+> +		/*
+> +		 * A ring that is not ready is stopped again by the next
+> +		 * recovery.
+> +		 */
+> +		if (amdgpu_ring_sched_ready(adev->rings[i]))
+> +			adev->rings[i]->sched_stopped_for_reset =3D false;
 > +	}
-
-[Severity: Medium]
-Does checking every CRTC on the device when allow_modeset is set leave
-framebuffers pinned on multi-CRTC setups or non-primary planes during
-drm_framebuffer_remove()?
-
-atomic_remove_fb() only disables the CRTC whose primary plane owns the
-removed framebuffer.  On a multi-CRTC setup, disabling CRTC 0 still leaves
-CRTC 1 active, so both passes of atomic_remove_fb() fail with -EINVAL (and
-removing CRTC 1's framebuffer then sees CRTC 0 still active and fails too);
-removing an overlay or cursor framebuffer never disables the CRTC at all.
-Beyond the WARN() in drm_framebuffer_remove(), those framebuffers and their
-GEM BOs remain attached to plane->state->fb and pinned in memory until all
-CRTCs are turned off together or a later reset/resume succeeds.
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c b/driv=
-ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-> index 593f370d38acf..51cba946dbe27 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-> @@ -590,6 +590,11 @@ void amdgpu_dm_ism_disable(struct amdgpu_display_man=
-ager *dm)
->  	 */
->  	lockdep_assert_not_held(&dm->dc_lock);
 > =20
-> +	/* A failed GPU reset leaves the work disabled: do not disable it twice=
- */
-> +	if (dm->ism_disabled)
-> +		return;
-> +	dm->ism_disabled =3D true;
-> +
->  	drm_for_each_crtc(crtc, dm->ddev) {
->  		acrtc =3D to_amdgpu_crtc(crtc);
->  		ism =3D &acrtc->ism;
+>  	up_write(&adev->reset_domain->sem);
+>  }
 
 [Severity: Medium]
-Can setting dm->ism_disabled without a lock before disable_delayed_work_syn=
-c()
-finishes let amdgpu_dm_fini() destroy DC while an ISM worker is still runni=
-ng?
+Does this start unready rings whose sched_stopped_for_reset is false
+without setting the flag?
 
-CPU0 (reset_domain->wq)           CPU1 (PCI remove / unload)
-dm_suspend()                      amdgpu_dm_fini()
-  amdgpu_dm_ism_disable()
-    dm->ism_disabled =3D true
-    disable_delayed_work_sync()
-      [waits for active worker]
-                                    amdgpu_dm_ism_disable()
-                                      if (dm->ism_disabled) return;
-                                    amdgpu_dm_destroy_drm_device()
-                                    dc_destroy(&adev->dm.dc)
-                                    mutex_destroy(&adev->dm.dc_lock)
-  <ISM worker resumes>
-    mutex_lock(&dm->dc_lock)  <-- use-after-free
+A ring can have sched.ready =3D=3D false and sched_stopped_for_reset =3D=3D=
+ false
+while reset_res is non-zero, for example after a failed per-ring reset or
+amdgpu_debugfs_sdma_sched_mask_set() cleared sched.ready before a failed
+recovery.  Because this loop starts every ring in the stopped bitmap
+without setting sched_stopped_for_reset on unready rings, a later
+amdgpu_device_settle_kept_rings() skips a kept unready SDMA ring and leaves
+it running to fail TTM moves and VM PTE updates with -EINVAL.
 
-dm->ism_disabled has no shared lock between amdgpu_dm_ism_disable() (called
-without dc_lock) and amdgpu_dm_ism_enable() (called under dc_lock), and
-callers of amdgpu_dm_ism_disable() are not mutually serialized against
-reset_domain->wq.  Two concurrent callers can also both see
-ism_disabled =3D=3D false and double-disable the work, leaving work->disabl=
-e_depth
-at 2 so the next amdgpu_dm_ism_enable() leaves ISM permanently disabled.
+On the next recovery, amdgpu_device_ring_sched_for_reset() also returns
+false for any unready ring started here, so amdgpu_device_halt_activities()
+leaves that scheduler running during ASIC reset and IP reinitialization.
+
+[ ... ]
+
+> @@ -5767,6 +5786,94 @@ static void amdgpu_device_recovery_put_reset_lock(=
+struct amdgpu_device *adev,
+
+[ ... ]
+
+> +static bool amdgpu_device_ring_keep_stopped(struct amdgpu_ring *ring)
+> +{
+> +	struct amdgpu_device *adev =3D ring->adev;
+> +	unsigned int i;
+> +
+> +	if (amdgpu_ring_sched_ready(ring))
+> +		return false;
 
 [Severity: High]
-Does amdgpu_dm_ism_commit_event() still drive the ISM state machine into id=
-le
-optimizations against uninitialized DMUB while dm->ism_disabled is set?
+Does treating amdgpu_ring_sched_ready(ring) as true assume a failed GPU
+recovery cleared ring->sched.ready on broken rings?
 
-amdgpu_dm_ism_disable() only disables the delayed work items, while
-amdgpu_dm_ism_commit_event() never checks dm->ism_disabled or
-dm->display_reset_failed.  Once amdgpu_dm_reset_failed() releases dc_lock,
-amdgpu_dm_crtc_vblank_control_worker() on vblank disable calls
-amdgpu_dm_ism_commit_event(..., DM_ISM_EVENT_ENTER_IDLE_REQUESTED).
+IP suspend callbacks such as sdma_v6_0_hw_fini(), failed MODE1 and MODE2
+resets (which call pci_clear_master() and return early), and early reinit
+failures all leave ring->sched.ready set to true.  When recovery jumps to
+reset_unlock, amdgpu_device_sched_reset_failed() sees
+amdgpu_device_ring_keep_stopped() return false, restarts the SDMA and other
+kernel schedulers, and clears sched_stopped_for_reset on suspended or
+bus-master-disabled hardware.
 
-When dm_ism_get_idle_allow_delay() returns 0 (the normal steady state),
-DM_ISM_EVENT_IMMEDIATE synchronously transitions into OPTIMIZED_IDLE without
-using any delayed work, calling amdgpu_dm_sw_counter_freeze() on unresumed
-OTG hardware and dc_allow_idle_optimizations(dm->dc, true) on uninitialized
-DMUB.  That sets dc_dmub_srv->idle_allowed =3D true, so the next IPS exit in
-dc_dmub_srv_exit_low_power_state() hits ASSERT(0) and can spin indefinitely
-in its unbounded udelay(1) loops.  When the delay is non-zero, the FSM also
-transitions into HYSTERESIS_WAITING while mod_delayed_work() is dropped,
-leaving it stuck without an armed timer after dm_resume() re-enables ISM.
+Because amdgpu_job_run() only cancels user_submission jobs when reset_res
+is non-zero, kernel TTM clears, buffer moves, and VM PTE unmaps proceed
+into amdgpu_ib_schedule(), write doorbells to dead hardware, and hang.  On
+a subsequent recovery, amdgpu_device_pre_asic_reset() then force-completes
+those unexecuted hw_fences, letting TTM and VM code treat skipped VRAM
+clears and PTE unmaps as done.
+
+> +	for (i =3D 0; i < adev->mman.num_buffer_funcs_scheds; i++)
+> +		if (adev->mman.buffer_funcs_scheds[i] =3D=3D &ring->sched)
+> +			return true;
+> +
+> +	for (i =3D 0; i < adev->vm_manager.vm_pte_num_scheds; i++)
+> +		if (adev->vm_manager.vm_pte_scheds[i] =3D=3D &ring->sched)
+> +			return true;
+> +
+> +	return false;
+> +}
+
+[Severity: Medium]
+Can restarting other non-ready rings cause cleaner-shader and UALink kernel
+jobs to fail silently?
+
+amdgpu_gfx_run_cleaner_shader() checks ring->sched.ready without holding
+reset_domain->sem, so a cleaner-shader submission can race with a failed
+recovery that marks a compute ring not ready.  When the restarted scheduler
+runs the job, amdgpu_ib_schedule() rejects it with -EINVAL, but
+amdgpu_gfx_run_cleaner_shader_job() ignores f->error after dma_fence_wait()
+and reports success even though the cleaner shader never ran.
+
+Similarly, when adev->sdma.has_page_queue is set, buffer_funcs_scheds and
+vm_pte_scheds track only page.sched and omit sdma.instance[].ring.sched
+used by UALink.  amdgpu_ualink_remote_mem_rw_sdma() also ignores
+fence->error after dma_fence_wait_timeout(), so a rejected -EINVAL job
+returns 0 and copies stale staging buffer data on reads.
+
+[ ... ]
+
+> +static void amdgpu_device_settle_kept_rings(struct amdgpu_device *adev)
+> +{
+> +	int i;
+> +
+> +	/*
+> +	 * A runtime suspended device is not settled. The runtime suspend
+> +	 * started its kept schedulers, and the runtime resume does not
+> +	 * stop them again. A device that vga_switcheroo has switched off
+> +	 * is not settled either: its prepare and suspend started them, and
+> +	 * the switch-on settles them, unless the device is runtime
+> +	 * suspended then. While a PCI error recovery holds the reset lock,
+> +	 * the schedulers are its own, and waiting for the lock with
+> +	 * device_lock held would block it for ever, see
+> +	 * amdgpu_device_complete_failed_work().
+> +	 */
+> +	if (!atomic_read(&adev->reset_domain->reset_res) ||
+> +	    adev_to_drm(adev)->switch_power_state =3D=3D DRM_SWITCH_POWER_OFF ||
+> +	    pm_runtime_suspended(adev->dev) ||
+
+[Severity: High]
+Does skipping the settle on runtime PM leave kept unready SDMA rings
+running across runtime resume?
+
+Runtime suspend starts kept unready SDMA schedulers via
+amdgpu_device_complete_failed_work().  On runtime resume,
+amdgpu_device_resume() clears cancel_kernel_jobs and re-enables TTM buffer
+functions, and if the SDMA ring stays not ready (for example when
+amdgpu_ib_ring_tests() fails its IB test and clears ring->sched.ready
+without failing resume), amdgpu_pmops_runtime_resume() returns without
+calling amdgpu_device_settle_kept_rings().
+
+With the SDMA scheduler running and sched.ready =3D=3D false,
+amdgpu_ib_schedule() rejects TTM moves, VRAM clears, and VM PTE unmaps with
+-EINVAL.  TTM and VM callers ignore fence errors (freeing pages still
+mapped by GPU PTEs and skipping VRAM clears), and the -EINVAL stays on the
+entity so drm_sched_entity_error() in amdgpu_job_prepare_job() permanently
+poisons TTM move and VM PTE entities even after a later recovery succeeds.
+
+> +	    READ_ONCE(adev->pcie_reset_ctx.reset_prepared))
+> +		return;
+
+[Severity: Medium]
+Can this READ_ONCE() observe a stale reset_prepared =3D=3D true after PCI e=
+rror
+recovery has already released reset_domain->sem?
+
+Both amdgpu_pci_recovery_failed() and amdgpu_pci_resume() release
+reset_domain->sem before clearing pcie_reset_ctx.reset_prepared, and
+callers such as amdgpu_switcheroo_set_state() and runtime PM do not hold
+device_lock:
+
+CPU0                              CPU1
+amdgpu_pci_resume()               amdgpu_switcheroo_set_state()
+  amdgpu_device_recovery_put_reset_lock()
+                                  amdgpu_device_settle_kept_rings()
+                                    READ_ONCE(...reset_prepared)  <-- true
+                                    return;  <-- skips settle
+  ...reset_prepared =3D false;
+
+All three writes to pcie_reset_ctx.reset_prepared in
+amdgpu_pci_error_detected(), amdgpu_pci_recovery_failed(), and
+amdgpu_pci_resume() are also plain stores racing with READ_ONCE() here and
+in amdgpu_device_complete_failed_work().  Clearing reset_prepared with
+WRITE_ONCE() before releasing reset_domain->sem (and setting it with
+WRITE_ONCE()) would close both the race window and the data race.
+
+> +
+> +	down_write(&adev->reset_domain->sem);
+
+[Severity: High]
+Can taking reset_domain->sem here cause an ABBA deadlock with runtime PM?
+
+pm_runtime_suspended() is false while adev->dev is in RPM_SUSPENDING.  If
+amdgpu_device_prepare() or amdgpu_device_suspend() fails during
+amdgpu_pmops_runtime_suspend(), it calls amdgpu_device_settle_kept_rings()
+and blocks on reset_domain->sem while holding adev->dev in RPM_SUSPENDING.
+
+Meanwhile, a GPU recovery holding reset_domain->sem suspends the integrated
+HDA audio function in amdgpu_device_suspend_display_audio() (dropping its
+runtime PM supplier reference on adev->dev) and later calls
+amdgpu_device_resume_display_audio() -> pm_runtime_resume() on the audio
+function.  Because pci_create_device_link() links the audio function to
+adev->dev with DL_FLAG_PM_RUNTIME, rpm_get_suppliers() calls
+rpm_resume(adev->dev) and sleeps uninterruptibly waiting for RPM_SUSPENDING
+to finish:
+
+CPU0                              CPU1
+----                              ----
+RPM_SUSPENDING(adev->dev)
+                                  down_write(&reset_domain->sem)
+down_write(&reset_domain->sem)
+                                  wait RPM_SUSPENDING(adev->dev)
+
+ *** DEADLOCK ***
+
+CPU0: amdgpu_pmops_runtime_suspend() -> amdgpu_device_prepare() ->
+      amdgpu_device_settle_kept_rings()
+CPU1: amdgpu_device_gpu_recover() -> amdgpu_device_gpu_resume() ->
+      amdgpu_device_resume_display_audio() -> pm_runtime_resume() ->
+      rpm_get_suppliers() -> rpm_resume()
+
+> +	for (i =3D 0; i < AMDGPU_MAX_RINGS; ++i) {
+> +		struct amdgpu_ring *ring =3D adev->rings[i];
+> +
+> +		if (!ring || ring->no_scheduler ||
+> +		    !ring->sched_stopped_for_reset)
+> +			continue;
+> +
+> +		if (amdgpu_ring_sched_ready(ring)) {
+> +			drm_sched_wqueue_start(&ring->sched);
+> +			ring->sched_stopped_for_reset =3D false;
+> +		} else if (amdgpu_device_ring_keep_stopped(ring)) {
+> +			drm_sched_wqueue_stop(&ring->sched);
+> +		}
+> +	}
+> +	up_write(&adev->reset_domain->sem);
+> +}
+
+[Severity: Medium]
+Can this race with driver unbind and runtime suspend because none of the
+pre-checks, drm_dev_enter(), or ring->sched.sched_rq are checked under
+reset_domain->sem?
+
+amdgpu_pci_remove() calls amdgpu_device_complete_failed_work() to start
+kept SDMA rings before drm_dev_unplug(), before pm_runtime_get_sync(), and
+before vga_switcheroo_unregister_client() in amdgpu_device_fini_sw().  A
+concurrent vga_switcheroo switch-on or failing runtime suspend can enter
+amdgpu_device_settle_kept_rings() right afterward:
+
+CPU0                              CPU1
+amdgpu_pci_remove()               amdgpu_switcheroo_set_state()
+  complete_failed_work()            settle_kept_rings()
+    starts kept SDMA ring             down_write(&reset_domain->sem)
+  drm_dev_unplug()                    drm_sched_wqueue_stop()  <-- re-stops
+  ... waits on SDMA work  <-- hangs
+
+Because amdgpu_device_fini_sw() also calls amdgpu_fence_driver_sw_fini() ->
+drm_sched_fini() before vga_switcheroo_unregister_client(), omitting
+drm_dev_enter() and a !ring->sched.sched_rq check also lets a concurrent
+switch-on call drm_sched_wqueue_stop() on a torn-down scheduler.
+
+On non-PX switcheroo clients with BACO runtime PM, switch-on can likewise
+check pm_runtime_suspended() =3D=3D false before a concurrent runtime suspe=
+nd
+starts kept rings and enters amdgpu_device_evict_resources(), then re-stop
+the kept SDMA ring and deadlock eviction.
+
+[ ... ]
+
+> @@ -5782,10 +5889,11 @@ static void amdgpu_device_halt_activities(struct =
+amdgpu_device *adev,
+>  		for (i =3D 0; i < AMDGPU_MAX_RINGS; ++i) {
+>  			struct amdgpu_ring *ring =3D tmp_adev->rings[i];
+> =20
+> -			if (!amdgpu_ring_sched_ready(ring))
+> +			if (!amdgpu_device_ring_sched_for_reset(ring))
+>  				continue;
+> =20
+>  			drm_sched_wqueue_stop(&ring->sched);
+> +			ring->sched_stopped_for_reset =3D !amdgpu_sriov_vf(tmp_adev);
+> =20
+>  			if (need_emergency_restart)
+>  				amdgpu_job_stop_all_jobs_on_sched(&ring->sched);
+
+[Severity: Low]
+Should setting sched_stopped_for_reset be skipped when
+need_emergency_restart is true?
+
+When need_emergency_restart is set, amdgpu_device_gpu_recover() jumps to
+reset_unlock with r =3D=3D 0 so the schedulers stay permanently stopped, wh=
+ile
+preserving any earlier non-zero reset_res.  Leaving sched_stopped_for_reset
+set on ready rings lets a later amdgpu_device_settle_kept_rings() call
+drm_sched_wqueue_start() and undo the emergency halt.
+
+[ ... ]
+
+> @@ -6011,6 +6122,43 @@ static void amdgpu_device_display_reset_failed(str=
+uct list_head *device_list)
+
+[ ... ]
+
+> +static void amdgpu_device_sched_reset_failed(struct list_head *device_li=
+st)
+> +{
+> +	struct amdgpu_device *tmp_adev =3D NULL;
+> +	int i;
+> +
+> +	/* Order the reset_res store, see amdgpu_device_sched_resume() */
+> +	smp_wmb();
+> +
+> +	list_for_each_entry(tmp_adev, device_list, reset_list) {
+> +		for (i =3D 0; i < AMDGPU_MAX_RINGS; ++i) {
+> +			struct amdgpu_ring *ring =3D tmp_adev->rings[i];
+> +
+> +			if (!ring || ring->no_scheduler ||
+> +			    !ring->sched_stopped_for_reset ||
+> +			    amdgpu_device_ring_keep_stopped(ring))
+> +				continue;
+> +
+> +			drm_sched_wqueue_start(&ring->sched);
+> +			/* A ring that is not ready is stopped again by the next recovery */
+> +			if (amdgpu_ring_sched_ready(ring))
+> +				ring->sched_stopped_for_reset =3D false;
+> +		}
+> +	}
+> +}
+
+[Severity: Medium]
+Should this check !amdgpu_device_ring_sched_for_reset(ring) instead of
+!ring->sched_stopped_for_reset, matching amdgpu_device_sched_resume()?
+
+If a per-ring reset in amdgpu_job_timedout() fails after clearing
+ring->sched.ready (for example in vpe_v_6_1_ring_stop()) and escalates to a
+full recovery, amdgpu_device_halt_activities() skips that ring and leaves
+sched_stopped_for_reset false.  If amdgpu_device_ip_resume_phase2() then
+restores that ring to sched.ready =3D=3D true before another IP block fails,
+this loop still skips it, leaving a ready ring permanently stopped and
+hanging any jobs queued on it until unbind or suspend.
+
+[ ... ]
+
+> @@ -6295,8 +6443,11 @@ int amdgpu_device_gpu_recover(struct amdgpu_device=
+ *adev,
+>  	if (!amdgpu_sriov_vf(adev) &&
+>  	    (r || !(job_signaled || need_emergency_restart)))
+>  		atomic_set(&adev->reset_domain->reset_res, r);
+> -	if (r)
+> +	if (r) {
+>  		amdgpu_device_clear_asic_reset_res(&device_list, reset_context);
+> +		if (!amdgpu_sriov_vf(adev))
+> +			amdgpu_device_sched_reset_failed(&device_list);
+> +	}
+>  	/* The device list is protected by the reset lock, released below */
+>  	if (r && !amdgpu_sriov_vf(adev))
+>  		amdgpu_device_wedged_collect(&device_list, &wedged);
+
+[Severity: Medium]
+Can starting the scheduler workqueues while reset_domain->sem is still
+write-locked trigger a lockdep warning in amdgpu_device_skip_hw_access()?
+
+amdgpu_device_sched_reset_failed() calls drm_sched_wqueue_start() before
+amdgpu_device_wedged_collect(), amdgpu_device_display_reset_failed(), and
+amdgpu_device_recovery_put_reset_lock() release reset_domain->sem:
+
+CPU0                              kworker (submit_wq)
+amdgpu_device_gpu_recover()
+  /* holds write reset_domain->sem */
+  amdgpu_device_sched_reset_failed()
+    drm_sched_wqueue_start()
+                                  amdgpu_job_run() (kernel job)
+                                    amdgpu_ib_schedule() -> WREG32()
+                                      amdgpu_device_skip_hw_access()
+                                        down_read_trylock() fails
+                                        lockdep_assert_held()  <-- WARN
+  amdgpu_device_recovery_put_reset_lock()
+
+amdgpu_device_settle_kept_rings() has the same window when it calls
+drm_sched_wqueue_start() on ready rings before subsequent
+drm_sched_wqueue_stop() calls and up_write(&adev->reset_domain->sem).  In
+both paths, kernel jobs can also issue doorbell or MMIO writes concurrently
+while reset_domain->sem is write-locked.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101000016.2000=
-279-1-aaron.p.dyck@gmail.com?part=3D2
+279-1-aaron.p.dyck@gmail.com?part=3D4
