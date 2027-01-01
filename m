@@ -2,82 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A06606A697
-	for <amd-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 00:00:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00033606A6AD
+	for <amd-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 00:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rX08vC4O
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7TFO7Zp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DCB2C10F4B0;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6A15510E8F9;
 	Fri,  1 Jan 2027 00:00:31 +0000 (UTC)
 Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com
  [209.85.160.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2E85B10E8FA
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 894C810E903
  for <amd-gfx@lists.freedesktop.org>; Fri,  1 Jan 2027 00:00:23 +0000 (UTC)
 Received: by mail-qt1-f170.google.com with SMTP id
- d75a77b69052e-5624ef6e300so28692751cf.0
+ d75a77b69052e-5607be82928so138076641cf.1
  for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 16:00:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1798761622; x=1799366422; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=gXGJp6DDDvwFBUCCqJHsmipwtSTCKSW9cvdOKwX3ZbQ=;
- b=rX08vC4OUuaCw5V5ipSqMKCI1ZFXyZXDJjlb0yyp6FPE0jRoR7ewVMxAXIw6YOGnbA
- neysOcKcDVdb1BfVXZf87s5RsPAM0yW/oZ3kXnsdg0Jf33Ud/46UWL/dKrKs5nHnKOTl
- BIr15yxQCFCqbSDhPAbdGNUp3m4QuwY6TwhD2nUzubsvR4/+t3u69OOo6hyKpT4qhEFJ
- GS46l+1kvT1r6Adi/DnUaEKNklNyFNZ5ZqjjXas8/LuRAGxd8tvTK4yBITePKJe9VTky
- 1Io5/Bh+5Zgrs7yb1etszhpYsZm/WX2YXlQCe2dzAwZR8j2QMVdNYGb/nfh35H//Lyzd
- 5VIg==
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=PDQEGgit1c1eVFfyJt0TT6fr4+9MnYZt/HqUzz1I3/Q=;
+ b=r7TFO7ZpXHcnSEuy3Gw9nrnboOmf1oyQGNqDRUH9zly2TkFd6/OCy10KP0BYiE+VPg
+ OlF3N6XXO5h9Id5vIbQtoU71GGy1YjtNj7ZrSy/2kgr/50aQ47Rd2XV4CniNUkmciRJ7
+ 7kmtFQ8XgA5xpsvlNy1IvsgUVXLkpyDLeNUqOBa3l30XtyRdtmRnWqChmId7ZPoLvzks
+ rbV4La6qF5enYpeHk54aoMih2Pd44QLGDPW8Kn6sMfp4u4W45X1l5lY4IV+1MiIzfiLE
+ 5w6WjJwaRgj+IKN4JRwQbxekRGbgwct/iJFbyZWW2RyHnHbjX3WtW54DGFEm5I2b9+Td
+ vbQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1798761622; x=1799366422;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gXGJp6DDDvwFBUCCqJHsmipwtSTCKSW9cvdOKwX3ZbQ=;
- b=LiHCx7PaM9QGDCqQ7fME7SYsraMBGjClQ7tBgbniuLH/RIsmt0mO2+870u9GFacUgx
- COBjrvCcpPegMHuXtHkzLhCNpm6mdG+H9rilY4cPFIZ2LWGUUAg7AGt35p1tT9AZl1d8
- 2jj7IoRy1pax8Vo0JMZ2vNVCXw0Y/q2G5CjCoT0nWUcszbn1cKrXfsK68hJSk0zhRGfU
- M1gkAakwNeEUUC23md0wtoNKsZt1sD60Jpag/N1wZY0u0s3dZRFlry0QarC1mB8CqV/t
- EMULbi1yqTi3m18P8H1iPlEGfSoZZCFm0+PHOPyQkbDuSnSfwARYbfv6SSK3HsPUvXn1
- iDHA==
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=PDQEGgit1c1eVFfyJt0TT6fr4+9MnYZt/HqUzz1I3/Q=;
+ b=vUw2V7cfFKh1wSHLpmG3s026teFBCbNik3BaEy4tFgrp+5fpw+dn5p/lb6S/FqZVq9
+ IQZlxExKricu+n0BDvslsVYbRngzWJ1Hm8Xk5xZs6em660YP2ZK55zoxqGBs0FkuLLC9
+ j5wka1mgIiKVfuCqcx/nHMR+9UhyvQhDTp87jt5PVt+mVli6/OFvvsYd+xMUm/+B9EM2
+ 0Rrq+3USAP26fG4di+Nh6dmAK28LOxgyHh8Hq61TuIPtxzYQkCiaRuseMux5qTAu0byX
+ b6iCW4JK9mfdHYQV/I06iE28lPKw0fP+n5EvAHEzgagdk+rgz4AeK1OAqmMLlujVPhnD
+ T7rA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHyAxRnFPzOBt9qWFmk80msxzhZO1f3uHD7CLTRKGbFUNAfR2Ond+ih0jhhaJ/QfRQcpHwSh1V/@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHz4RsfxWtZU2noTJU7JfwbHIZcvEn8a88gGpSpHbQfkDTI0S2G
- ejCjj4FfVG1jp1jZe8oS+kdhJaqwXcAvHIeeoRnZigh8lLdHKojl8Num
-X-Gm-Gg: AZFdTZfHTABMjLhyrWM692uNJatiTWh9N3bVluvr3LjgjHjWBNVf18VA0NQ8QwSC2U4
- irTitfPE4xdkaPDroBuVtS7nzF/DIqoYGTaSnqHaePU8YQHINZveldce77xznb+NmEmShCU1n0B
- bmkSFTsTtCq/02ulVuXbas2nEx24pZZ2zulQzDj/Wd3+oul9CIRTLqqW2/KYKxtxBW0Cl2Wvkln
- HWdD7fZ6h+NCG4yLPSoDz3awTpSkZOtcGnM8tj80oYc1SYFxON7jpcCxSwNinY+YuRtXH6Z1mOF
- zUx7SYSDAALLe2OTbwvIqCcpTKTnC0pvxSSFAcsEgPSpjXU9lrAPcohXytxJVpDKjqmRbOZa3wZ
- /Y5eHYAXoWo/qfsTbLLP00xcBc92v0PuvcuUzujym28JCrxbjd18pj9EBbIK2VP7xppzUXC4cr2
- 3iOanxA3AfsUYngX00HQ2EMZIE7iArDeSHPo+pOieRk2NgbuWhJkvT6RYQMOnh9KFzk9ZXddzwZ
- jLXyr+TUY+2Bc/9GLCmk+pHsGHo0eH6Xy6WQxuT5+WtNpoX3f2Rrz32lxeZ9xr0bTZ2AZftn8rr
- xWcAfQGGI+x4hSA12cMRZLzkOfDTQ3i3VONOBKA4uOrre8e/jqis/EVL86mV2+n072cVnlS8DvU
- km/wW5wJvjQIwHIKE/l50U80/01xiUYOBmud115PssjBcQzZm/DPTZMyg
-X-Received: by 2002:a05:622a:356:b0:560:757a:55d2 with SMTP id
- d75a77b69052e-5608f3beb54mr516690851cf.10.1798761620828; 
- Thu, 31 Dec 2026 16:00:20 -0800 (PST)
+ AL+hErFx5uvkVnmsCoOlg1C/v851oZijRVbe6bn5VzQeSFoDk7mCO+/pP5Gll8NVYVe9DmmupNEOryab@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFErGD2tA7UygCyjDxc+wwK5R1ylT7x/w/5j+XmE9Vv8ZyNttoG
+ cwqS/VJxuRFw+Ce3Q4KzRnBvz+RXp/3M6q5w5e6pK+utj4TA/vI4YT3d
+X-Gm-Gg: AZFdTZf/JggppyX7CYTwifmHbO1bZ6NsGTCci78BIN8lhQ35/mPKUyBMlhAws8b5Ljg
+ GgC49XuN5th0UxrbWI7BbXH6KBw3zvVM5lsVFrVJoK1fWIMqyxM3b+g7qjQZ3V8If0z+3bkx0sw
+ GbnTe3ORcN7PLdiHEOUIOZ34EQeCyj1PppXFibqKwcY7y/sHKh3wc42fbw7yajQtqBUA6gSDwV4
+ spIHGebIFdjKbzMe86w0IzZlGtqa9pm91aSJHN75ptNL84ESz+m2lUpDrgQzxCdxJKIboNNkVAX
+ QErr2uIHMYwf5ekdbDcfrC8dV2OEmmi6ZDeduJINsKH9lmt7YukfctCBz8LechSdVdZY8hDF59F
+ +b22KDrxiSx8vHqM+hXnf0RBG6rukJ6sjqBDmBs09pbztsqnZNQBNGfQNi7Y3tYZIBJBeeZCz0O
+ sZgW6PP+5S6U8GxJ0HkhbCQkRd8wi38lPn6WDc5bo+dUIoQ7ZAq+mEoi1wKaPmG1fkx/C94uSZX
+ h1htMf7tcN5CD3A7kENXjUDhgD05qCWcNU53I7DOlLNPgVGYf2QCc142ofEB3A6W1Idxz5Hx6hV
+ 09wpaXAvFaCD0Y1A03rwKiA0OX8ZCiCzBcKDRsWAtOVJQXyOSeDqcGhVbYTIS9T5zsM2XVOI9A8
+ rQiXTnVA2vqob9qub1yF5BhmF7fdEKg+oMh6+PLIzVQM36F3/xj1DeOTsuMg71Whx5j87rQ==
+X-Received: by 2002:ac8:5703:0:b0:562:5a97:5184 with SMTP id
+ d75a77b69052e-5625a975961mr59629281cf.57.1798761622139; 
+ Thu, 31 Dec 2026 16:00:22 -0800 (PST)
 Received: from server01.dyck.services
  (hlfxns016cw-156-57-141-101.dhcp-dynamic.fibreop.ns.bellaliant.net.
  [156.57.141.101]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5606a68193fsm305529521cf.24.2026.12.31.16.00.19
+ d75a77b69052e-5606a68193fsm305529521cf.24.2026.12.31.16.00.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 16:00:20 -0800 (PST)
+ Thu, 31 Dec 2026 16:00:21 -0800 (PST)
 From: Aaron Dyck <aaron.p.dyck@gmail.com>
 To: alexander.deucher@amd.com, christian.koenig@amd.com,
  amd-gfx@lists.freedesktop.org
 Cc: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
  matthew.brost@intel.com, phasta@kernel.org, dakr@kernel.org,
  dri-devel@lists.freedesktop.org, Aaron Dyck <aaron.p.dyck@gmail.com>
-Subject: [RFC PATCH v3 2/5] drm/amdgpu: release the display lock when a GPU
- recovery fails
-Date: Thu, 31 Dec 2026 20:00:13 -0400
-Message-ID: <20270101000016.2000279-3-aaron.p.dyck@gmail.com>
+Subject: [RFC PATCH v3 3/5] drm/amdgpu: keep user work off a device whose GPU
+ recovery failed
+Date: Thu, 31 Dec 2026 20:00:14 -0400
+Message-ID: <20270101000016.2000279-4-aaron.p.dyck@gmail.com>
 X-Mailer: git-send-email 2.52.1
 In-Reply-To: <20270101000016.2000279-1-aaron.p.dyck@gmail.com>
 References: <20270101000016.2000279-1-aaron.p.dyck@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -89,873 +91,1210 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During a GPU recovery, amdgpu_device_ip_suspend_phase1() calls
-dm_suspend(), which disables the ISM work, takes dm->dc_lock, saves the
-DC state in dm->cached_dc_state and commits a state with no streams.
-dm_resume() restores the saved state, enables the ISM work again and
-releases the lock. It runs from amdgpu_device_ip_resume_phase3(), which
-amdgpu_device_reinit_after_reset() calls after phase 2.
+A failed GPU recovery is recorded in reset_res of the reset domain, but
+only the debugfs recovery file reads it. User submissions are still
+accepted, their jobs reach hardware that was not recovered, and every
+job timeout starts another reset on it. On a Raphael iGPU whose VCN
+failed a MODE2 reset, the ring reset started by the next timeout spun in
+a register poll (soft lockup).
 
-If the recovery fails earlier, dm_resume() does not run and dc_lock
-stays held. For example, if an IP block fails to resume in
-amdgpu_device_ip_resume_phase2(), the recovery goes to its out label and
-then to reset_unlock. The PCI error recovery leaves the lock held in the
-same way when amdgpu_pci_slot_reset() fails. The next recovery of the
-device then blocks in dm_suspend(), and display commits on the device
-wait for the lock as well.
+While reset_res is nonzero, that is until a recovery succeeds:
 
-dm_suspend() now sets dm->dc_lock_held_for_reset when it returns with
-dc_lock held for a reset. dm_resume() clears it before it unlocks. On
-the failure path of amdgpu_device_gpu_recover() and of
-amdgpu_pci_slot_reset(), before the reset lock is released, the new
-amdgpu_dm_reset_failed() clears the flag and releases dc_lock, without
-accessing the hardware. The release runs on the thread that took the
-lock. At reset_unlock it is called for every outcome: it does nothing
-unless the flag is set, so a successful recovery is not changed.
+ - Command submission and user queue creation and signaling return
+   -ENODEV. -ECANCELED would make userspace create a new context and
+   submit again, only to fail the same way.
+ - User jobs already queued are completed with -ECANCELED without
+   running, once the next patch restarts the stopped schedulers.
+ - Job timeouts and the user queue hang detection start no reset. A
+   recovery started through debugfs still runs and clears the state if
+   it succeeds, as does a successful PCI error recovery.
 
-When a reset of an XGMI hive is retried (-EAGAIN), dm_suspend() runs
-again for a device that still holds dc_lock for this reset; it now
-returns 0 instead of taking the lock a second time.
+The -ECANCELED stays on the entity of the context, so after a
+successful recovery later submissions to that context fail with it and
+userspace creates a new context. User jobs are marked with a new flag
+in amdgpu_cs_pass1(), because job->vm does not identify them (the UVD
+and VCE physical mode clears it).
 
-The saved DC state is kept. The hardware state of a failed reset has no
-streams, so the next dm_suspend() for a reset reuses the saved state
-instead of copying the empty one. When that reset succeeds, dm_resume()
-commits the saved streams and the displays come back.
+A failed recovery sends a wedged uevent after the reset locks are
+released, with the rebind and bus reset methods for a dGPU. An APU gets
+no method (WEDGED=unknown): a rebind did not restore the Raphael iGPU,
+and the APU shares its bus with other functions of the SoC.
 
-Until then, the display must not change behind the saved state, and the
-hardware was not resumed (DMUB not initialized, display interrupts
-disabled), so a commit would run against it: page flips time out, and
-a modeset programs hardware that is not running. The new
-dm->display_reset_failed makes amdgpu_dm_atomic_check() reject, with
--EINVAL, a commit after which a CRTC of the commit is active. A commit
-that allows a modeset is also rejected while any CRTC of the device is
-active after it. A commit after which no CRTC is active is accepted, so
-that atomic_remove_fb() can turn the CRTC of a removed framebuffer off
-after its first attempt is refused, and so that the driver can unload. A
-modeset commit that is accepted makes the saved state stale;
-amdgpu_dm_commit_streams() releases it, and the next reset saves the
-current state. A client that drives two displays, or that removes a
-framebuffer from an overlay or cursor plane, still gets the WARN from
-drm_framebuffer_remove() while the reset has failed. The flag is cleared
-when dm_resume() restores the displays after a reset, and at a full
-resume (S3), which restores them from the atomic state and releases a
-saved state that is left.
+The health check failure path and a failed reset of the PCI error
+recovery store their failure the same way. The latter sends no event, as
+the PCI core reports it. Also release the reset lock on
+pci_channel_io_perm_failure, where neither slot_reset() nor resume()
+follows and the lock was held for ever. None of this applies to an
+SR-IOV VF: its reset result is not stored.
 
-A commit that passed the check before the reset failed is not stopped by
-it: if it waits for dc_lock, it runs once the lock is released. Its page
-flip can then time out. A modeset, and a commit that adds, replaces or
-removes a plane (see below), program DC while the hardware is not
-resumed; a modeset also releases the saved state.
+Kernel jobs are not skipped while the device is in use, because TTM and
+the VM code do not check the error of their fences. An unbind, shutdown
+or suspend must not wait for them, so these paths call
+amdgpu_device_complete_failed_work() (the teardown completion): it
+cancels the queued kernel jobs and force-completes those on the rings,
+and a suspend then counts a VRAM loss. The hardware may not be stopped
+at this point and could still access memory; this risk is accepted so
+that teardown does not block.
 
-A client that flips every frame normally has such a commit waiting when
-the reset fails. DC cannot apply its plane updates, because the stream
-is not in the hardware state, and it asserts when asked to, so
-amdgpu_dm_commit_planes() does not make the DC call. The commit still
-unpins the previous framebuffer. The saved state shares its stream and
-plane states with the commit, and its plane address is still that of the
-previous framebuffer, so the next successful reset would scan out memory
-that is no longer pinned. With dc_lock held, amdgpu_dm_commit_planes()
-now calls amdgpu_dm_update_saved_planes(), which writes the new
-framebuffer address into the saved plane state. The native cursor is
-written into the stream itself (dc_stream_set_cursor_attributes() and
-dc_stream_set_cursor_position()), which the saved state shares, so a
-flip that carries the cursor plane keeps the saved state as well: the
-cursor update is not counted as a stream update for this check. If the
-commit changes more than that (a plane or scaling info update, a stream
-update such as color management, ABM or VRR info packets, or a plane
-that leaves the CRTC or loses its framebuffer), the saved state is
-released instead, as after a modeset, and the displays stay off after
-the next successful reset until a modeset. For the native cursor, the
-loss of its framebuffer releases the saved state only when the same
-commit also updates a plane of the CRTC. A commit that only hides the
-cursor keeps the saved state: the disable is written in place into the
-stream that the saved state shares. The addresses are not refreshed in
-dm_resume() from the atomic state: in a reset, dm_resume() runs without
-the modeset locks and cannot read the plane states safely.
+The unbind of a failed device can still print WARNINGs from
+amdgpu_irq_put() and gpu_buddy_fini(), because of the state that the
+failed recovery left (interrupt references not taken again, VRAM still
+allocated).
 
-The connector loop of amdgpu_dm_atomic_commit_tail() now looks up the
-stream status with dc_lock held, so a commit that waited there does not
-use the status of a DC state that has been freed. When the stream has no
-status after a failed reset, the loop skips the DC call and keeps a new
-HDR metadata packet in the stream, so that the next good reset restores
-it. If the saved state was released and a later reset succeeds, a client
-that kept running flips on a stream that is not in the DC state, and DC
-asserts once; a connector property commit in that state warns each time.
+A VRAM wipe that is cancelled, or force-completed by any recovery or
+SDMA ring reset (also on a healthy device), no longer leaves its memory
+marked as cleared. GTT pages of moves made in the failed state are
+allocated zeroed.
 
-A commit that adds, replaces or removes a plane carries DM state (on DCE
-and on DCN before 3.2 every commit that allows a modeset replaces its
-planes), so amdgpu_dm_commit_streams() commits its streams again on the
-hardware that was not resumed, as for a modeset. If DC accepts them, the
-stream has a status again, amdgpu_dm_update_saved_planes() returns
-early, and the next dm_suspend() for a reset saves the current state
-instead of the kept one. The saved state is released by the helper only
-if DC refuses the streams. Which of the two happens on hardware that was
-not resumed has not been confirmed.
+Known limits:
 
-The ISM work stays disabled while the display block is not running:
-amdgpu_dm_ism_disable() and amdgpu_dm_ism_enable() now keep a flag
-(dm->ism_disabled) and do nothing when the state would not change, so
-the second dm_suspend() of a failed reset does not disable it twice. The
-two error exits of dm_suspend() enable it again only if that call
-disabled it. Before, each of these exits left one disable count behind.
+ - Kernel jobs on a failed engine, and all jobs that were on the
+   hardware when a health check failed, stay pending until a recovery
+   succeeds or a teardown, and processes waiting for them block. In
+   the RHEL 9 backport a process with such a job stays in D state at
+   exit until an unbind.
+ - A later successful recovery force-completes pending kernel jobs, so
+   their moves, clears and page table updates are taken as done
+   (existing reset behavior).
+ - A buffer whose clear is cancelled by a suspend or runtime suspend can
+   expose old VRAM contents. A later patch of this series clears such
+   buffers with the CPU.
+ - A wipe skipped because of an error left on a TTM entity can still
+   leave its memory marked as cleared. A later patch of this series
+   runs VRAM clears despite that error.
+ - A suspend to RAM and resume does not clear reset_res. Syncobj waits
+   do not report fence errors, so a job completed with -ECANCELED looks
+   completed to them.
+ - The teardown completion is skipped while a PCI error recovery is in
+   progress: waiting for the reset lock under device_lock would
+   deadlock with it. A runtime suspend of a dGPU can block before
+   reaching the completion, and then blocks an unbind or shutdown too;
+   a system suspend with a task in uninterruptible wait is aborted
+   with -EBUSY. Both as before this patch.
+ - After a failed slot reset or a permanent failure of the PCI error
+   recovery, the schedulers that amdgpu_pci_error_detected() stopped
+   stay stopped until a later recovery or a teardown.
+ - A link failure that the PCI core has not yet flagged can still be
+   reported as a failed recovery.
+ - The wedged event prerequisites of drm-uapi.rst are not all met: GEM,
+   VA and mmap ioctls still work.
 
-dm_resume() can also run in a reset without a completed dm_suspend() for
-that reset: when dm_suspend() fails, the unwind in
-amdgpu_device_ip_suspend_phase1() calls it before the ASIC reset if an
-earlier failed reset left the display suspended. It now returns -EINVAL
-without touching the hardware. Without the check it would restore the
-displays from the saved state before the ASIC reset and unlock a mutex
-that is not held. With no saved state it would also pass NULL to
-link_enc_cfg_copy(). The unwind only logs the error. The display block
-is not marked as resumed, so the next recovery suspends it again,
-reusing a saved state that is kept, and its resume restores the
-displays.
+Tested on a Ryzen 5 7600X (Raphael iGPU) with an RX 5700 XT, on
+amd-staging-drm-next at commit e7b61e848adb ("drm/amdgpu: clear ring
+backup pointer on init failure") and on a RHEL 9 backport
+(5.14.0-741.29.1.el9_9), with injected and forced reset failures. Most
+results are from an earlier version of this patch. The tests that reach
+the code changed since were repeated once per kernel, with the same
+results. With the series, a forced failure was followed by no further
+reset, new submissions got -ENODEV and one wedged event was sent. With
+this, the display lock and the scheduler restart patches, an unbind with
+a kernel job pending returned; without this patch it hung on
+amd-staging. Also run with injected failures: the suspend paths (8 runs
+per kernel, new VRAM_CLEARED buffers read as zero), the health check
+path, and the PCI error callbacks through a test-only stand-in.
 
-When dm_suspend() fails in a recovery while an earlier failed reset left
-the display block suspended, the ASIC reset still runs (an error of
-amdgpu_device_pre_asic_reset() does not stop it), and
-amdgpu_device_ip_resume_phase3() calls dm_resume() again afterwards. It
-returns -EINVAL, and the recovery fails with it even if every other
-block came back. The displays stay off until a recovery in which
-dm_suspend() succeeds.
+A MODE2 reset also failed by itself twice on RHEL, with versions that
+differed from this one only in the APU wedged method: -ENODEV, one
+wedged event, no hung task, and the unbind returned. This version, one
+run per kernel: the iGPU sent WEDGED=unknown; an injected health check
+failure of the RX 5700 XT sent WEDGED=rebind,bus-reset.
 
-dm_resume() for a suspend that is not a reset now releases a saved state
-that a failed reset left, with dc_lock held, and clears
-display_reset_failed.
+Not tested: a real PCI error or bus failure, XGMI, partition devices,
+SR-IOV and user queues (compiled only), the job_signaled change, the
+early returns of the health check failure path, runtime PM on
+amd-staging (the RX 5700 XT did not runtime suspend there; the path ran
+on RHEL), and lockdep.
 
-With the lock released, a later recovery of the failed device reaches
-amdgpu_device_ip_suspend_phase2(). The hw_fini callbacks of GFX and GMC
-then call amdgpu_irq_put() for interrupt references that
-amdgpu_device_ip_late_init() did not take again, because the failed
-recovery did not reach late_init. amdgpu_irq_put() warns and returns
--EINVAL without changing the count. The imbalance is not new, but the
-WARNING was not reachable before this change, because the recovery
-blocked in dm_suspend() first.
-
-At unload, the display block of a failed reset is still suspended, so
-hw_fini and amdgpu_dm_fini() are skipped. dm_sw_fini() releases the
-saved state and the DMUB service. The DC instance, the display
-workqueues, the HDCP state, the DMUB and boot-time CRC buffers and the
-display IRQ and HPD state are not released: they are leaked. Before this
-change, unload blocked on dc_lock instead.
-
-Testing: on one machine, a Ryzen 5 7600X (Raphael iGPU, VCN 3.1.2) with
-an RX 5700 XT (Navi 10), on amd-staging-drm-next at commit e7b61e848adb
-("drm/amdgpu: clear ring backup pointer on init failure"), built as
-7.2.0, and as a backport to RHEL 9 (5.14.0-741.29.1.el9_9), with this
-series and with subsets of it (the VRAM clear patch always together with
-the patch that keeps user work off a failed device). The results below
-are from an earlier version of that patch. The tests that run through
-the code changed since then were repeated once with the series on each
-kernel (see that patch), with the same results for this patch; the
-counts below do not include these runs. Test-only patches injected the
-failures. For the real failure, a test-only patch skipped the per-ring
-reset after a VCN job timeout, so the full MODE2 reset ran and failed on
-the hardware (vcn_dec_0 ring test, -110).
-
-The backport kernel has no ISM. In the display tests the iGPU's HDMI
-connector was forced on with a 1080p EDID through debugfs (no monitor
-attached), and a test-only patch failed the recovery after the IP
-resume, before the display resume.
-
- - Without this patch, a later recovery blocked in dm_suspend() and the
-   hung-task check, set to panic for the tests (hung_task_panic=1),
-   panicked the machine (6 of 6 runs on amd-staging, 4 of 4 on RHEL);
-   with it, in none (10 and 8 runs), and a new client's modeset was
-   rejected.
- - A client doing page flips (modetest): the recovery returned -110 and
-   dc_lock was released once. The DC call of the flip that waited for
-   dc_lock was skipped. After the next successful recovery, the same
-   client was scanned out again at 1920x1080, from the framebuffer of
-   the flip that had waited (6 runs on amd-staging, each with a
-   different subset of the series that contains this patch; 1 run on
-   RHEL).
- - When that client was killed while the reset had failed, it closed in
-   0.1 s on amd-staging and in 20.7 s on RHEL, with two rejected commits
-   and no WARN from drm_framebuffer_remove(). A new client then set the
-   mode and was scanned out at 1920x1080.
- - A client that carries the native cursor plane in every flip commit:
-   after the next successful recovery, the plane address and the cursor
-   were those of the flip that had waited (same runs).
-
-None of the display client runs showed a DC assertion or a hung task.
-After the real failure and a suspend to RAM, the display came back on
-RHEL (1920x1080, 6 of 6 runs with this patch, the patch that keeps user
-work off a failed device and the scheduler restart). On amd-staging the
-VCN failed its ring test again at the resume, every later recovery
-failed, and the display stayed off (6 of 6 runs).
-
-With a test-only stand-in for the PCI core on the RX 5700 XT (see the
-patch that keeps user work off a failed device), the failure path of
-amdgpu_pci_slot_reset() released dc_lock on both kernels.
-
-Not shown: a commit that waited for dc_lock and runs dc_commit_streams()
-after the release. A test on amd-staging with overlay, plane replacement
-and modeset commits did not produce one, so that path, and the release
-of the saved state by amdgpu_dm_update_saved_planes(), were not tested.
-The change to the connector loop and the ISM changes were not tested
-either. The recovery after a failed one prints the amdgpu_irq_put()
-WARNINGs described above.
-
-The mode2 reset handlers (sienna_cichlid, smu_v13_0_10) do not suspend
-or resume the display. After a failed full reset, a later successful
-mode2 recovery leaves the displays off until a full resume or a later
-successful full reset.
-
-Fixes: cdaae8371aa9 ("drm/amd/display: Handle GPU reset for DC block")
-Cc: Harry Wentland <harry.wentland@amd.com>
-Cc: Leo Li <sunpeng.li@amd.com>
+Cc: Christian König <christian.koenig@amd.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Philipp Stanner <phasta@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>
 Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
 Signed-off-by: Aaron Dyck <aaron.p.dyck@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    |  21 ++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 350 ++++++++++++++++--
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  34 ++
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c |   9 +
- 4 files changed, 389 insertions(+), 25 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h           |   5 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c        |   5 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    | 388 ++++++++++++++++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c       |   6 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.c       |  55 ++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.h       |   2 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_object.c    |   6 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h     |   3 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c      |   8 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       |  17 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h       |   3 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c     |   8 +
+ .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.c   |   4 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c  |  99 +++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h  |  10 +-
+ 15 files changed, 587 insertions(+), 32 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index ee64efdce..608dfb229 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -893,6 +893,8 @@ struct amdgpu_device {
+ 
+ 	/* s3/s4 mask */
+ 	bool                            in_suspend;
++	/* A teardown after a failed GPU recovery does not run kernel jobs */
++	bool                            cancel_kernel_jobs;
+ 	bool				in_s3;
+ 	bool				in_s4;
+ 	bool				in_s0ix;
+@@ -906,6 +908,8 @@ struct amdgpu_device {
+ 	int asic_reset_res;
+ 	struct work_struct		xgmi_reset_work;
+ 	struct list_head		reset_list;
++	/* for the wedged event of a failed recovery */
++	struct list_head		wedged_node;
+ 
+ 	long				gfx_timeout;
+ 	long				sdma_timeout;
+@@ -1052,6 +1056,7 @@ static inline bool amdgpu_is_multi_aid(struct amdgpu_device *adev)
+ int amdgpu_device_init(struct amdgpu_device *adev,
+ 		       uint32_t flags);
+ void amdgpu_device_fini_hw(struct amdgpu_device *adev);
++void amdgpu_device_complete_failed_work(struct amdgpu_device *adev);
+ void amdgpu_device_fini_sw(struct amdgpu_device *adev);
+ 
+ int amdgpu_gpu_wait_for_idle(struct amdgpu_device *adev);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+index 71e2b83fa..0bf6e328b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+@@ -311,6 +311,7 @@ static int amdgpu_cs_pass1(struct amdgpu_cs_parser *p,
+ 				       GFP_KERNEL, &p->jobs[i]);
+ 		if (ret)
+ 			goto free_all_kdata;
++		p->jobs[i]->user_submission = true;
+ 		switch (p->adev->enforce_isolation[fpriv->xcp_id]) {
+ 		case AMDGPU_ENFORCE_ISOLATION_DISABLE:
+ 		default:
+@@ -1467,6 +1468,10 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
+ 	if (!adev->accel_working)
+ 		return -EBUSY;
+ 
++	/* The last GPU recovery of the device failed */
++	if (atomic_read(&adev->reset_domain->reset_res))
++		return -ENODEV;
++
+ 	PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(dev->dev, lock);
+ 
+ 	r = PM_RUNTIME_ACQUIRE_ERR(&lock);
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 7e5068d1b..9d7f27093 100644
+index 9d7f27093..bc5167ba3 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -5842,6 +5842,25 @@ static void amdgpu_device_clear_asic_reset_res(struct list_head *device_list,
+@@ -3947,6 +3947,7 @@ int amdgpu_device_init(struct amdgpu_device *adev,
+ 	mutex_init(&adev->lsdma.lock);
+ 
+ 	INIT_LIST_HEAD(&adev->reset_list);
++	INIT_LIST_HEAD(&adev->wedged_node);
+ 
+ 	INIT_LIST_HEAD(&adev->ras_list);
+ 
+@@ -4351,6 +4352,82 @@ static void amdgpu_device_unmap_mmio(struct amdgpu_device *adev)
  	}
  }
  
 +/*
-+ * dm_suspend() takes dc_lock for a GPU reset and dm_resume() releases it. A
-+ * recovery can end without dm_resume(): a failed recovery that returns before
-+ * it, or a failed slot reset in the PCI error recovery. The next recovery and
-+ * every display commit on the device would then block on dc_lock. Release it.
-+ * Does nothing when dm_resume() has released it.
++ * After a failed GPU recovery the kernel jobs that stay pending do not finish:
++ * the hardware does not signal their fences, and no reset is started for
++ * them. A teardown that waits for those fences (unbind, suspend, shutdown)
++ * would wait for ever, and the kernel jobs that the teardown itself creates,
++ * such as the clearing of freed buffers, would wait as well. Cancel the
++ * kernel jobs that are not on the ring yet, and complete the fences of the
++ * ones that are. The schedulers are stopped for the completion, which waits
++ * for a run_job that read the flag before it was set, and no recovery runs
++ * meanwhile. Nothing is copied while the flag is set, and the cancelled
++ * buffer moves and page table updates are lost: a suspend counts a VRAM
++ * loss in amdgpu_device_evict_resources(), also on an APU, so that the VMs
++ * write their page tables again; a teardown does not need them.
++ * Freed VRAM whose wipe is cancelled is not handed out as cleared.
 + */
-+static void amdgpu_device_display_reset_failed(struct list_head *device_list)
++void amdgpu_device_complete_failed_work(struct amdgpu_device *adev)
 +{
-+#if defined(CONFIG_DRM_AMD_DC)
-+	struct amdgpu_device *tmp_adev = NULL;
++	DECLARE_BITMAP(stopped, AMDGPU_MAX_RINGS) = { 0 };
++	int i;
 +
-+	list_for_each_entry(tmp_adev, device_list, reset_list) {
-+		if (tmp_adev->dc_enabled)
-+			amdgpu_dm_reset_failed(tmp_adev);
++	if (!atomic_read(&adev->reset_domain->reset_res))
++		return;
++
++	/*
++	 * A PCI error recovery holds the reset lock from
++	 * amdgpu_pci_error_detected() until slot_reset, resume or a permanent
++	 * failure releases it, and the PCI core takes device_lock for each of
++	 * these callbacks. Unbind, shutdown and system sleep call this with
++	 * device_lock held: waiting for the reset lock would block them and the
++	 * PCI error recovery for ever. The flag does not change while
++	 * device_lock is held. Leave the jobs to the PCI error recovery. Runtime
++	 * PM and vga_switcheroo call this without device_lock; the PCI error
++	 * recovery does not need a lock that they hold, so they can wait.
++	 */
++	if (READ_ONCE(adev->pcie_reset_ctx.reset_prepared))
++		return;
++
++	down_write(&adev->reset_domain->sem);
++
++	/* A recovery that succeeded meanwhile has cleared it */
++	if (!atomic_read(&adev->reset_domain->reset_res)) {
++		up_write(&adev->reset_domain->sem);
++		return;
 +	}
-+#endif
++
++	for (i = 0; i < AMDGPU_MAX_RINGS; ++i) {
++		struct amdgpu_ring *ring = adev->rings[i];
++
++		/* sched_rq is only set by a drm_sched_init() that succeeded */
++		if (!ring || ring->no_scheduler || !ring->sched.sched_rq)
++			continue;
++
++		drm_sched_wqueue_stop(&ring->sched);
++		__set_bit(i, stopped);
++	}
++
++	/*
++	 * Sets the flag; freed VRAM whose wipe is cancelled is not cleared.
++	 * The schedulers are stopped first, so that a run_job that reads the
++	 * flag as set runs after the count is raised.
++	 */
++	amdgpu_vram_mgr_cancel_wipes(adev);
++
++	for (i = 0; i < AMDGPU_MAX_RINGS; ++i) {
++		struct amdgpu_ring *ring = adev->rings[i];
++
++		if (ring && ring->fence_drv.initialized)
++			amdgpu_fence_driver_force_completion(ring, NULL);
++	}
++
++	for_each_set_bit(i, stopped, AMDGPU_MAX_RINGS)
++		drm_sched_wqueue_start(&adev->rings[i]->sched);
++
++	up_write(&adev->reset_domain->sem);
 +}
 +
- static void amdgpu_device_gpu_resume(struct amdgpu_device *adev,
- 			      struct list_head *device_list,
- 			      bool   need_emergency_restart)
-@@ -5986,6 +6005,7 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
- reset_unlock:
- 	if (r)
- 		amdgpu_device_clear_asic_reset_res(&device_list, reset_context);
-+	amdgpu_device_display_reset_failed(&device_list);
- 	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
- 	amdgpu_ras_post_reset(adev, &device_list);
- end_reset:
-@@ -6558,6 +6578,7 @@ pci_ers_result_t amdgpu_pci_slot_reset(struct pci_dev *pdev)
- 			list_for_each_entry(tmp_adev, &device_list, reset_list)
- 				amdgpu_device_unset_mp1_state(tmp_adev);
- 		}
-+		amdgpu_device_display_reset_failed(&device_list);
- 		amdgpu_device_recovery_put_reset_lock(adev, &device_list);
- 		adev->pcie_reset_ctx.reset_prepared = false;
- 	}
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 83eb5a7a1..8ee583f8e 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -1063,6 +1063,15 @@ static void amdgpu_dm_fini(struct amdgpu_device *adev)
+ /**
+  * amdgpu_device_fini_hw - tear down the driver
+  *
+@@ -4364,6 +4441,8 @@ void amdgpu_device_fini_hw(struct amdgpu_device *adev)
+ 	dev_info(adev->dev, "finishing device.\n");
+ 	flush_delayed_work(&adev->delayed_init_work);
  
- 	amdgpu_dm_irq_fini(adev);
++	amdgpu_device_complete_failed_work(adev);
++
+ 	if (adev->mman.initialized)
+ 		drain_workqueue(adev->mman.bdev.wq);
+ 
+@@ -4500,6 +4579,16 @@ static int amdgpu_device_evict_resources(struct amdgpu_device *adev)
+ {
+ 	int ret;
  
 +	/*
-+	 * Released here before dc_destroy() if a failed GPU reset left one
-+	 * (see dm_sw_fini()). Normally already NULL.
++	 * After a failed GPU recovery the kernel jobs are cancelled (see
++	 * amdgpu_device_complete_failed_work()): the eviction copies nothing,
++	 * and the queued buffer moves and page table updates did not run.
++	 * Count a VRAM loss, also on an APU that keeps its VRAM, so that the
++	 * VMs write their page tables again once a recovery succeeds.
 +	 */
-+	if (adev->dm.cached_dc_state) {
-+		dc_state_release(adev->dm.cached_dc_state);
-+		adev->dm.cached_dc_state = NULL;
-+	}
++	if (READ_ONCE(adev->cancel_kernel_jobs))
++		amdgpu_inc_vram_lost(adev);
 +
- 	/* DC Destroy TODO: Replace destroy DAL */
- 	if (adev->dm.dc)
- 		dc_destroy(&adev->dm.dc);
-@@ -1225,6 +1234,16 @@ STATIC_IFN_KUNIT int dm_sw_fini(struct amdgpu_ip_block *ip_block)
- 	struct amdgpu_device *adev = ip_block->adev;
- 	struct dal_allocation *da;
- 
-+	/*
-+	 * Saved by a GPU reset that failed before dm_resume(). hw_fini, and
-+	 * with it amdgpu_dm_fini(), is skipped for a block left suspended, so
-+	 * the state is still here and DC was not destroyed.
-+	 */
-+	if (adev->dm.cached_dc_state) {
-+		dc_state_release(adev->dm.cached_dc_state);
-+		adev->dm.cached_dc_state = NULL;
-+	}
-+
- 	list_for_each_entry(da, &adev->dm.da_list, list) {
- 		if (adev->dm.bb_from_dmub == (void *) da->cpu_ptr) {
- 			amdgpu_bo_free_kernel(&da->bo, &da->gpu_addr, &da->cpu_ptr);
-@@ -1730,8 +1749,18 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
- 	struct amdgpu_display_manager *dm = &adev->dm;
- 
- 	if (amdgpu_in_reset(adev)) {
-+		bool saved_now = false;
-+		/* A failed reset leaves the ISM work disabled */
-+		bool ism_disabled_here = !dm->ism_disabled;
- 		enum dc_status res;
- 
-+		/*
-+		 * A retry of the same reset (hive, -EAGAIN): this device was
-+		 * suspended and still holds dc_lock. Its state is saved.
-+		 */
-+		if (dm->dc_lock_held_for_reset)
-+			return 0;
-+
- 		/* Quiesce ISM workers before taking dc_lock (workers take
- 		 * dc_lock themselves; syncing under it would deadlock).
- 		 */
-@@ -1742,21 +1771,42 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
- 		amdgpu_dm_ism_force_full_power(dm);
- 		dc_allow_idle_optimizations(adev->dm.dc, false);
- 
--		dm->cached_dc_state = dc_state_create_copy(dm->dc->current_state);
--		if (!dm->cached_dc_state) {
--			drm_err(adev_to_drm(adev),
--				"Failed to allocate cached DC state during suspend\n");
--			mutex_unlock(&dm->dc_lock);
--			return -ENOMEM;
-+		/*
-+		 * A failed GPU reset keeps the state saved here, and the
-+		 * hardware state is left with no streams. Reuse the saved state
-+		 * so that the next successful reset restores the displays.
-+		 * Its interrupts were already disabled.
-+		 */
-+		if (dm->cached_dc_state && dm->dc->current_state->stream_count) {
-+			dc_state_release(dm->cached_dc_state);
-+			dm->cached_dc_state = NULL;
- 		}
- 
--		dm_gpureset_toggle_interrupts(adev, dm->cached_dc_state, false);
-+		if (!dm->cached_dc_state) {
-+			saved_now = true;
-+			dm->cached_dc_state = dc_state_create_copy(dm->dc->current_state);
-+			if (!dm->cached_dc_state) {
-+				drm_err(adev_to_drm(adev),
-+					"Failed to allocate cached DC state during suspend\n");
-+				if (ism_disabled_here)
-+					amdgpu_dm_ism_enable(dm);
-+				mutex_unlock(&dm->dc_lock);
-+				return -ENOMEM;
-+			}
-+
-+			dm_gpureset_toggle_interrupts(adev, dm->cached_dc_state, false);
-+		}
- 
- 		res = amdgpu_dm_commit_zero_streams(dm->dc);
- 		if (res != DC_OK) {
- 			drm_err(adev_to_drm(adev), "Failed to commit zero streams: %d\n", res);
--			dc_state_release(dm->cached_dc_state);
--			dm->cached_dc_state = NULL;
-+			/* Keep a state saved by an earlier failed reset */
-+			if (saved_now) {
-+				dc_state_release(dm->cached_dc_state);
-+				dm->cached_dc_state = NULL;
-+			}
-+			if (ism_disabled_here)
-+				amdgpu_dm_ism_enable(dm);
- 			mutex_unlock(&dm->dc_lock);
- 			return -EINVAL;
- 		}
-@@ -1765,6 +1815,8 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
- 
- 		amdgpu_dm_hpd_rx_irq_work_suspend(dm);
- 
-+		dm->dc_lock_held_for_reset = true;
-+
+ 	/* No need to evict vram on APUs unless going to S4 */
+ 	if (!adev->in_s4 && (adev->flags & AMD_IS_APU))
  		return 0;
+@@ -4569,10 +4658,13 @@ int amdgpu_device_prepare(struct drm_device *dev)
+ 	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
+ 		return 0;
+ 
++	/* The eviction waits for the kernel jobs of a failed device */
++	amdgpu_device_complete_failed_work(adev);
++
+ 	/* Evict the majority of BOs before starting suspend sequence */
+ 	r = amdgpu_device_evict_resources(adev);
+ 	if (r)
+-		return r;
++		goto fail;
+ 
+ 	flush_delayed_work(&adev->gfx.gfx_off_delay_work);
+ 
+@@ -4583,10 +4675,15 @@ int amdgpu_device_prepare(struct drm_device *dev)
+ 			continue;
+ 		r = adev->ip_blocks[i].version->funcs->prepare_suspend(&adev->ip_blocks[i]);
+ 		if (r)
+-			return r;
++			goto fail;
  	}
  
-@@ -1803,6 +1855,47 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
  	return 0;
++
++fail:
++	/* The device keeps running, the kernel jobs must run again */
++	WRITE_ONCE(adev->cancel_kernel_jobs, false);
++	return r;
+ }
+ 
+ /**
+@@ -4602,6 +4699,8 @@ void amdgpu_device_complete(struct drm_device *dev)
+ 	struct amdgpu_device *adev = drm_to_adev(dev);
+ 	int i;
+ 
++	WRITE_ONCE(adev->cancel_kernel_jobs, false);
++
+ 	for (i = 0; i < adev->num_ip_blocks; i++) {
+ 		if (!adev->ip_blocks[i].status.valid)
+ 			continue;
+@@ -4644,17 +4743,7 @@ static void amdgpu_vm_flush_entities(struct amdgpu_device *adev)
+ 	}
+ }
+ 
+-/**
+- * amdgpu_device_suspend - initiate device suspend
+- *
+- * @dev: drm dev pointer
+- * @notify_clients: notify in-kernel DRM clients
+- *
+- * Puts the hw in the suspend state (all asics).
+- * Returns 0 for success or an error on failure.
+- * Called at driver suspend.
+- */
+-int amdgpu_device_suspend(struct drm_device *dev, bool notify_clients)
++static int amdgpu_device_suspend_hw(struct drm_device *dev, bool notify_clients)
+ {
+ 	struct amdgpu_device *adev = drm_to_adev(dev);
+ 	int r, rec;
+@@ -4773,6 +4862,34 @@ int amdgpu_device_suspend(struct drm_device *dev, bool notify_clients)
+ 	return r;
  }
  
 +/**
-+ * amdgpu_dm_reset_failed - release dc_lock after a failed GPU reset
++ * amdgpu_device_suspend - initiate device suspend
 + *
-+ * @adev: amdgpu_device pointer
++ * @dev: drm dev pointer
++ * @notify_clients: notify in-kernel DRM clients
 + *
-+ * dm_suspend() takes dc_lock and saves the DC state for a GPU reset.
-+ * dm_resume() restores the state and releases dc_lock. If the reset fails
-+ * before dm_resume() runs, dc_lock stays held, and the next GPU reset and
-+ * every display commit on the device block on it.
-+ *
-+ * Release dc_lock without accessing the hardware. The saved DC state is kept:
-+ * the next GPU reset reuses it in dm_suspend(), and when that reset succeeds,
-+ * dm_resume() restores the displays. Until then the displays stay off, the
-+ * ISM work stays disabled, and atomic_check rejects commits that leave a
-+ * CRTC active, so that the displays cannot change behind the saved state.
-+ *
-+ * Called from the GPU recovery code before the reset domain is unlocked, on
-+ * the thread that ran dm_suspend(). Does nothing when dm_suspend() did not
-+ * take dc_lock for the reset, or when dm_resume() has already released it.
++ * Puts the hw in the suspend state (all asics).
++ * Returns 0 for success or an error on failure.
++ * Called at driver suspend.
 + */
-+void amdgpu_dm_reset_failed(struct amdgpu_device *adev)
++int amdgpu_device_suspend(struct drm_device *dev, bool notify_clients)
 +{
-+	struct amdgpu_display_manager *dm = &adev->dm;
++	struct amdgpu_device *adev = drm_to_adev(dev);
++	int r;
 +
-+	if (!dm->dc_lock_held_for_reset)
-+		return;
++	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
++		return 0;
 +
-+	lockdep_assert_held(&dm->dc_lock);
++	amdgpu_device_complete_failed_work(adev);
 +
-+	drm_warn(adev_to_drm(adev),
-+		 "display not resumed after the GPU reset, releasing the display lock\n");
++	r = amdgpu_device_suspend_hw(dev, notify_clients);
++	if (r)
++		/* The device keeps running, the kernel jobs must run again */
++		WRITE_ONCE(adev->cancel_kernel_jobs, false);
 +
-+	/*
-+	 * The ISM work stays disabled: the display block is not running, and
-+	 * the work would be armed again by commits. dm_resume() enables it.
-+	 */
-+	WRITE_ONCE(dm->display_reset_failed, true);
-+	dm->dc_lock_held_for_reset = false;
-+	mutex_unlock(&dm->dc_lock);
++	return r;
 +}
 +
- void amdgpu_dm_emulated_link_detect(struct dc_link *link)
+ static inline int amdgpu_virt_resume(struct amdgpu_device *adev)
  {
- 	struct dc_sink_init_data sink_init_data = { 0 };
-@@ -2020,6 +2113,20 @@ static int dm_resume(struct amdgpu_ip_block *ip_block)
- 	int i, r, j;
- 	struct dc_commit_streams_params commit_params = {};
- 
-+	/*
-+	 * In a GPU reset, dm_resume() can run without a completed dm_suspend()
-+	 * for that reset: the unwind of a failed suspend calls it before the
-+	 * ASIC reset when the display was left suspended by an earlier failed
-+	 * reset. dc_lock is not held for this reset, so the displays cannot be
-+	 * restored yet. A state saved by the earlier reset, if one is kept,
-+	 * stays for the next successful reset. Return an error, so that the
-+	 * block is not marked as resumed and that reset suspends and restores it.
-+	 */
-+	if (amdgpu_in_reset(adev) && !dm->dc_lock_held_for_reset) {
-+		drm_warn(ddev, "display not suspended for this GPU reset, not resuming it\n");
-+		return -EINVAL;
-+	}
-+
- 	if (dm->dc->caps.ips_support) {
- 		if (!amdgpu_in_reset(adev))
- 			mutex_lock(&dm->dc_lock);
-@@ -2057,8 +2164,12 @@ static int dm_resume(struct amdgpu_ip_block *ip_block)
- 		r = dm_dmub_hw_init(adev);
- 		if (r) {
- 			drm_err(adev_to_drm(adev), "DMUB interface failed to initialize: status=%d\n", r);
--			dc_state_release(dm->cached_dc_state);
--			dm->cached_dc_state = NULL;
-+			/*
-+			 * Keep the saved state for the next reset, see
-+			 * dm_suspend(), and the ISM work disabled.
-+			 */
-+			WRITE_ONCE(dm->display_reset_failed, true);
-+			dm->dc_lock_held_for_reset = false;
- 			mutex_unlock(&dm->dc_lock);
- 			return r;
- 		}
-@@ -2097,6 +2208,8 @@ static int dm_resume(struct amdgpu_ip_block *ip_block)
- 
- 		amdgpu_dm_irq_resume_late(adev);
- 
-+		WRITE_ONCE(dm->display_reset_failed, false);
-+		dm->dc_lock_held_for_reset = false;
- 		mutex_unlock(&dm->dc_lock);
- 
- 		/* set the backlight after a reset */
-@@ -2107,6 +2220,18 @@ static int dm_resume(struct amdgpu_ip_block *ip_block)
- 
+ 	int r;
+@@ -4829,6 +4946,9 @@ int amdgpu_device_resume(struct drm_device *dev, bool notify_clients)
+ 	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
  		return 0;
- 	}
-+	/*
-+	 * A state saved by a failed GPU reset is stale after a full resume,
-+	 * which restores the displays from the atomic state.
-+	 */
-+	scoped_guard(mutex, &dm->dc_lock) {
-+		if (dm->cached_dc_state) {
-+			dc_state_release(dm->cached_dc_state);
-+			dm->cached_dc_state = NULL;
-+		}
-+		WRITE_ONCE(dm->display_reset_failed, false);
-+	}
-+
- 	/* Recreate dc_state - DC invalidates it when setting power state to S3. */
- 	dc_state_release(dm_state->context);
- 	dm_state->context = dc_state_create(dm->dc, NULL);
-@@ -4030,6 +4155,84 @@ static void dm_release_self_refresh(struct amdgpu_display_manager *dm,
- 		amdgpu_dm_replay_set_event(dm, stream, false, replay_event_hw_programming, false);
- }
  
-+/*
-+ * A commit that passed atomic_check before a GPU reset failed can run after
-+ * amdgpu_dm_reset_failed() released dc_lock. DC does not apply its plane
-+ * updates: the stream is not in the hardware state. The DC state saved for the
-+ * next reset shares its stream and plane states with the commit, but the plane
-+ * address there is still that of the previous framebuffer, which the commit
-+ * unpins. Write the new address into the saved plane state, so that the next
-+ * successful reset scans out the framebuffer of the atomic state. A native
-+ * cursor that stays on the CRTC is written into the stream, which the saved
-+ * state shares, and needs nothing here. A commit that adds, replaces or
-+ * removes a plane carries DM state: amdgpu_dm_commit_streams() has committed
-+ * its streams to the hardware that was not resumed. If DC accepted them, the
-+ * stream has a status, nothing is done here, and the next reset saves the
-+ * current state. If DC refused them, or if the commit changes more than the
-+ * address of planes in the saved state in another way, the saved state is
-+ * stale: release it, as amdgpu_dm_release_stale_dc_state() does for a
-+ * modeset.
-+ */
-+static void amdgpu_dm_update_saved_planes(struct amdgpu_display_manager *dm,
-+					  struct drm_atomic_commit *state,
-+					  struct drm_crtc *pcrtc,
-+					  struct dc_stream_state *stream,
-+					  struct dc_surface_update *updates,
-+					  int count, bool other_updates)
-+{
-+	struct drm_plane_state *old_plane_state, *new_plane_state;
-+	struct dc_state *saved = dm->cached_dc_state;
-+	struct dc_stream_status *status = NULL;
-+	struct drm_plane *plane;
-+	int i, j;
++	/* The kernel jobs of the resume and after it must run, see suspend */
++	WRITE_ONCE(adev->cancel_kernel_jobs, false);
 +
-+	lockdep_assert_held(&dm->dc_lock);
-+
-+	if (!dm->display_reset_failed || !saved || dc_stream_get_status(stream))
-+		return;
-+
-+	if (other_updates)
-+		goto stale;
-+
-+	for (i = 0; i < saved->stream_count; i++) {
-+		if (saved->streams[i] == stream) {
-+			status = &saved->stream_status[i];
-+			break;
-+		}
-+	}
-+	if (!status)
-+		goto stale;
-+
-+	/* A plane that leaves the CRTC would stay in the saved state */
-+	for_each_oldnew_plane_in_state(state, plane, old_plane_state,
-+				       new_plane_state, i) {
-+		if (old_plane_state->crtc == pcrtc && old_plane_state->fb &&
-+		    (new_plane_state->crtc != pcrtc || !new_plane_state->fb))
-+			goto stale;
-+	}
-+
-+	for (i = 0; i < count; i++) {
-+		if (updates[i].plane_info || updates[i].scaling_info)
-+			goto stale;
-+
-+		for (j = 0; j < status->plane_count; j++)
-+			if (status->plane_states[j] == updates[i].surface)
-+				break;
-+		if (j == status->plane_count)
-+			goto stale;
-+	}
-+
-+	for (i = 0; i < count; i++)
-+		if (updates[i].flip_addr)
-+			updates[i].surface->address = updates[i].flip_addr->address;
-+
-+	return;
-+
-+stale:
-+	dc_state_release(dm->cached_dc_state);
-+	dm->cached_dc_state = NULL;
-+}
-+
- static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 				    struct drm_device *dev,
- 				    struct amdgpu_display_manager *dm,
-@@ -4058,7 +4261,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 	bool dirty_rects_changed = false;
- 	bool updated_planes_and_streams = false;
- 	bool stream_update_needed = false;
-+	bool cursor_stream_update = false;
- 	struct dm_sr_hold sr_hold = {};
-+	struct dc_stream_update *stream_update;
- 	struct {
- 		struct dc_surface_update surface_updates[MAX_SURFACES];
- 		struct dc_plane_info plane_infos[MAX_SURFACES];
-@@ -4118,7 +4323,7 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 				cursor_update = true;
- 				if (amdgpu_ip_version(dm->adev, DCE_HWIP, 0) != 0) {
- 					amdgpu_dm_update_cursor(plane, old_plane_state, &bundle->stream_update);
--					stream_update_needed = true;
-+					cursor_stream_update = true;
- 				}
- 			}
+ 	if (adev->in_s0ix)
+ 		amdgpu_dpm_gfx_state_change(adev, sGpuChangeState_D0Entry);
  
-@@ -4407,6 +4612,18 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 			spin_unlock_irqrestore(&pcrtc->dev->event_lock, flags);
- 		}
- 		mutex_lock(&dm->dc_lock);
-+		stream_update = stream_update_needed || cursor_stream_update ?
-+				&bundle->stream_update : NULL;
-+		/*
-+		 * The native cursor is written into the stream itself, which
-+		 * the saved state shares, so a cursor update does not make the
-+		 * saved state stale.
-+		 */
-+		amdgpu_dm_update_saved_planes(dm, state, pcrtc,
-+					      acrtc_state->stream,
-+					      bundle->surface_updates,
-+					      planes_count,
-+					      stream_update_needed);
- 		/*
- 		 * Tearing (immediate) flips cannot work with panel self-refresh
- 		 * features. The event is cleared by
-@@ -4423,11 +4640,13 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 			dc_exit_ips_for_hw_access(dm->dc);
- 			sr_hold = dm_hold_self_refresh(dm, acrtc_state->stream);
- 		}
--		update_planes_and_stream_adapter(dm->dc,
--					 planes_count,
--					 acrtc_state->stream,
--					 stream_update_needed ? &bundle->stream_update : NULL,
--					 bundle->surface_updates);
-+		if (!dm->display_reset_failed ||
-+		    dc_stream_get_status(acrtc_state->stream))
-+			update_planes_and_stream_adapter(dm->dc,
-+							 planes_count,
-+							 acrtc_state->stream,
-+							 stream_update,
-+							 bundle->surface_updates);
- 		dm_release_self_refresh(dm, acrtc_state->stream, sr_hold);
- 		updated_planes_and_streams = true;
+@@ -5190,6 +5310,9 @@ int amdgpu_device_pre_asic_reset(struct amdgpu_device *adev,
+ 	if (job)
+ 		fence = &job->hw_fence->base;
  
-@@ -4883,6 +5102,34 @@ STATIC_IFN_KUNIT void amdgpu_dm_mod_power_setup_streams(struct drm_atomic_commit
- }
- EXPORT_IF_KUNIT(amdgpu_dm_mod_power_setup_streams);
- 
-+/*
-+ * A failed GPU reset keeps the saved DC state for the next reset (see
-+ * dm_suspend()). A modeset since then makes it stale: release it, so that the
-+ * next reset saves the current state instead. Called with dc_lock held, in the
-+ * same critical section as the commit, so that a reset which saves the state
-+ * and fails cannot run between the two.
-+ */
-+static void amdgpu_dm_release_stale_dc_state(struct amdgpu_display_manager *dm,
-+					     struct drm_atomic_commit *state)
-+{
-+	struct drm_crtc_state *new_crtc_state;
-+	struct drm_crtc *crtc;
-+	int i;
++	/* Wipes of freed VRAM that are force-completed below do not run */
++	amdgpu_vram_mgr_reset_cleared(adev);
 +
-+	lockdep_assert_held(&dm->dc_lock);
-+
-+	if (!dm->cached_dc_state)
-+		return;
-+
-+	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
-+		if (drm_atomic_crtc_needs_modeset(new_crtc_state)) {
-+			dc_state_release(dm->cached_dc_state);
-+			dm->cached_dc_state = NULL;
-+			return;
-+		}
-+	}
-+}
-+
- static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
- 					struct dc_state *dc_state)
+ 	/* block all schedulers and reset given job's ring */
+ 	for (i = 0; i < AMDGPU_MAX_RINGS; ++i) {
+ 		struct amdgpu_ring *ring = adev->rings[i];
+@@ -5788,8 +5911,35 @@ static int amdgpu_device_sched_resume(struct list_head *device_list,
+ 			      bool   job_signaled)
  {
-@@ -5046,6 +5293,7 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
+ 	struct amdgpu_device *tmp_adev = NULL;
++	bool reset_failed = false;
+ 	int i, r = 0;
  
- 	dm_enable_per_frame_crtc_master_sync(dc_state);
- 	mutex_lock(&dm->dc_lock);
-+	amdgpu_dm_release_stale_dc_state(dm, state);
- 	dc_exit_ips_for_hw_access(dm->dc);
- 	WARN_ON(!dc_commit_streams(dm->dc, &params));
- 
-@@ -5568,13 +5816,6 @@ static void amdgpu_dm_atomic_commit_tail(struct drm_atomic_commit *state)
- 			stream_update.hdr_static_metadata = &hdr_packet;
- 		}
- 
--		status = dc_stream_get_status(dm_new_crtc_state->stream);
--
--		if (WARN_ON(!status))
--			continue;
--
--		WARN_ON(!status->plane_count);
--
- 		/*
- 		 * TODO: DC refuses to perform stream updates without a dc_surface_update.
- 		 * Here we create an empty update on each plane.
-@@ -5583,13 +5824,39 @@ static void amdgpu_dm_atomic_commit_tail(struct drm_atomic_commit *state)
- 		dummy_updates = kzalloc(sizeof(struct dc_surface_update) * MAX_SURFACES, GFP_KERNEL);
- 		if (!dummy_updates)
- 			continue;
++	list_for_each_entry(tmp_adev, device_list, reset_list)
++		if (tmp_adev->asic_reset_res)
++			reset_failed = true;
 +
-+		mutex_lock(&dm->dc_lock);
-+
++	/*
++	 * amdgpu_job_run() and amdgpu_cs_ioctl() reject user submissions while
++	 * reset_res is set. Store the result of this reset before the
++	 * schedulers restart: a successful reset clears the error of an earlier
++	 * failed one, a failed reset keeps user jobs off the device. Without a
++	 * hardware reset (job_signaled), keep the stored result.
++	 */
++	if (!job_signaled) {
++		list_for_each_entry(tmp_adev, device_list, reset_list)
++			if (!amdgpu_sriov_vf(tmp_adev))
++				atomic_set(&tmp_adev->reset_domain->reset_res,
++					   reset_failed ? -ENODEV : 0);
 +		/*
-+		 * The status is part of the DC state, which only changes with
-+		 * dc_lock held. After a failed reset the stream is not in it.
++		 * Order the store before the write of pause_submit in
++		 * drm_sched_wqueue_start(). A run_job work item queued by
++		 * drm_sched_wakeup() on another CPU, which reads pause_submit
++		 * and then calls queue_work(), then sees it too; the barrier of
++		 * our own queue_work() does not cover that work item.
 +		 */
-+		status = dc_stream_get_status(dm_new_crtc_state->stream);
-+		if (!status) {
-+			WARN_ON(!dm->display_reset_failed);
++		smp_wmb();
++	}
 +
-+			/*
-+			 * The other changes are already in the stream. Keep the
-+			 * HDR packet there too, for the restore after the next
-+			 * good reset.
-+			 */
-+			if (hdr_changed)
-+				dm_new_crtc_state->stream->hdr_static_metadata =
-+					hdr_packet;
+ 	/* Post ASIC reset for all devs .*/
+ 	list_for_each_entry(tmp_adev, device_list, reset_list) {
+ 
+@@ -5889,6 +6039,128 @@ static void amdgpu_device_gpu_resume(struct amdgpu_device *adev,
+ }
+ 
+ 
++/*
++ * User work is rejected until a recovery succeeds: tell userspace how to
++ * recover each device of the reset domain. A dGPU needs a rebind or a bus
++ * reset. An APU gets no method, which is sent as WEDGED=unknown: its probe
++ * does not reset the ASIC in general, so a rebind can find the hardware as
++ * the failed reset left it, and its bus is shared with other functions of the
++ * SoC (audio, PSP/CCP, USB).
++ *
++ * The event allocates memory, and reclaim can wait for fences that only a PCI
++ * error recovery or amdgpu_device_complete_failed_work() signals, which both
++ * take the reset lock. amdgpu_device_wedged_collect() takes a reference to
++ * each device of the list and adds it to @wedged while the locks protect the
++ * list, and amdgpu_device_wedged_event() sends the events after they are
++ * released. The GPU recoveries of a reset domain run one at a time on its
++ * ordered workqueue, so a device is on at most one such list, and the next
++ * GPU recovery starts only after this one has returned.
++ */
++static void amdgpu_device_wedged_collect(struct list_head *device_list,
++					 struct list_head *wedged)
++{
++	struct amdgpu_device *tmp_adev;
++	int idx;
 +
-+			mutex_unlock(&dm->dc_lock);
-+			kfree(dummy_updates);
++	list_for_each_entry(tmp_adev, device_list, reset_list) {
++		if (WARN_ON_ONCE(!list_empty(&tmp_adev->wedged_node)))
 +			continue;
++		/*
++		 * A hive member is removed from the hive only in its release,
++		 * after its last reference is gone. While drm_dev_enter()
++		 * holds off the unplug, the unbind still holds a reference.
++		 */
++		if (!drm_dev_enter(adev_to_drm(tmp_adev), &idx))
++			continue;
++		drm_dev_get(adev_to_drm(tmp_adev));
++		drm_dev_exit(idx);
++		list_add_tail(&tmp_adev->wedged_node, wedged);
++	}
++}
++
++static void amdgpu_device_wedged_event(struct amdgpu_device *adev,
++				       struct list_head *wedged)
++{
++	/* A PCI error recovery that succeeded meanwhile has cleared it */
++	bool failed = atomic_read(&adev->reset_domain->reset_res);
++	struct amdgpu_device *tmp_adev, *next;
++	int idx;
++
++	list_for_each_entry_safe(tmp_adev, next, wedged, wedged_node) {
++		struct drm_device *ddev = adev_to_drm(tmp_adev);
++
++		list_del_init(&tmp_adev->wedged_node);
++		/*
++		 * No event for a device that was unplugged meanwhile.
++		 * drm_unplug_srcu is shared by all DRM devices: if the
++		 * allocation of the event waits in reclaim for a fence of the
++		 * failed device, drm_dev_unplug() of any DRM device waits until
++		 * a teardown or a PCI error recovery of the failed device
++		 * signals that fence.
++		 */
++		if (failed && drm_dev_enter(ddev, &idx)) {
++			unsigned long method = 0;
++
++			if (!(tmp_adev->flags & AMD_IS_APU))
++				method = DRM_WEDGE_RECOVERY_REBIND |
++					 DRM_WEDGE_RECOVERY_BUS_RESET;
++			drm_dev_wedged_event(ddev, method, NULL);
++			drm_dev_exit(idx);
 +		}
++		drm_dev_put(ddev);
++	}
++}
 +
-+		WARN_ON(!status->plane_count);
++/*
++ * The bus check failed: nothing was stopped or reset. Record the failure under
++ * the reset lock, as the other writers of reset_res do, and collect the devices
++ * for the wedged event, which the caller sends. If the lock is held, a
++ * GPU recovery or a PCI error recovery runs and stores its own result, or a
++ * reader holds it for a short time and a later attempt checks again: do not
++ * wait for it. The bus check also fails while a PCI error recovery has the
++ * link down; that recovery reports its own result, so store nothing and send
++ * no event while the PCI core handles an error of a device, or while
++ * amdgpu_pci_error_detected() has prepared it. Check the bus again with the
++ * lock held, so that a PCI error recovery that has just brought the device
++ * back is not overwritten with a failure.
++ *
++ * No scheduler is stopped and no fence is completed here: the jobs on the
++ * hardware, user and kernel jobs, stay pending, and a job whose timeout
++ * started this recovery is timed out again (see amdgpu_job_timedout()).
++ * The device is not reset, because it does not respond on the bus, and
++ * whether it still accesses memory cannot be checked. Completing the
++ * fences would let the memory of these jobs be freed and used again, and
++ * a sequence number of an earlier job that the device writes later would
++ * signal the fences emitted after the completion before their jobs run
++ * (see amdgpu_fence_process()). A recovery that succeeds completes them,
++ * and so does amdgpu_device_complete_failed_work() at an unbind, a
++ * shutdown or a suspend: it does not stop the device either; the risk is
++ * accepted because a teardown must not block.
++ */
++static void amdgpu_device_health_check_failed(struct amdgpu_device *adev,
++					      struct list_head *device_list,
++					      int r, struct list_head *wedged)
++{
++	struct amdgpu_device *tmp_adev;
 +
- 		for (j = 0; j < status->plane_count; j++)
- 			dummy_updates[j].surface = status->plane_states[j];
++	if (!down_write_trylock(&adev->reset_domain->sem))
++		return;
++
++	list_for_each_entry(tmp_adev, device_list, reset_list) {
++		if (pci_channel_offline(tmp_adev->pdev) ||
++		    READ_ONCE(tmp_adev->pcie_reset_ctx.reset_prepared))
++			goto unlock;
++	}
++
++	if (!amdgpu_device_health_check(device_list))
++		goto unlock;
++
++	atomic_set(&adev->reset_domain->reset_res, r);
++	amdgpu_device_wedged_collect(device_list, wedged);
++unlock:
++	up_write(&adev->reset_domain->sem);
++}
++
+ /**
+  * amdgpu_device_gpu_recover - reset the asic and recover scheduler
+  *
+@@ -5905,6 +6177,7 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ 			      struct amdgpu_job *job,
+ 			      struct amdgpu_reset_context *reset_context)
+ {
++	LIST_HEAD(wedged);
+ 	struct list_head device_list;
+ 	bool job_signaled = false;
+ 	struct amdgpu_hive_info *hive = NULL;
+@@ -5960,8 +6233,11 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
  
- 		sort(dummy_updates, status->plane_count,
- 		     sizeof(*dummy_updates), dm_plane_layer_index_cmp, NULL);
+ 	if (!amdgpu_sriov_vf(adev)) {
+ 		r = amdgpu_device_health_check(&device_list);
+-		if (r)
++		if (r) {
++			amdgpu_device_health_check_failed(adev, &device_list, r,
++							  &wedged);
+ 			goto end_reset;
++		}
+ 	}
  
--		mutex_lock(&dm->dc_lock);
- 		dc_exit_ips_for_hw_access(dm->dc);
- 		if (abm_changed)
- 			sr_hold = dm_hold_self_refresh(dm, dm_new_crtc_state->stream);
-@@ -6602,6 +6869,39 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_check(struct drm_device *dev,
- 		goto fail;
+ 	/* Cannot be called after locking reset domain */
+@@ -6000,11 +6276,30 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ post_resume:
+ 	amdgpu_device_gpu_resume(adev, &device_list, need_emergency_restart);
+ 	r = amdgpu_device_sched_resume(&device_list, reset_context, job_signaled);
++	/*
++	 * No hardware reset ran for a guilty job that has signaled. An
++	 * error that amdgpu_device_sched_resume() reported comes from
++	 * an earlier operation: it is not stored, and no wedged event
++	 * is sent for it.
++	 */
++	if (job_signaled)
++		r = 0;
+ 	if (r)
+ 		goto reset_unlock;
+ reset_unlock:
++	/*
++	 * Store the result before another recovery can run. The emergency path
++	 * and a guilty job that has signaled did not reset the hardware: keep
++	 * the result of the last reset.
++	 */
++	if (!amdgpu_sriov_vf(adev) &&
++	    (r || !(job_signaled || need_emergency_restart)))
++		atomic_set(&adev->reset_domain->reset_res, r);
+ 	if (r)
+ 		amdgpu_device_clear_asic_reset_res(&device_list, reset_context);
++	/* The device list is protected by the reset lock, released below */
++	if (r && !amdgpu_sriov_vf(adev))
++		amdgpu_device_wedged_collect(&device_list, &wedged);
+ 	amdgpu_device_display_reset_failed(&device_list);
+ 	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
+ 	amdgpu_ras_post_reset(adev, &device_list);
+@@ -6014,12 +6309,13 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ 		amdgpu_put_xgmi_hive(hive);
+ 	}
+ 
++	amdgpu_device_wedged_event(adev, &wedged);
++
+ 	if (r)
+ 		dev_info(adev->dev, "GPU reset end with ret = %d\n", r);
+ 
+-	atomic_set(&adev->reset_domain->reset_res, r);
+-
+-	if (!r) {
++	/* A recovery that did not reset the hardware keeps an earlier failure */
++	if (!r && !atomic_read(&adev->reset_domain->reset_res)) {
+ 		struct amdgpu_task_info *ti = NULL;
+ 
+ 		/*
+@@ -6366,6 +6662,31 @@ int amdgpu_device_baco_exit(struct amdgpu_device *adev)
+ 	return 0;
+ }
+ 
++/*
++ * A PCI error recovery that amdgpu_pci_error_detected() prepared has failed:
++ * store the failure in reset_res, so that user work is rejected and a
++ * teardown completes the jobs, report and clear the errors, as a failed GPU
++ * recovery does, and release the display lock and the reset lock. Called with
++ * the hive lock held for a hive.
++ */
++static void amdgpu_pci_recovery_failed(struct amdgpu_device *adev,
++				       struct list_head *device_list,
++				       struct amdgpu_hive_info *hive, int r)
++{
++	struct amdgpu_device *tmp_adev;
++
++	if (!amdgpu_sriov_vf(adev))
++		atomic_set(&adev->reset_domain->reset_res, r);
++	amdgpu_device_clear_asic_reset_res(device_list, NULL);
++	if (hive) {
++		list_for_each_entry(tmp_adev, device_list, reset_list)
++			amdgpu_device_unset_mp1_state(tmp_adev);
++	}
++	amdgpu_device_display_reset_failed(device_list);
++	amdgpu_device_recovery_put_reset_lock(adev, device_list);
++	adev->pcie_reset_ctx.reset_prepared = false;
++}
++
+ /**
+  * amdgpu_pci_error_detected - Called when a PCI error is detected.
+  * @pdev: PCI device struct
+@@ -6382,6 +6703,7 @@ pci_ers_result_t amdgpu_pci_error_detected(struct pci_dev *pdev, pci_channel_sta
+ 	struct amdgpu_hive_info *hive __free(xgmi_put_hive) =
+ 		amdgpu_get_xgmi_hive(adev);
+ 	struct amdgpu_reset_context reset_context;
++	struct amdgpu_device *tmp_adev;
+ 	struct list_head device_list;
+ 
+ 	dev_info(adev->dev, "PCI error: detected callback!!\n");
+@@ -6429,6 +6751,28 @@ pci_ers_result_t amdgpu_pci_error_detected(struct pci_dev *pdev, pci_channel_sta
+ 	case pci_channel_io_perm_failure:
+ 		/* Permanent error, prepare for device removal */
+ 		dev_info(adev->dev, "pci_channel_io_perm_failure: state(%d)!!\n", state);
++		/*
++		 * The PCI core can end recovery after error_detected(frozen)
++		 * without calling slot_reset() or resume(), for example when
++		 * the reset of the link fails. Release what error_detected()
++		 * took, or the reset lock stays held for ever.
++		 */
++		if (adev->pcie_reset_ctx.reset_prepared) {
++			INIT_LIST_HEAD(&device_list);
++			if (hive) {
++				mutex_lock(&hive->hive_lock);
++				list_for_each_entry(tmp_adev, &hive->device_list,
++						    gmc.xgmi.head)
++					list_add_tail(&tmp_adev->reset_list,
++						      &device_list);
++			} else {
++				list_add_tail(&adev->reset_list, &device_list);
++			}
++			amdgpu_pci_recovery_failed(adev, &device_list, hive,
++						   -ENODEV);
++			if (hive)
++				mutex_unlock(&hive->hive_lock);
++		}
+ 		return PCI_ERS_RESULT_DISCONNECT;
+ 	}
+ 
+@@ -6572,15 +6916,7 @@ pci_ers_result_t amdgpu_pci_slot_reset(struct pci_dev *pdev)
+ 		dev_info(adev->dev, "PCIe error recovery succeeded\n");
+ 	} else {
+ 		dev_err(adev->dev, "PCIe error recovery failed, err:%d\n", r);
+-		/* Report and clear the errors, as a failed GPU recovery does */
+-		amdgpu_device_clear_asic_reset_res(&device_list, NULL);
+-		if (hive) {
+-			list_for_each_entry(tmp_adev, &device_list, reset_list)
+-				amdgpu_device_unset_mp1_state(tmp_adev);
+-		}
+-		amdgpu_device_display_reset_failed(&device_list);
+-		amdgpu_device_recovery_put_reset_lock(adev, &device_list);
+-		adev->pcie_reset_ctx.reset_prepared = false;
++		amdgpu_pci_recovery_failed(adev, &device_list, hive, r);
+ 	}
+ 
+ 	if (hive) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index d671471fb..c7dd17960 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -2580,6 +2580,12 @@ amdgpu_pci_remove(struct pci_dev *pdev)
+ 	struct amdgpu_device *adev = drm_to_adev(dev);
+ 
+ 	amdgpu_ras_eeprom_check_and_recover(adev);
++
++	/*
++	 * drm_dev_unplug(), also of the partitions, waits for page faults
++	 * that can wait for the kernel jobs of a failed device.
++	 */
++	amdgpu_device_complete_failed_work(adev);
+ 	amdgpu_xcp_dev_unplug(adev);
+ 	amdgpu_gmc_prepare_nps_mode_change(adev);
+ 	drm_dev_unplug(dev);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+index 8689a3c93..3c2c09e86 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+@@ -102,6 +102,24 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(struct drm_sched_job *s_job)
+ 		return DRM_GPU_SCHED_STAT_ENODEV;
  	}
  
 +	/*
-+	 * A GPU reset failed before the displays were restored: the DC state
-+	 * saved for the next reset must stay the state of the displays. Reject
-+	 * a commit after which a CRTC of the commit is active. A commit that
-+	 * allows a modeset is also rejected when any CRTC of the device is
-+	 * active after it. A commit after which no CRTC is active is accepted.
-+	 * -EINVAL lets atomic_remove_fb() retry with the CRTC turned off.
++	 * The last GPU recovery of this reset domain failed. Do not try another
++	 * reset from a job timeout: it would run against the failed device, and
++	 * the reset would force-complete the job, whose fence TTM and the VM
++	 * code then treat as done. Leave the job pending, as with
++	 * amdgpu.gpu_recovery=0. This includes a user job that was on the
++	 * hardware when the bus check of a recovery failed: the device was not
++	 * stopped, so the memory of the job must not be freed yet. A teardown
++	 * still completes it (amdgpu_device_complete_failed_work()), because it
++	 * must not block. A recovery started through debugfs still runs.
 +	 */
-+	if (READ_ONCE(adev->dm.display_reset_failed)) {
-+		bool active = false;
-+
-+		if (state->allow_modeset) {
-+			drm_for_each_crtc(crtc, dev) {
-+				new_crtc_state = drm_atomic_get_crtc_state(state, crtc);
-+				if (IS_ERR(new_crtc_state)) {
-+					ret = PTR_ERR(new_crtc_state);
-+					goto fail;
-+				}
-+				active |= new_crtc_state->active;
-+			}
-+		} else {
-+			for_each_new_crtc_in_state(state, crtc, new_crtc_state, i)
-+				active |= new_crtc_state->active;
-+		}
-+
-+		if (active) {
-+			drm_dbg_atomic(dev,
-+				       "display not resumed after a GPU reset, commit rejected\n");
-+			ret = -EINVAL;
-+			goto fail;
-+		}
++	if (atomic_read(&adev->reset_domain->reset_res)) {
++		dev_err_ratelimited(adev->dev,
++				    "ring %s timeout after a failed GPU recovery, not resetting\n",
++				    s_job->sched->name);
++		goto exit;
 +	}
 +
- 	/* Check connector changes */
- 	for_each_oldnew_connector_in_state(state, connector, old_con_state, new_con_state, i) {
- 		struct dm_connector_state *dm_old_con_state = to_dm_connector_state(old_con_state);
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index b17bc1bfc..acafa5805 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -664,6 +664,38 @@ struct amdgpu_display_manager {
- 	struct drm_atomic_commit *cached_state;
- 	struct dc_state *cached_dc_state;
+ 	/*
+ 	 * Do the coredump immediately after a job timeout to get a very
+ 	 * close dump/snapshot/representation of GPU's current error status
+@@ -395,6 +413,16 @@ amdgpu_job_prepare_job(struct drm_sched_job *sched_job,
+ 	if (r)
+ 		goto error;
  
-+	/**
-+	 * @dc_lock_held_for_reset:
-+	 *
-+	 * Set by dm_suspend() when it returns with @dc_lock held for a GPU
-+	 * reset, cleared by dm_resume() or amdgpu_dm_reset_failed() before
-+	 * they release @dc_lock.
++	/*
++	 * The last GPU recovery failed: complete user jobs with an error
++	 * without taking a VMID or switching the gang, which could wait for a
++	 * kernel job that does not finish.
 +	 */
-+	bool dc_lock_held_for_reset;
++	if (job->user_submission && atomic_read(&ring->adev->reset_domain->reset_res)) {
++		r = -ECANCELED;
++		goto error;
++	}
 +
-+	/**
-+	 * @display_reset_failed:
-+	 *
-+	 * Set when a GPU reset failed before dm_resume() restored the
-+	 * displays: by amdgpu_dm_reset_failed(), or by dm_resume() when the
-+	 * DMUB interface fails to initialize. Cleared by dm_resume() when it
-+	 * restores the displays after a reset, and by a full resume (S3)
-+	 * before it restores them from the atomic state. While it is set,
-+	 * amdgpu_dm_atomic_check() rejects commits that leave a CRTC active,
-+	 * so that the display state does not change behind the DC state
-+	 * saved for the next reset.
+ 	if (job->gang_submit) {
+ 		fence = amdgpu_device_switch_gang(ring->adev, job->gang_submit);
+ 		if (fence)
+@@ -428,18 +456,41 @@ static struct dma_fence *amdgpu_job_run(struct drm_sched_job *sched_job)
+ 	struct dma_fence *fence = NULL, *finished;
+ 	struct amdgpu_job *job;
+ 	int r = 0;
++	bool cancel;
+ 
+ 	job = to_amdgpu_job(sched_job);
+ 	finished = &job->base.s_fence->finished;
+ 
+ 	trace_amdgpu_sched_run_job(job);
+ 
++	/*
++	 * A kernel job that a suspend or unbind cancels gets no error, see
++	 * below, also when a VRAM loss was counted after it was created.
 +	 */
-+	bool display_reset_failed;
++	cancel = !job->user_submission && READ_ONCE(adev->cancel_kernel_jobs);
 +
-+	/**
-+	 * @ism_disabled:
-+	 *
-+	 * The ISM delayed work is disabled. Kept disabled while
-+	 * @display_reset_failed is set, so that no work is armed on a display
-+	 * block that is not running.
+ 	/* Skip job if VRAM is lost and never resubmit gangs */
+-	if (job->generation != amdgpu_vm_generation(adev, job->vm) ||
++	if ((!cancel && job->generation != amdgpu_vm_generation(adev, job->vm)) ||
+ 	    (job->job_run_counter && job->gang_submit))
+ 		dma_fence_set_error(finished, -ECANCELED);
+ 
+-	if (finished->error < 0) {
++	/*
++	 * The last GPU recovery of this reset domain failed: do not run user
++	 * command submissions on the device. Kernel jobs (buffer moves, clears,
++	 * page table updates) still run, because TTM and the VM code do not
++	 * check the error of their fences.
 +	 */
-+	bool ism_disabled;
++	if (job->user_submission && atomic_read(&adev->reset_domain->reset_res))
++		dma_fence_set_error(finished, -ECANCELED);
 +
- 	struct dm_compressor_info compressor;
++	/*
++	 * A suspend or unbind after a failed GPU recovery waits for the kernel
++	 * jobs, and the hardware does not finish them. Do not run any more, see
++	 * amdgpu_device_complete_failed_work(). Set no error: it would stay on
++	 * the entity (drm_sched_entity_error() in amdgpu_job_prepare_job()) and
++	 * fail every later job on it, also after a recovery succeeds.
++	 */
++	if (finished->error < 0 || READ_ONCE(adev->cancel_kernel_jobs)) {
+ 		dev_dbg(adev->dev, "Skip scheduling IBs in ring(%s)",
+ 			ring->name);
+ 	} else {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
+index 18e788f0e..6684331ac 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
+@@ -99,6 +99,8 @@ struct amdgpu_job {
+ 	/* enforce isolation */
+ 	bool			enforce_isolation;
+ 	bool			run_cleaner_shader;
++	/* created by amdgpu_cs_ioctl() */
++	bool			user_submission;
  
- 	const struct firmware *fw_dmcu;
-@@ -1181,6 +1213,8 @@ struct dm_connector_state {
+ 	uint32_t		num_ibs;
+ 	struct amdgpu_ib	ibs[];
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+index 16267d1b8..3d45edbfc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+@@ -1380,6 +1380,8 @@ void amdgpu_bo_release_notify(struct ttm_buffer_object *bo)
+ 	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->bdev);
+ 	struct dma_fence *fence = NULL;
+ 	struct amdgpu_bo *abo;
++	bool mark_cleared;
++	u32 reset_seq;
+ 	int r;
  
- void amdgpu_dm_trigger_timing_sync(struct drm_device *dev);
+ 	if (!amdgpu_bo_is_amdgpu_bo(bo))
+@@ -1412,13 +1414,15 @@ void amdgpu_bo_release_notify(struct ttm_buffer_object *bo)
+ 	if (r)
+ 		goto out;
  
-+void amdgpu_dm_reset_failed(struct amdgpu_device *adev);
++	mark_cleared = amdgpu_vram_mgr_wipe_begin(adev, &reset_seq);
+ 	r = amdgpu_ttm_clear_buffer(amdgpu_ttm_next_clear_entity(adev),
+ 				    abo, &bo->base._resv, &fence,
+ 				    false, AMDGPU_KERNEL_JOB_ID_CLEAR_ON_RELEASE);
+ 	if (WARN_ON(r))
+ 		goto out;
+ 
+-	amdgpu_vram_mgr_set_cleared(bo->resource);
++	if (mark_cleared)
++		amdgpu_vram_mgr_set_cleared(bo->resource, reset_seq);
+ 	dma_resv_add_fence(&bo->base._resv, fence, DMA_RESV_USAGE_KERNEL);
+ 	dma_fence_put(fence);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h
+index c9f23a8e8..6b5e81559 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h
+@@ -139,7 +139,8 @@ struct amdgpu_reset_domain {
+ 	enum amdgpu_reset_domain_type type;
+ 	struct rw_semaphore sem;
+ 	atomic_t in_gpu_reset;
+-	atomic_t reset_res;
++	/* Read for each submission: keep it off the cacheline of @sem */
++	atomic_t reset_res ____cacheline_aligned_in_smp;
+ };
+ 
+ int amdgpu_reset_init(struct amdgpu_device *adev);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+index e5ecf0c0d..46cab6960 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -920,6 +920,14 @@ int amdgpu_ring_reset_helper_end(struct amdgpu_ring *ring,
+ 	if (r)
+ 		return r;
+ 
++	/*
++	 * The jobs of the guilty context, or all jobs of the ring when nothing
++	 * is re-emitted, complete without running. Only SDMA rings carry the
++	 * wipes of freed VRAM.
++	 */
++	if (guilty_fence && ring->funcs->type == AMDGPU_RING_TYPE_SDMA)
++		amdgpu_vram_mgr_reset_cleared(ring->adev);
 +
- /* 3D LUT max size is 17x17x17 (4913 entries) */
- #define MAX_COLOR_3DLUT_SIZE 17
- #define MAX_COLOR_3DLUT_BITDEPTH 12
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-index 593f370d3..51cba946d 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-@@ -590,6 +590,11 @@ void amdgpu_dm_ism_disable(struct amdgpu_display_manager *dm)
- 	 */
- 	lockdep_assert_not_held(&dm->dc_lock);
+ 	/* set an error on all fences from the context and reemit */
+ 	amdgpu_ring_set_fence_errors_and_reemit(ring, guilty_fence);
  
-+	/* A failed GPU reset leaves the work disabled: do not disable it twice */
-+	if (dm->ism_disabled)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+index 642150d60..59d53328e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -436,12 +436,18 @@ static int amdgpu_move_blit(struct ttm_buffer_object *bo,
+ 	if (old_mem->mem_type == TTM_PL_VRAM &&
+ 	    (abo->flags & AMDGPU_GEM_CREATE_VRAM_WIPE_ON_RELEASE)) {
+ 		struct dma_fence *wipe_fence = NULL;
++		bool mark_cleared;
++		u32 reset_seq;
++
++		mark_cleared = amdgpu_vram_mgr_wipe_begin(adev, &reset_seq);
+ 		r = amdgpu_ttm_clear_buffer(entity, abo, NULL, &wipe_fence,
+ 					    false, AMDGPU_KERNEL_JOB_ID_MOVE_BLIT);
+ 		if (r) {
+ 			goto error;
+ 		} else if (wipe_fence) {
+-			amdgpu_vram_mgr_set_cleared(bo->resource);
++			if (mark_cleared)
++				amdgpu_vram_mgr_set_cleared(bo->resource,
++							    reset_seq);
+ 			dma_fence_put(fence);
+ 			fence = wipe_fence;
+ 		}
+@@ -1222,6 +1228,15 @@ static struct ttm_tt *amdgpu_ttm_tt_create(struct ttm_buffer_object *bo,
+ 	else
+ 		caching = ttm_cached;
+ 
++	/*
++	 * A move made while the device is in the failed state can be
++	 * cancelled by amdgpu_device_complete_failed_work() and then
++	 * copies nothing: allocate its pages zeroed.
++	 */
++	if (READ_ONCE(adev->cancel_kernel_jobs) ||
++	    atomic_read(&adev->reset_domain->reset_res))
++		page_flags |= TTM_TT_FLAG_ZERO_ALLOC;
++
+ 	/* allocate space for the uninitialized page entries */
+ 	if (ttm_sg_tt_init(&gtt->ttm, bo, page_flags, caching)) {
+ 		kfree(gtt);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
+index 19b2389a6..ebb071307 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
+@@ -175,6 +175,9 @@ int amdgpu_vram_mgr_reserve_range(struct amdgpu_vram_mgr *mgr,
+ int amdgpu_vram_mgr_query_page_status(struct amdgpu_vram_mgr *mgr,
+ 				      uint64_t start);
+ void amdgpu_vram_mgr_clear_reset_blocks(struct amdgpu_device *adev);
++void amdgpu_vram_mgr_reset_cleared(struct amdgpu_device *adev);
++void amdgpu_vram_mgr_cancel_wipes(struct amdgpu_device *adev);
++bool amdgpu_vram_mgr_wipe_begin(struct amdgpu_device *adev, u32 *reset_seq);
+ 
+ bool amdgpu_res_cpu_visible(struct amdgpu_device *adev,
+ 			    struct ttm_resource *res);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+index 783459f1c..cdc1600b6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+@@ -140,6 +140,10 @@ static void amdgpu_userq_hang_detect_work(struct work_struct *work)
+ 	if (!amdgpu_gpu_recovery)
+ 		return;
+ 
++	/* The last GPU recovery failed: do not start another one from here */
++	if (atomic_read(&adev->reset_domain->reset_res))
 +		return;
-+	dm->ism_disabled = true;
 +
- 	drm_for_each_crtc(crtc, dm->ddev) {
- 		acrtc = to_amdgpu_crtc(crtc);
- 		ism = &acrtc->ism;
-@@ -650,6 +655,10 @@ void amdgpu_dm_ism_enable(struct amdgpu_display_manager *dm)
- 	struct amdgpu_crtc *acrtc;
- 	struct amdgpu_dm_ism *ism;
+ 	if (queue->vm && queue->vm->pasid) {
+ 		ti = amdgpu_vm_get_task_info_pasid(adev, queue->vm->pasid);
+ 		if (ti) {
+@@ -678,6 +682,10 @@ amdgpu_userq_create(struct drm_file *filp, union drm_amdgpu_userq *args)
+ 	u32 qid;
+ 	int r;
  
-+	if (!dm->ism_disabled)
-+		return;
-+	dm->ism_disabled = false;
++	/* The last GPU recovery of the device failed */
++	if (atomic_read(&adev->reset_domain->reset_res))
++		return -ENODEV;
 +
- 	drm_for_each_crtc(crtc, dm->ddev) {
- 		acrtc = to_amdgpu_crtc(crtc);
- 		ism = &acrtc->ism;
+ 	priority =
+ 		(args->in.flags & AMDGPU_USERQ_CREATE_FLAGS_QUEUE_PRIORITY_MASK)
+ 		>> AMDGPU_USERQ_CREATE_FLAGS_QUEUE_PRIORITY_SHIFT;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+index dd976a50e..3bfc5fc6b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+@@ -487,6 +487,10 @@ int amdgpu_userq_signal_ioctl(struct drm_device *dev, void *data,
+ 	if (!amdgpu_userq_enabled(dev))
+ 		return -ENOTSUPP;
+ 
++	/* The last GPU recovery of the device failed */
++	if (atomic_read(&adev->reset_domain->reset_res))
++		return -ENODEV;
++
+ 	if (args->num_bo_write_handles > AMDGPU_USERQ_MAX_HANDLES ||
+ 	    args->num_bo_read_handles > AMDGPU_USERQ_MAX_HANDLES)
+ 		return -EINVAL;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
+index 249f07f30..c0709ad94 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
+@@ -431,6 +431,23 @@ int amdgpu_vram_mgr_query_address_block_info(struct amdgpu_vram_mgr *mgr,
+ 	return ret;
+ }
+ 
++/*
++ * Reset the cleared state of the free blocks if kernel jobs were completed
++ * without running since the last reset, see amdgpu_vram_mgr_reset_cleared().
++ * Only the allocation reads the cleared state of free blocks.
++ */
++static void amdgpu_vram_mgr_apply_reset_cleared(struct amdgpu_vram_mgr *mgr)
++{
++	u32 seq = atomic_read(&mgr->reset_seq);
++
++	lockdep_assert_held(&mgr->lock);
++
++	if (seq != mgr->reset_seq_applied) {
++		gpu_buddy_reset_clear(&mgr->mm, false);
++		mgr->reset_seq_applied = seq;
++	}
++}
++
+ /**
+  * amdgpu_vram_mgr_new - allocate new ranges
+  *
+@@ -523,6 +540,7 @@ static int amdgpu_vram_mgr_new(struct ttm_resource_manager *man,
+ 	}
+ 
+ 	mutex_lock(&mgr->lock);
++	amdgpu_vram_mgr_apply_reset_cleared(mgr);
+ 	while (remaining_size) {
+ 		if (tbo->page_alignment)
+ 			min_block_size = (u64)tbo->page_alignment << PAGE_SHIFT;
+@@ -646,6 +664,21 @@ static void amdgpu_vram_mgr_del(struct ttm_resource_manager *man,
+ 
+ 	mutex_lock(&mgr->lock);
+ 
++	/*
++	 * Kernel jobs were cancelled, or completed without running, after the
++	 * wipe was queued: the wipe may not have run, see
++	 * amdgpu_vram_mgr_reset_cleared(). The count is raised before the
++	 * fence of such a wipe signals. TTM frees the memory after it has seen
++	 * that fence signaled, which can be a plain test of the fence flag:
++	 * order that test before the read of the count. Pairs with the full
++	 * barrier of atomic_inc_return() there. A pipelined eviction frees the
++	 * memory before its wipe has run, and this check does not cover it.
++	 */
++	smp_rmb();
++	if ((vres->flags & GPU_BUDDY_CLEARED) &&
++	    vres->reset_seq != (u32)atomic_read(&mgr->reset_seq))
++		vres->flags &= ~GPU_BUDDY_CLEARED;
++
+ 	list_del(&vres->vres_node);
+ 	memset(&vres->task, 0, sizeof(vres->task));
+ 
+@@ -802,6 +835,72 @@ void amdgpu_vram_mgr_clear_reset_blocks(struct amdgpu_device *adev)
+ 	mutex_unlock(&mgr->lock);
+ }
+ 
++/**
++ * amdgpu_vram_mgr_reset_cleared - drop the cleared state of wiped VRAM
++ *
++ * @adev: amdgpu device pointer
++ *
++ * A wipe of freed VRAM marks the memory as cleared when it is queued. Call
++ * this before kernel jobs that may include such wipes are completed without
++ * running: by a cancellation, a GPU recovery or an SDMA ring reset. Count the
++ * event, so that the next allocation resets the cleared state of the free
++ * blocks, and the blocks freed later whose wipe was queued before are not
++ * marked as cleared either (see amdgpu_vram_mgr_del()).
++ *
++ * The callers signal fences, and an allocation under the lock of the manager
++ * can wait for such fences in reclaim, so this takes no lock. The increment is
++ * fully ordered: after the stores that amdgpu_vram_mgr_wipe_begin() reads, and
++ * before the fences of the jobs signal.
++ */
++void amdgpu_vram_mgr_reset_cleared(struct amdgpu_device *adev)
++{
++	atomic_inc_return(&adev->mman.vram_mgr.reset_seq);
++}
++
++/**
++ * amdgpu_vram_mgr_cancel_wipes - start the cancellation of kernel jobs
++ *
++ * @adev: amdgpu device pointer
++ *
++ * Sets adev->cancel_kernel_jobs for amdgpu_device_complete_failed_work(), and
++ * drops the cleared state of VRAM with amdgpu_vram_mgr_reset_cleared(),
++ * because a cancelled wipe does not clear the memory. The flag is set first,
++ * so that amdgpu_vram_mgr_wipe_begin() sees it when it reads the new count.
++ * The caller must stop the schedulers of the device before this call, so that
++ * a run_job that reads the flag as set runs after the count is raised.
++ */
++void amdgpu_vram_mgr_cancel_wipes(struct amdgpu_device *adev)
++{
++	WRITE_ONCE(adev->cancel_kernel_jobs, true);
++	amdgpu_vram_mgr_reset_cleared(adev);
++}
++
++/**
++ * amdgpu_vram_mgr_wipe_begin - check whether wiped VRAM may be marked as cleared
++ *
++ * @adev: amdgpu device pointer
++ * @reset_seq: returns the value to pass to amdgpu_vram_mgr_set_cleared()
++ *
++ * Call before the wipe is queued. A wipe queued while kernel jobs are
++ * cancelled does not run. A wipe queued while the last GPU recovery of the
++ * device failed can be cancelled, or completed without running by a later
++ * recovery. A wipe queued during a recovery can be skipped because of the
++ * VRAM loss that the recovery counts. The flag and the reset domain's
++ * in-reset state are set before the count is raised: a wipe that reads the
++ * new count sees them, and a wipe that reads the old count is dropped by
++ * amdgpu_vram_mgr_del().
++ *
++ * Returns: true if the memory may be marked as cleared.
++ */
++bool amdgpu_vram_mgr_wipe_begin(struct amdgpu_device *adev, u32 *reset_seq)
++{
++	*reset_seq = atomic_read_acquire(&adev->mman.vram_mgr.reset_seq);
++
++	return !READ_ONCE(adev->cancel_kernel_jobs) &&
++	       !atomic_read(&adev->reset_domain->reset_res) &&
++	       !amdgpu_in_reset(adev);
++}
++
+ /**
+  * amdgpu_vram_mgr_intersects - test each drm buddy block for intersection
+  *
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
+index e581cbf52..586e14e19 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
+@@ -39,6 +39,10 @@ struct amdgpu_vram_mgr {
+ 	u64 default_page_size;
+ 	struct list_head allocated_vres_list;
+ 	struct dmem_cgroup_region *cg_region;
++	/* kernel jobs completed without running, see amdgpu_vram_mgr_reset_cleared() */
++	atomic_t reset_seq;
++	/* @reset_seq at the last reset of the cleared state; protected by @lock */
++	u32 reset_seq_applied;
+ };
+ 
+ struct amdgpu_vres_task {
+@@ -58,6 +62,8 @@ struct amdgpu_vram_mgr_resource {
+ 	unsigned long flags;
+ 	struct list_head vres_node;
+ 	struct amdgpu_vres_task task;
++	/* amdgpu_vram_mgr.reset_seq when GPU_BUDDY_CLEARED was set */
++	u32 reset_seq;
+ };
+ 
+ static inline u64 amdgpu_vram_mgr_block_start(struct gpu_buddy_block *block)
+@@ -81,12 +87,14 @@ to_amdgpu_vram_mgr_resource(struct ttm_resource *res)
+ 	return container_of(res, struct amdgpu_vram_mgr_resource, base);
+ }
+ 
+-static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res)
++static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res,
++					       u32 reset_seq)
+ {
+ 	struct amdgpu_vram_mgr_resource *ares = to_amdgpu_vram_mgr_resource(res);
+ 
+ 	WARN_ON(ares->flags & GPU_BUDDY_CLEARED);
+ 	ares->flags |= GPU_BUDDY_CLEARED;
++	ares->reset_seq = reset_seq;
+ }
+ 
+ int amdgpu_vram_mgr_query_address_block_info(struct amdgpu_vram_mgr *mgr,
 -- 
 2.52.1
 
