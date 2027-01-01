@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10AA606A31F
-	for <amd-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 00:31:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6BA606A31F
+	for <amd-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 00:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N469Vpjo
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLq88C5d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2412510E917;
-	Fri,  1 Jan 2027 00:31:10 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1AF0B10E914;
- Fri,  1 Jan 2027 00:31:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 48D5B10E935;
+	Fri,  1 Jan 2027 00:33:49 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5C95310E923;
+ Fri,  1 Jan 2027 00:33:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B4CF941E4B;
- Fri,  1 Jan 2027 00:31:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721771F000C4;
- Fri,  1 Jan 2027 00:31:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4C03460E86;
+ Fri,  1 Jan 2027 00:33:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09C81F000C4;
+ Fri,  1 Jan 2027 00:33:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798763463;
- bh=IlI/qZ9S4bosix6j+X0+1eLYRhLd14U41kgBZESMg7E=;
+ s=k20260515; t=1798763622;
+ bh=lxNJA52EFUDq/lsd+Qpdiwfx4HSRiT2qEwsrSQOK294=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=N469VpjorWxL7lKihaj+ojViSxpuOElq0ZwUJ6Db8FHh+NoaUkNmJ+BL/1ErpZbRA
- tnwKid2UtBOGoRjE3HOjeCITqalEWO6btKEUR+FyhSa1CDkt2+iYAckprtKqjfHKyL
- g0Wv6aGs5hFH1HK7V8S6oTUN+hlXclMWe+XZiuBwfxval6kMosINcQ6MgNMIEvtjKI
- OT7+8UkyF/qB32DP0EMtIv5eUeuWD6wVO9+Sf/4heQoE2A7rU/svg5SeF6MUIeTlU1
- HfF/MK7ipUkmbOZ/ubz+st7DeRVGiS9Yp+8iILEFHBhFOqkQepduysO6Y+c65h3KR1
- 8rc4V3wMNs4pg==
-Message-ID: <sashiko-outbox-294387@kernel.org>
+ b=FLq88C5d3kcPVDXdWM+nMC5RbS5r8jiOxMHXJrDnKkSZUwxzMiieMCeuWeQ654/ln
+ vRFatuBElmqGZu6+cT8NmkP/gN6nVg3QH5Ilospc6wSY4eZWXuRHO7Pe+IOyWq14R8
+ EgujjDHDjJhULK2ZMRzijFDF1/xBpaqFDzZbvpIAmSO+NbGp5pYN+4zlG6s1mHwEfl
+ G3vYwmSBNrOCCnjR1hSYP0xOrza7R/QOhmhpuCaRRm8PJv3XM1hZrnxl2pp8/SqD6z
+ Qlc46n+PAODIh4QZRBbnjoykuD1A765WbcZd68px6fdQedF1oIysqKrtouu3Er9L1R
+ 5KukL7TEKnsog==
+Message-ID: <sashiko-outbox-294392@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 4/5] drm/amdgpu: restart the schedulers of a
- failed GPU recovery
+Subject: Re: [RFC PATCH v3 3/5] drm/amdgpu: keep user work off a device
+ whose GPU recovery failed
 To: "Aaron Dyck" <aaron.p.dyck@gmail.com>, amd-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20270101000016.2000279-5-aaron.p.dyck@gmail.com>
+In-Reply-To: <20270101000016.2000279-4-aaron.p.dyck@gmail.com>
 References: <20270101000016.2000279-1-aaron.p.dyck@gmail.com>
- <20270101000016.2000279-5-aaron.p.dyck@gmail.com>
+ <20270101000016.2000279-4-aaron.p.dyck@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:31:02 +0000
+Date: Fri, 01 Jan 2027 00:33:41 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,463 +54,667 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 19 potential
 issues to consider:
-- [High] drm/amdgpu: amdgpu_device_resume() deadlocks on stopped kept
-  SDMA rings
-- [High] drm/amdgpu: AB-BA deadlock between RPM_SUSPENDING and
-  reset_domain->sem
-- [High] drm/amdgpu: kept unready SDMA rings stay active across runtime
-  resume
-- [High] drm/amdgpu: failed reset restarts schedulers on dead rings with
-  stale ready
-- [Medium] drm/amdgpu: amdgpu_device_sched_reset_failed() skips newly
-  ready rings
-- [Medium] drm/amdgpu: complete_failed_work() starts unready rings
-  without reset flag
-- [Medium] drm/amdgpu: amdgpu_device_settle_kept_rings() races with
-  unbind and runpm
-- [Medium] drm/amdgpu: pcie_reset_ctx.reset_prepared cleared unlocked
-  with plain stores
-- [Medium] drm/amdgpu: restarted non-ready rings silently fail cleaner
-  and UALink jobs
-- [Medium] drm/amdgpu: scheduler workqueues started while holding
-  reset_domain->sem
-- [Low] drm/amdgpu: sched_stopped_for_reset set on
-  need_emergency_restart path
+- [High] drm/amdgpu: amdgpu_device_complete_failed_work() skips userq
+  fences
+- [High] drm/amdgpu: amdgpu_device_wedged_event() drm_dev_put()
+  self-deadlock/UAF
+- [High] drm/amdgpu: AB-BA deadlock in
+  amdgpu_device_complete_failed_work() on XGMI
+- [High] drm/amdgpu: uncleared VRAM exposed when clear jobs are
+  cancelled
+- [High] drm/amdgpu: uninitialized host RAM leaked on skipped
+  VRAM-to-GTT moves
+- [Medium] drm/amdgpu: amdgpu_userq_mgr_reset_work() ignores
+  reset_domain->reset_res
+- [Medium] drm/amdgpu: KFD queue creation and hang recovery ignore
+  reset_res
+- [Medium] drm/amdgpu: pci_channel_io_perm_failure omits reset_res when
+  unprepared
+- [Medium] drm/amdgpu: reset_prepared unlock-before-clear race in PCI
+  recovery
+- [Medium] drm/amdgpu: unlocked force-completion of polling rings in
+  teardown
+- [Medium] drm/amdgpu: unlocked reset_list walk races with PCIe error
+  recovery
+- [Medium] drm/amdgpu: health check failure wedges devices without
+  halting KFD/userq
+- [Medium] drm/amdgpu: TOCTOU double-read of cancel_kernel_jobs in
+  amdgpu_job_run()
+- [Medium] drm/amdgpu: health check failure after ring reset leaves
+  ring->sched stopped
+- [Medium] drm/amdgpu: amdgpu_userq_mgr_reset_work() ignores reset_res
+  on failed device
+- [Medium] drm/amdkfd: kfd_ioctl_create_queue() ignores reset_res after
+  failed recovery
+- [Medium] drm/amdgpu: userq map and restore helpers ignore reset_res on
+  failed device
+- [Medium] drm/amdgpu: amdgpu_device_complete_failed_work() starts
+  unready SDMA rings
+- [Low] drm/amdgpu: cacheline false sharing in
+  amdgpu_vram_mgr_wipe_begin()
 --
 
-commit b871af542338e3ad43f98dee379efeb1c9abbf0e
+commit 4a948f710d55900ec817a3b3bbe69dcb548a7e11
 Author: Aaron Dyck <aaron.p.dyck@gmail.com>
 
-drm/amdgpu: restart the schedulers of a failed GPU recovery
+drm/amdgpu: keep user work off a device whose GPU recovery failed
 
-This commit restarts ring schedulers on the failed GPU recovery path,
-keeping unready TTM buffer-move and VM page-table rings stopped until a
-recovery makes them ready again.  It tracks recovery-stopped rings with a
-new sched_stopped_for_reset flag and adds amdgpu_device_settle_kept_rings()
-to re-stop kept rings after suspend failures, system resumes, and
-vga_switcheroo switch-ons.
+This commit uses reset_domain->reset_res to reject new user submissions,
+stop automatic recovery retries after a failed GPU recovery, emit a wedged
+uevent, cancel pending kernel jobs during teardown or suspend, and avoid
+marking cancelled VRAM wipes as cleared.
 
 Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
 
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
 /amd/amdgpu/amdgpu_device.c
-> index bc5167ba3fcf0..1737b72f13300 100644
+> index 9d7f2709323bb..bc5167ba3fcf0 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 
 [ ... ]
 
-> @@ -1696,6 +1697,8 @@ static void amdgpu_switcheroo_set_state(struct pci_=
-dev *pdev,
->  		amdgpu_device_resume(dev, true);
-> =20
->  		dev->switch_power_state =3D DRM_SWITCH_POWER_ON;
-> +		/* As at the end of a system resume, see amdgpu_device_complete() */
-> +		amdgpu_device_settle_kept_rings(drm_to_adev(dev));
->  	} else {
->  		dev_info(&pdev->dev, "switched off\n");
->  		dev->switch_power_state =3D DRM_SWITCH_POWER_CHANGING;
-
-[Severity: High]
-Can amdgpu_device_resume() deadlock here when a kept SDMA ring is still
-stopped?
-
-On VGA_SWITCHEROO_OFF, amdgpu_switcheroo_set_state() ignores the return
-values of amdgpu_device_prepare() and amdgpu_device_suspend().  If either
-fails after a failed GPU recovery, its error path calls
-amdgpu_device_settle_kept_rings() and stops the kept SDMA scheduler before
-switch-off still powers the GPU down.
-
-On the next VGA_SWITCHEROO_ON, amdgpu_device_resume() runs before
-amdgpu_device_settle_kept_rings().  amdgpu_device_ip_resume() re-enables
-TTM buffer functions while pause_submit is still true on the SDMA
-scheduler, and display resume then calls dm_plane_helper_prepare_fb() ->
-amdgpu_bo_pin() -> amdgpu_move_blit() and waits uninterruptibly for a move
-fence that never gets pulled from the entity queue.
-
-Hibernation rollback hits the same deadlock: dpm_complete(PMSG_THAW) stops
-the kept SDMA ring via amdgpu_device_complete() after amdgpu_pmops_thaw()
-skipped resuming the GPU, and a rollback in hibernation_platform_enter()
-then enters amdgpu_device_resume() via amdgpu_pmops_restore() before
-dpm_complete(PMSG_RESTORE) can restart it.
-
-[ ... ]
-
-> @@ -4422,8 +4425,20 @@ void amdgpu_device_complete_failed_work(struct amd=
-gpu_device *adev)
->  			amdgpu_fence_driver_force_completion(ring, NULL);
+> @@ -4351,6 +4352,82 @@ static void amdgpu_device_unmap_mmio(struct amdgpu=
+_device *adev)
 >  	}
-> =20
-> -	for_each_set_bit(i, stopped, AMDGPU_MAX_RINGS)
-> +	/*
-> +	 * The schedulers that the failed recovery kept stopped start with the
-> +	 * others: their jobs would never be freed (see
-> +	 * amdgpu_ring.sched_stopped_for_reset).
-> +	 */
-> +	for_each_set_bit(i, stopped, AMDGPU_MAX_RINGS) {
->  		drm_sched_wqueue_start(&adev->rings[i]->sched);
-> +		/*
-> +		 * A ring that is not ready is stopped again by the next
-> +		 * recovery.
-> +		 */
-> +		if (amdgpu_ring_sched_ready(adev->rings[i]))
-> +			adev->rings[i]->sched_stopped_for_reset =3D false;
-> +	}
-> =20
->  	up_write(&adev->reset_domain->sem);
 >  }
-
-[Severity: Medium]
-Does this start unready rings whose sched_stopped_for_reset is false
-without setting the flag?
-
-A ring can have sched.ready =3D=3D false and sched_stopped_for_reset =3D=3D=
- false
-while reset_res is non-zero, for example after a failed per-ring reset or
-amdgpu_debugfs_sdma_sched_mask_set() cleared sched.ready before a failed
-recovery.  Because this loop starts every ring in the stopped bitmap
-without setting sched_stopped_for_reset on unready rings, a later
-amdgpu_device_settle_kept_rings() skips a kept unready SDMA ring and leaves
-it running to fail TTM moves and VM PTE updates with -EINVAL.
-
-On the next recovery, amdgpu_device_ring_sched_for_reset() also returns
-false for any unready ring started here, so amdgpu_device_halt_activities()
-leaves that scheduler running during ASIC reset and IP reinitialization.
-
-[ ... ]
-
-> @@ -5767,6 +5786,94 @@ static void amdgpu_device_recovery_put_reset_lock(=
-struct amdgpu_device *adev,
-
-[ ... ]
-
-> +static bool amdgpu_device_ring_keep_stopped(struct amdgpu_ring *ring)
+> =20
+> +void amdgpu_device_complete_failed_work(struct amdgpu_device *adev)
 > +{
-> +	struct amdgpu_device *adev =3D ring->adev;
-> +	unsigned int i;
-> +
-> +	if (amdgpu_ring_sched_ready(ring))
-> +		return false;
-
-[Severity: High]
-Does treating amdgpu_ring_sched_ready(ring) as true assume a failed GPU
-recovery cleared ring->sched.ready on broken rings?
-
-IP suspend callbacks such as sdma_v6_0_hw_fini(), failed MODE1 and MODE2
-resets (which call pci_clear_master() and return early), and early reinit
-failures all leave ring->sched.ready set to true.  When recovery jumps to
-reset_unlock, amdgpu_device_sched_reset_failed() sees
-amdgpu_device_ring_keep_stopped() return false, restarts the SDMA and other
-kernel schedulers, and clears sched_stopped_for_reset on suspended or
-bus-master-disabled hardware.
-
-Because amdgpu_job_run() only cancels user_submission jobs when reset_res
-is non-zero, kernel TTM clears, buffer moves, and VM PTE unmaps proceed
-into amdgpu_ib_schedule(), write doorbells to dead hardware, and hang.  On
-a subsequent recovery, amdgpu_device_pre_asic_reset() then force-completes
-those unexecuted hw_fences, letting TTM and VM code treat skipped VRAM
-clears and PTE unmaps as done.
-
-> +	for (i =3D 0; i < adev->mman.num_buffer_funcs_scheds; i++)
-> +		if (adev->mman.buffer_funcs_scheds[i] =3D=3D &ring->sched)
-> +			return true;
-> +
-> +	for (i =3D 0; i < adev->vm_manager.vm_pte_num_scheds; i++)
-> +		if (adev->vm_manager.vm_pte_scheds[i] =3D=3D &ring->sched)
-> +			return true;
-> +
-> +	return false;
-> +}
-
-[Severity: Medium]
-Can restarting other non-ready rings cause cleaner-shader and UALink kernel
-jobs to fail silently?
-
-amdgpu_gfx_run_cleaner_shader() checks ring->sched.ready without holding
-reset_domain->sem, so a cleaner-shader submission can race with a failed
-recovery that marks a compute ring not ready.  When the restarted scheduler
-runs the job, amdgpu_ib_schedule() rejects it with -EINVAL, but
-amdgpu_gfx_run_cleaner_shader_job() ignores f->error after dma_fence_wait()
-and reports success even though the cleaner shader never ran.
-
-Similarly, when adev->sdma.has_page_queue is set, buffer_funcs_scheds and
-vm_pte_scheds track only page.sched and omit sdma.instance[].ring.sched
-used by UALink.  amdgpu_ualink_remote_mem_rw_sdma() also ignores
-fence->error after dma_fence_wait_timeout(), so a rejected -EINVAL job
-returns 0 and copies stale staging buffer data on reads.
-
-[ ... ]
-
-> +static void amdgpu_device_settle_kept_rings(struct amdgpu_device *adev)
-> +{
+> +	DECLARE_BITMAP(stopped, AMDGPU_MAX_RINGS) =3D { 0 };
 > +	int i;
 > +
-> +	/*
-> +	 * A runtime suspended device is not settled. The runtime suspend
-> +	 * started its kept schedulers, and the runtime resume does not
-> +	 * stop them again. A device that vga_switcheroo has switched off
-> +	 * is not settled either: its prepare and suspend started them, and
-> +	 * the switch-on settles them, unless the device is runtime
-> +	 * suspended then. While a PCI error recovery holds the reset lock,
-> +	 * the schedulers are its own, and waiting for the lock with
-> +	 * device_lock held would block it for ever, see
-> +	 * amdgpu_device_complete_failed_work().
-> +	 */
-> +	if (!atomic_read(&adev->reset_domain->reset_res) ||
-> +	    adev_to_drm(adev)->switch_power_state =3D=3D DRM_SWITCH_POWER_OFF ||
-> +	    pm_runtime_suspended(adev->dev) ||
-
-[Severity: High]
-Does skipping the settle on runtime PM leave kept unready SDMA rings
-running across runtime resume?
-
-Runtime suspend starts kept unready SDMA schedulers via
-amdgpu_device_complete_failed_work().  On runtime resume,
-amdgpu_device_resume() clears cancel_kernel_jobs and re-enables TTM buffer
-functions, and if the SDMA ring stays not ready (for example when
-amdgpu_ib_ring_tests() fails its IB test and clears ring->sched.ready
-without failing resume), amdgpu_pmops_runtime_resume() returns without
-calling amdgpu_device_settle_kept_rings().
-
-With the SDMA scheduler running and sched.ready =3D=3D false,
-amdgpu_ib_schedule() rejects TTM moves, VRAM clears, and VM PTE unmaps with
--EINVAL.  TTM and VM callers ignore fence errors (freeing pages still
-mapped by GPU PTEs and skipping VRAM clears), and the -EINVAL stays on the
-entity so drm_sched_entity_error() in amdgpu_job_prepare_job() permanently
-poisons TTM move and VM PTE entities even after a later recovery succeeds.
-
-> +	    READ_ONCE(adev->pcie_reset_ctx.reset_prepared))
+> +	if (!atomic_read(&adev->reset_domain->reset_res))
 > +		return;
-
-[Severity: Medium]
-Can this READ_ONCE() observe a stale reset_prepared =3D=3D true after PCI e=
-rror
-recovery has already released reset_domain->sem?
-
-Both amdgpu_pci_recovery_failed() and amdgpu_pci_resume() release
-reset_domain->sem before clearing pcie_reset_ctx.reset_prepared, and
-callers such as amdgpu_switcheroo_set_state() and runtime PM do not hold
-device_lock:
-
-CPU0                              CPU1
-amdgpu_pci_resume()               amdgpu_switcheroo_set_state()
-  amdgpu_device_recovery_put_reset_lock()
-                                  amdgpu_device_settle_kept_rings()
-                                    READ_ONCE(...reset_prepared)  <-- true
-                                    return;  <-- skips settle
-  ...reset_prepared =3D false;
-
-All three writes to pcie_reset_ctx.reset_prepared in
-amdgpu_pci_error_detected(), amdgpu_pci_recovery_failed(), and
-amdgpu_pci_resume() are also plain stores racing with READ_ONCE() here and
-in amdgpu_device_complete_failed_work().  Clearing reset_prepared with
-WRITE_ONCE() before releasing reset_domain->sem (and setting it with
-WRITE_ONCE()) would close both the race window and the data race.
-
+> +
+> +	if (READ_ONCE(adev->pcie_reset_ctx.reset_prepared))
+> +		return;
 > +
 > +	down_write(&adev->reset_domain->sem);
 
 [Severity: High]
-Can taking reset_domain->sem here cause an ABBA deadlock with runtime PM?
+Can this cause an ABBA deadlock on an XGMI hive when a peer device enters
+unbind, shutdown, or system sleep during PCI error recovery?
 
-pm_runtime_suspended() is false while adev->dev is in RPM_SUSPENDING.  If
-amdgpu_device_prepare() or amdgpu_device_suspend() fails during
-amdgpu_pmops_runtime_suspend(), it calls amdgpu_device_settle_kept_rings()
-and blocks on reset_domain->sem while holding adev->dev in RPM_SUSPENDING.
+All members of an XGMI hive share hive->reset_domain->sem, but
+amdgpu_pci_error_detected() sets pcie_reset_ctx.reset_prepared only on the
+device that received the callback.  A peer member B therefore sees
+reset_prepared as false and blocks on down_write(&adev->reset_domain->sem)
+while holding device_lock(&pdev_B->dev), while pcie_do_recovery() holds
+hive->reset_domain->sem and walks the bridge to lock device_lock(&pdev_B->d=
+ev):
 
-Meanwhile, a GPU recovery holding reset_domain->sem suspends the integrated
-HDA audio function in amdgpu_device_suspend_display_audio() (dropping its
-runtime PM supplier reference on adev->dev) and later calls
-amdgpu_device_resume_display_audio() -> pm_runtime_resume() on the audio
-function.  Because pci_create_device_link() links the audio function to
-adev->dev with DL_FLAG_PM_RUNTIME, rpm_get_suppliers() calls
-rpm_resume(adev->dev) and sleeps uninterruptibly waiting for RPM_SUSPENDING
-to finish:
-
-CPU0                              CPU1
-----                              ----
-RPM_SUSPENDING(adev->dev)
-                                  down_write(&reset_domain->sem)
-down_write(&reset_domain->sem)
-                                  wait RPM_SUSPENDING(adev->dev)
+CPU0                                   CPU1
+----                                   ----
+lock(&hive->reset_domain->sem)
+                                       lock(&pdev_B->dev.mutex)
+lock(&pdev_B->dev.mutex)
+                                       lock(&hive->reset_domain->sem)
 
  *** DEADLOCK ***
 
-CPU0: amdgpu_pmops_runtime_suspend() -> amdgpu_device_prepare() ->
-      amdgpu_device_settle_kept_rings()
-CPU1: amdgpu_device_gpu_recover() -> amdgpu_device_gpu_resume() ->
-      amdgpu_device_resume_display_audio() -> pm_runtime_resume() ->
-      rpm_get_suppliers() -> rpm_resume()
+CPU0: pcie_do_recovery() -> amdgpu_pci_error_detected(pdev_A) ->
+      report_error_detected(pdev_B)
+CPU1: amdgpu_pci_remove(pdev_B) -> amdgpu_device_complete_failed_work(adev_=
+B)
+
+[ ... ]
 
 > +	for (i =3D 0; i < AMDGPU_MAX_RINGS; ++i) {
 > +		struct amdgpu_ring *ring =3D adev->rings[i];
 > +
-> +		if (!ring || ring->no_scheduler ||
-> +		    !ring->sched_stopped_for_reset)
-> +			continue;
-> +
-> +		if (amdgpu_ring_sched_ready(ring)) {
-> +			drm_sched_wqueue_start(&ring->sched);
-> +			ring->sched_stopped_for_reset =3D false;
-> +		} else if (amdgpu_device_ring_keep_stopped(ring)) {
-> +			drm_sched_wqueue_stop(&ring->sched);
-> +		}
+> +		if (ring && ring->fence_drv.initialized)
+> +			amdgpu_fence_driver_force_completion(ring, NULL);
 > +	}
+
+[Severity: High]
+Does amdgpu_device_complete_failed_work() miss pending usermode queue fences
+in adev->userq_doorbell_xa?
+
+When a recovery fails at amdgpu_device_health_check(), amdgpu_userq_pre_res=
+et()
+never runs, leaving unsignaled userq fences on queue->last_fence and BO
+dma_resv objects while amdgpu_userq_hang_detect_work() returns early on
+reset_res.  Suspend then hangs in amdgpu_device_evict_resources(), driver
+teardown hangs in drain_workqueue(adev->mman.bdev.wq), and queue destruction
+hangs forever in dma_fence_wait() inside amdgpu_userq_wait_for_last_fence().
+
+[Severity: Medium]
+Is it safe to call amdgpu_fence_driver_force_completion() on no_scheduler
+polling rings such as KIQ and MES without their ring locks?
+
+The loop above skips ring->no_scheduler rings, but this loop force-completes
+every initialized ring in adev->rings[] without holding kiq->ring_lock,
+mes->ring_lock[0], or mes->mutex_hidden, and without setting in_gpu_reset.
+Concurrent callers such as amdgpu_kiq_rreg() (from amdgpu_debugfs_pm_info_s=
+how())
+or mes_v11_0_submit_pkt_and_poll_completion() (from amdgpu_userq_destroy())
+do not take reset_domain->sem, so writing sync_seq to *fence_drv.cpu_addr
+can spuriously complete their poll and return stale writeback memory or
+allow unconsumed ring commands to be overwritten.
+
+> +	for_each_set_bit(i, stopped, AMDGPU_MAX_RINGS)
+> +		drm_sched_wqueue_start(&adev->rings[i]->sched);
+> +
 > +	up_write(&adev->reset_domain->sem);
 > +}
 
 [Severity: Medium]
-Can this race with driver unbind and runtime suspend because none of the
-pre-checks, drm_dev_enter(), or ring->sched.sched_rq are checked under
-reset_domain->sem?
+Can starting every ring with sched_rq !=3D NULL leave an unready SDMA ring
+running after cancel_kernel_jobs is cleared?
 
-amdgpu_pci_remove() calls amdgpu_device_complete_failed_work() to start
-kept SDMA rings before drm_dev_unplug(), before pm_runtime_get_sync(), and
-before vga_switcheroo_unregister_client() in amdgpu_device_fini_sw().  A
-concurrent vga_switcheroo switch-on or failing runtime suspend can enter
-amdgpu_device_settle_kept_rings() right afterward:
-
-CPU0                              CPU1
-amdgpu_pci_remove()               amdgpu_switcheroo_set_state()
-  complete_failed_work()            settle_kept_rings()
-    starts kept SDMA ring             down_write(&reset_domain->sem)
-  drm_dev_unplug()                    drm_sched_wqueue_stop()  <-- re-stops
-  ... waits on SDMA work  <-- hangs
-
-Because amdgpu_device_fini_sw() also calls amdgpu_fence_driver_sw_fini() ->
-drm_sched_fini() before vga_switcheroo_unregister_client(), omitting
-drm_dev_enter() and a !ring->sched.sched_rq check also lets a concurrent
-switch-on call drm_sched_wqueue_stop() on a torn-down scheduler.
-
-On non-PX switcheroo clients with BACO runtime PM, switch-on can likewise
-check pm_runtime_suspended() =3D=3D false before a concurrent runtime suspe=
-nd
-starts kept rings and enters amdgpu_device_evict_resources(), then re-stop
-the kept SDMA ring and deadlock eviction.
+Even with later commit "drm/amdgpu: restart the schedulers of a failed GPU
+recovery" adding ring->sched_stopped_for_reset and
+amdgpu_device_settle_kept_rings(), two paths still leave an unready SDMA
+ring started: a failed per-queue SDMA reset (sdma_v6_0_reset_queue() and
+newer) marks ring->sched.ready =3D false while stopped without setting
+sched_stopped_for_reset, and amdgpu_device_resume() clears cancel_kernel_jo=
+bs
+during runtime resume without re-stopping kept unready rings.  Subsequent
+VM page-table updates and buffer moves submitted to that ring then fail with
+-EINVAL in amdgpu_ib_schedule(), which TTM and VM code treat as completed
+and which stays latched on entity->last_scheduled.
 
 [ ... ]
 
-> @@ -5782,10 +5889,11 @@ static void amdgpu_device_halt_activities(struct =
-amdgpu_device *adev,
->  		for (i =3D 0; i < AMDGPU_MAX_RINGS; ++i) {
->  			struct amdgpu_ring *ring =3D tmp_adev->rings[i];
-> =20
-> -			if (!amdgpu_ring_sched_ready(ring))
-> +			if (!amdgpu_device_ring_sched_for_reset(ring))
->  				continue;
-> =20
->  			drm_sched_wqueue_stop(&ring->sched);
-> +			ring->sched_stopped_for_reset =3D !amdgpu_sriov_vf(tmp_adev);
-> =20
->  			if (need_emergency_restart)
->  				amdgpu_job_stop_all_jobs_on_sched(&ring->sched);
-
-[Severity: Low]
-Should setting sched_stopped_for_reset be skipped when
-need_emergency_restart is true?
-
-When need_emergency_restart is set, amdgpu_device_gpu_recover() jumps to
-reset_unlock with r =3D=3D 0 so the schedulers stay permanently stopped, wh=
-ile
-preserving any earlier non-zero reset_res.  Leaving sched_stopped_for_reset
-set on ready rings lets a later amdgpu_device_settle_kept_rings() call
-drm_sched_wqueue_start() and undo the emergency halt.
+> @@ -5889,6 +6039,128 @@ static void amdgpu_device_gpu_resume(struct amdgp=
+u_device *adev,
 
 [ ... ]
 
-> @@ -6011,6 +6122,43 @@ static void amdgpu_device_display_reset_failed(str=
-uct list_head *device_list)
-
-[ ... ]
-
-> +static void amdgpu_device_sched_reset_failed(struct list_head *device_li=
-st)
+> +static void amdgpu_device_wedged_event(struct amdgpu_device *adev,
+> +				       struct list_head *wedged)
 > +{
-> +	struct amdgpu_device *tmp_adev =3D NULL;
-> +	int i;
+> +	/* A PCI error recovery that succeeded meanwhile has cleared it */
+> +	bool failed =3D atomic_read(&adev->reset_domain->reset_res);
+> +	struct amdgpu_device *tmp_adev, *next;
+> +	int idx;
 > +
-> +	/* Order the reset_res store, see amdgpu_device_sched_resume() */
-> +	smp_wmb();
+> +	list_for_each_entry_safe(tmp_adev, next, wedged, wedged_node) {
+> +		struct drm_device *ddev =3D adev_to_drm(tmp_adev);
 > +
-> +	list_for_each_entry(tmp_adev, device_list, reset_list) {
-> +		for (i =3D 0; i < AMDGPU_MAX_RINGS; ++i) {
-> +			struct amdgpu_ring *ring =3D tmp_adev->rings[i];
+> +		list_del_init(&tmp_adev->wedged_node);
+> +		if (failed && drm_dev_enter(ddev, &idx)) {
+> +			unsigned long method =3D 0;
 > +
-> +			if (!ring || ring->no_scheduler ||
-> +			    !ring->sched_stopped_for_reset ||
-> +			    amdgpu_device_ring_keep_stopped(ring))
-> +				continue;
-> +
-> +			drm_sched_wqueue_start(&ring->sched);
-> +			/* A ring that is not ready is stopped again by the next recovery */
-> +			if (amdgpu_ring_sched_ready(ring))
-> +				ring->sched_stopped_for_reset =3D false;
+> +			if (!(tmp_adev->flags & AMD_IS_APU))
+> +				method =3D DRM_WEDGE_RECOVERY_REBIND |
+> +					 DRM_WEDGE_RECOVERY_BUS_RESET;
+> +			drm_dev_wedged_event(ddev, method, NULL);
+> +			drm_dev_exit(idx);
 > +		}
+> +		drm_dev_put(ddev);
 > +	}
 > +}
 
-[Severity: Medium]
-Should this check !amdgpu_device_ring_sched_for_reset(ring) instead of
-!ring->sched_stopped_for_reset, matching amdgpu_device_sched_resume()?
+[Severity: High]
+Can drm_dev_put(ddev) here self-deadlock on reset_domain->wq or cause a
+use-after-free of adev in amdgpu_device_gpu_recover()?
 
-If a per-ring reset in amdgpu_job_timedout() fails after clearing
-ring->sched.ready (for example in vpe_v_6_1_ring_stop()) and escalates to a
-full recovery, amdgpu_device_halt_activities() skips that ring and leaves
-sched_stopped_for_reset false.  If amdgpu_device_ip_resume_phase2() then
-restores that ring to sched.ready =3D=3D true before another IP block fails,
-this loop still skips it, leaving a ready ring permanently stopped and
-hanging any jobs queued on it until unbind or suspend.
+Callers such as amdgpu_amdkfd_reset_work() and amdgpu_ras_do_recovery() run
+on reset_domain->wq without holding drm_dev_enter() (and amdgpu_job_timedou=
+t()
+pins only adev, not peer XGMI devices).  Once drm_dev_exit() runs after
+emitting WEDGED=3Drebind, a concurrent PCI unbind can drop the driver's
+reference so drm_dev_put(ddev) drops the final reference:
+
+CPU0 (reset_domain->wq)                CPU1
+amdgpu_device_wedged_event()
+  drm_dev_wedged_event(..., REBIND)
+  drm_dev_exit(idx)
+                                       amdgpu_pci_remove()
+                                         drm_dev_unplug(ddev)
+                                         devres_release_all() -> drm_dev_pu=
+t()
+  drm_dev_put(ddev)                    // final ref hits 0
+    amdgpu_device_fini_sw()
+      destroy_workqueue(reset_domain->wq)  <-- self-deadlock
+
+If another XGMI hive member keeps reset_domain alive so destroy_workqueue()
+does not run, drm_managed_release() still frees adev while
+amdgpu_device_gpu_recover() immediately dereferences adev->dev and
+adev->reset_domain after amdgpu_device_wedged_event() returns.
+
+> +static void amdgpu_device_health_check_failed(struct amdgpu_device *adev,
+> +					      struct list_head *device_list,
+> +					      int r, struct list_head *wedged)
+> +{
+> +	struct amdgpu_device *tmp_adev;
+> +
+> +	if (!down_write_trylock(&adev->reset_domain->sem))
+> +		return;
+> +
+> +	list_for_each_entry(tmp_adev, device_list, reset_list) {
+> +		if (pci_channel_offline(tmp_adev->pdev) ||
+> +		    READ_ONCE(tmp_adev->pcie_reset_ctx.reset_prepared))
+> +			goto unlock;
+> +	}
+> +
+> +	if (!amdgpu_device_health_check(device_list))
+> +		goto unlock;
+> +
+> +	atomic_set(&adev->reset_domain->reset_res, r);
+> +	amdgpu_device_wedged_collect(device_list, wedged);
+> +unlock:
+> +	up_write(&adev->reset_domain->sem);
+> +}
+
+[Severity: Medium]
+Does walking adev->reset_list here race with PCIe error recovery on a
+single-GPU system where hive_lock is not held?
+
+When hive is NULL, amdgpu_pci_error_detected() (before taking
+reset_domain->sem) and amdgpu_pci_resume() both link adev->reset_list onto
+their own stack-local device_list:
+
+CPU0                                   CPU1
+amdgpu_device_gpu_recover()
+  list_add_tail(&adev->reset_list, &dev_list)
+  amdgpu_device_health_check() fails
+                                       amdgpu_pci_resume()
+                                         list_add_tail(&adev->reset_list,
+                                                       &pci_list)
+                                         up_write(&reset_domain->sem)
+                                         return  // pci_list pops off stack
+amdgpu_device_health_check_failed()
+  down_write_trylock(&reset_domain->sem)
+  list_for_each_entry(..., reset_list)   <-- follows dead &pci_list pointer
+
+Following adev->reset_list.next into the unwound stack frame causes an
+out-of-bounds read when dereferencing tmp_adev->pdev or tmp_adev->wedged_no=
+de.
 
 [ ... ]
 
-> @@ -6295,8 +6443,11 @@ int amdgpu_device_gpu_recover(struct amdgpu_device=
+> @@ -5960,8 +6233,11 @@ int amdgpu_device_gpu_recover(struct amdgpu_device=
  *adev,
->  	if (!amdgpu_sriov_vf(adev) &&
->  	    (r || !(job_signaled || need_emergency_restart)))
->  		atomic_set(&adev->reset_domain->reset_res, r);
-> -	if (r)
-> +	if (r) {
->  		amdgpu_device_clear_asic_reset_res(&device_list, reset_context);
-> +		if (!amdgpu_sriov_vf(adev))
-> +			amdgpu_device_sched_reset_failed(&device_list);
-> +	}
->  	/* The device list is protected by the reset lock, released below */
->  	if (r && !amdgpu_sriov_vf(adev))
->  		amdgpu_device_wedged_collect(&device_list, &wedged);
+> =20
+>  	if (!amdgpu_sriov_vf(adev)) {
+>  		r =3D amdgpu_device_health_check(&device_list);
+> -		if (r)
+> +		if (r) {
+> +			amdgpu_device_health_check_failed(adev, &device_list, r,
+> +							  &wedged);
+>  			goto end_reset;
+> +		}
+>  	}
 
 [Severity: Medium]
-Can starting the scheduler workqueues while reset_domain->sem is still
-write-locked trigger a lockdep warning in amdgpu_device_skip_hw_access()?
+Should the health-check failure path advertise WEDGED=3Drebind,bus-reset wh=
+ile
+KFD, user queues, and user mmaps are still active?
 
-amdgpu_device_sched_reset_failed() calls drm_sched_wqueue_start() before
-amdgpu_device_wedged_collect(), amdgpu_device_display_reset_failed(), and
-amdgpu_device_recovery_put_reset_lock() release reset_domain->sem:
+Jumping straight to end_reset skips unmap_mapping_range(),
+amdgpu_amdkfd_clear_kfd_mapping(), and amdgpu_device_halt_activities()
+(which runs amdgpu_amdkfd_pre_reset() and amdgpu_userq_pre_reset()).  On an
+XGMI hive where one GPU loses bus connectivity, all live sibling GPUs in the
+reset domain get WEDGED=3Drebind,bus-reset while KFD queue creation, existi=
+ng
+user queues, and live user mmaps keep running DMA.
 
-CPU0                              kworker (submit_wq)
-amdgpu_device_gpu_recover()
-  /* holds write reset_domain->sem */
-  amdgpu_device_sched_reset_failed()
-    drm_sched_wqueue_start()
-                                  amdgpu_job_run() (kernel job)
-                                    amdgpu_ib_schedule() -> WREG32()
-                                      amdgpu_device_skip_hw_access()
-                                        down_read_trylock() fails
-                                        lockdep_assert_held()  <-- WARN
+[Severity: Medium]
+Does KFD queue creation and hang recovery still run against a failed device
+when reset_res is nonzero?
+
+When amdgpu_device_health_check() fails here (leaving KFD unlocked),
+kfd_ioctl_create_queue() does not check reset_domain->reset_res and keeps
+creating new compute/SDMA queues on the failed GPU.  When preemption fails
+in unmap_queues_cpsch(), reset_queues_on_hws_hang() still runs MES/SDMA
+queue resets (and reset_queues_mes() can emit DRM_WEDGE_RECOVERY_NONE while
+reset_res is nonzero), and kfd_hws_hang() -> amdgpu_amdkfd_gpu_reset() ->
+amdgpu_amdkfd_reset_work() repeatedly invokes amdgpu_device_gpu_recover().
+
+[ ... ]
+
+> @@ -6000,11 +6276,30 @@ int amdgpu_device_gpu_recover(struct amdgpu_devic=
+e *adev,
+>  post_resume:
+>  	amdgpu_device_gpu_resume(adev, &device_list, need_emergency_restart);
+>  	r =3D amdgpu_device_sched_resume(&device_list, reset_context, job_signa=
+led);
+
+[Severity: Medium]
+Can KFD queue creation also remain open when GPU recovery fails in
+amdgpu_device_sched_resume()?
+
+amdgpu_device_gpu_resume() calls amdgpu_amdkfd_post_reset() ->
+kgd2kfd_post_reset(), which restarts DQM and decrements kfd_locked back to
+0 before amdgpu_device_sched_resume() records -ENODEV in reset_res.
+Because kfd_ioctl_create_queue() never checks reset_domain->reset_res,
+userspace can continue creating and mapping KFD queues onto the failed GPU.
+
+[ ... ]
+
+> @@ -6366,6 +6662,31 @@ int amdgpu_device_baco_exit(struct amdgpu_device *=
+adev)
+>  	return 0;
+>  }
+> =20
+> +static void amdgpu_pci_recovery_failed(struct amdgpu_device *adev,
+> +				       struct list_head *device_list,
+> +				       struct amdgpu_hive_info *hive, int r)
+> +{
+> +	struct amdgpu_device *tmp_adev;
+> +
+> +	if (!amdgpu_sriov_vf(adev))
+> +		atomic_set(&adev->reset_domain->reset_res, r);
+> +	amdgpu_device_clear_asic_reset_res(device_list, NULL);
+> +	if (hive) {
+> +		list_for_each_entry(tmp_adev, device_list, reset_list)
+> +			amdgpu_device_unset_mp1_state(tmp_adev);
+> +	}
+> +	amdgpu_device_display_reset_failed(device_list);
+> +	amdgpu_device_recovery_put_reset_lock(adev, device_list);
+> +	adev->pcie_reset_ctx.reset_prepared =3D false;
+> +}
+
+[Severity: Medium]
+Should reset_prepared be cleared with WRITE_ONCE() before releasing
+reset_domain->sem (both here and in amdgpu_pci_resume())?
+
+Because amdgpu_pci_recovery_failed() sets reset_res and unlocks
+reset_domain->sem before clearing reset_prepared, a concurrent runtime
+suspend or vga_switcheroo call (which does not hold device_lock, and
+pcie_do_recovery() calls pci_pm_runtime_put() before
+report_perm_failure_detected()) can see reset_prepared =3D=3D true in
+amdgpu_device_complete_failed_work() and return early:
+
+CPU0                                   CPU1
+amdgpu_pci_recovery_failed()
+  atomic_set(&reset_res, r)
   amdgpu_device_recovery_put_reset_lock()
+                                       amdgpu_pmops_runtime_suspend()
+                                         amdgpu_device_complete_failed_work=
+()
+                                           READ_ONCE(reset_prepared) =3D=3D=
+ true
+                                           return  // cancel_kernel_jobs st=
+ays false
+  reset_prepared =3D false
+                                         amdgpu_device_evict_resources()  <=
+-- hangs
 
-amdgpu_device_settle_kept_rings() has the same window when it calls
-drm_sched_wqueue_start() on ready rings before subsequent
-drm_sched_wqueue_stop() calls and up_write(&adev->reset_domain->sem).  In
-both paths, kernel jobs can also issue doorbell or MMIO writes concurrently
-while reset_domain->sem is write-locked.
+Similarly, in amdgpu_pci_resume(), unlocking reset_domain->sem before
+clearing reset_prepared lets amdgpu_device_health_check_failed() acquire
+the lock, see stale reset_prepared =3D=3D true, and drop a new bus failure.
+The plain writes to reset_prepared also race with READ_ONCE() readers.
+
+[ ... ]
+
+> @@ -6429,6 +6751,28 @@ pci_ers_result_t amdgpu_pci_error_detected(struct =
+pci_dev *pdev, pci_channel_sta
+>  	case pci_channel_io_perm_failure:
+>  		/* Permanent error, prepare for device removal */
+>  		dev_info(adev->dev, "pci_channel_io_perm_failure: state(%d)!!\n", stat=
+e);
+> +		if (adev->pcie_reset_ctx.reset_prepared) {
+> +			INIT_LIST_HEAD(&device_list);
+> +			if (hive) {
+> +				mutex_lock(&hive->hive_lock);
+> +				list_for_each_entry(tmp_adev, &hive->device_list,
+> +						    gmc.xgmi.head)
+> +					list_add_tail(&tmp_adev->reset_list,
+> +						      &device_list);
+> +			} else {
+> +				list_add_tail(&adev->reset_list, &device_list);
+> +			}
+> +			amdgpu_pci_recovery_failed(adev, &device_list, hive,
+> +						   -ENODEV);
+> +			if (hive)
+> +				mutex_unlock(&hive->hive_lock);
+> +		}
+>  		return PCI_ERS_RESULT_DISCONNECT;
+>  	}
+
+[Severity: Medium]
+Should pci_channel_io_perm_failure still record -ENODEV in
+reset_domain->reset_res when reset_prepared is false?
+
+When an XGMI hive without link-reset support returns PCI_ERS_RESULT_DISCONN=
+ECT
+on pci_channel_io_frozen, pcie_do_recovery() jumps to failed: and calls
+amdgpu_pci_error_detected(pdev, pci_channel_io_perm_failure) with
+reset_prepared =3D=3D false while pdev->error_state remains permanently fro=
+zen.
+reset_res then stays 0, amdgpu_device_health_check_failed() permanently
+bails out on pci_channel_offline(), and amdgpu_device_complete_failed_work()
+returns early on teardown.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_job.c
+> index 8689a3c933b27..3c2c09e8629de 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+> @@ -102,6 +102,24 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(s=
+truct drm_sched_job *s_job)
+>  		return DRM_GPU_SCHED_STAT_ENODEV;
+>  	}
+> =20
+> +	if (atomic_read(&adev->reset_domain->reset_res)) {
+> +		dev_err_ratelimited(adev->dev,
+> +				    "ring %s timeout after a failed GPU recovery, not resetting\n",
+> +				    s_job->sched->name);
+> +		goto exit;
+> +	}
+
+[Severity: Medium]
+Can a failed per-queue ring reset followed by a health-check failure leave
+ring->sched permanently stopped?
+
+amdgpu_job_timedout() stops ring->sched before calling amdgpu_ring_reset()
+and leaves it stopped on failure for amdgpu_device_gpu_recover() to restart.
+If amdgpu_device_health_check() fails, amdgpu_device_gpu_recover() sets
+reset_res and jumps straight to end_reset without restarting ring->sched,
+and this new reset_res guard then prevents later timeouts from retrying,
+stranding queued user jobs on that ring instead of completing them with
+-ECANCELED.  This also contradicts the comment above
+amdgpu_device_health_check_failed() stating that no scheduler is stopped.
+
+[ ... ]
+
+> @@ -428,18 +456,41 @@ static struct dma_fence *amdgpu_job_run(struct drm_=
+sched_job *sched_job)
+>  	struct dma_fence *fence =3D NULL, *finished;
+>  	struct amdgpu_job *job;
+>  	int r =3D 0;
+> +	bool cancel;
+> =20
+>  	job =3D to_amdgpu_job(sched_job);
+>  	finished =3D &job->base.s_fence->finished;
+> =20
+>  	trace_amdgpu_sched_run_job(job);
+> =20
+> +	cancel =3D !job->user_submission && READ_ONCE(adev->cancel_kernel_jobs);
+> +
+>  	/* Skip job if VRAM is lost and never resubmit gangs */
+> -	if (job->generation !=3D amdgpu_vm_generation(adev, job->vm) ||
+> +	if ((!cancel && job->generation !=3D amdgpu_vm_generation(adev, job->vm=
+)) ||
+>  	    (job->job_run_counter && job->gang_submit))
+>  		dma_fence_set_error(finished, -ECANCELED);
+> =20
+> +	if (job->user_submission && atomic_read(&adev->reset_domain->reset_res))
+> +		dma_fence_set_error(finished, -ECANCELED);
+> +
+> +	if (finished->error < 0 || READ_ONCE(adev->cancel_kernel_jobs)) {
+>  		dev_dbg(adev->dev, "Skip scheduling IBs in ring(%s)",
+>  			ring->name);
+>  	} else {
+
+[Severity: Medium]
+Can reading adev->cancel_kernel_jobs twice here schedule a stale VRAM-lost
+kernel job or silently drop a user submission?
+
+Because amdgpu_device_prepare(), amdgpu_device_complete(),
+amdgpu_device_suspend(), and amdgpu_device_resume() clear
+cancel_kernel_jobs without stopping schedulers:
+
+CPU0                                   CPU1
+amdgpu_job_run()
+  cancel =3D READ_ONCE(cancel_kernel_jobs)  // true
+  // skips generation !=3D vram_lost check
+                                       amdgpu_device_prepare() fail
+                                         WRITE_ONCE(cancel_kernel_jobs, fal=
+se)
+  READ_ONCE(cancel_kernel_jobs)           // false
+  amdgpu_ib_schedule()                    <-- runs stale VRAM-lost job
+
+Separately, checking READ_ONCE(adev->cancel_kernel_jobs) instead of cancel
+means that if a recovery clears reset_res while cancel_kernel_jobs is still
+true, a user submission can skip amdgpu_ib_schedule() and signal finished
+with error 0.
+
+[Severity: High]
+Does skipping SDMA clear jobs here expose old VRAM contents from other users
+to unprivileged userspace?
+
+amdgpu_bo_create() relies on the AMDGPU_KERNEL_JOB_ID_TTM_CLEAR_BUFFER
+fence in bo->tbo.base.resv to guarantee VRAM is zeroed before userspace
+faults it, and GEM creation and page faults remain open while reset_res is
+nonzero.  When amdgpu_device_complete_failed_work() force-completes rings
+or sets cancel_kernel_jobs during runtime suspend, prepare/suspend, or
+amdgpu_pci_remove() before drm_dev_unplug(), clear fences signal without
+zeroing VRAM.  Later commit "drm/amdgpu: clear VRAM with the CPU when a
+clear does not run" only zeroes CPU-visible VRAM, so non-visible VRAM on
+non-ReBAR dGPUs can still be read via /proc/self/mem or after migration.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_ttm.c
+> index 642150d60c4b6..59d53328eb6e5 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+
+[ ... ]
+
+> @@ -1222,6 +1228,15 @@ static struct ttm_tt *amdgpu_ttm_tt_create(struct =
+ttm_buffer_object *bo,
+>  	else
+>  		caching =3D ttm_cached;
+> =20
+> +	if (READ_ONCE(adev->cancel_kernel_jobs) ||
+> +	    atomic_read(&adev->reset_domain->reset_res))
+> +		page_flags |=3D TTM_TT_FLAG_ZERO_ALLOC;
+> +
+>  	/* allocate space for the uninitialized page entries */
+>  	if (ttm_sg_tt_init(&gtt->ttm, bo, page_flags, caching)) {
+
+[Severity: High]
+Can uninitialized host RAM still be exposed to userspace on VRAM-to-GTT
+moves despite this TTM_TT_FLAG_ZERO_ALLOC check?
+
+Two cases bypass this check: first, a VRAM-to-GTT move queued while the GPU
+is hung before reset_res is set allocates unzeroed host pages, and
+amdgpu_device_complete_failed_work() then force-completes its copy fence
+without overwriting those pages.  Second, force-completing move_entities[e]
+latches -ECANCELED onto entity->last_scheduled, so even after a later
+recovery clears reset_res and cancel_kernel_jobs, subsequent VRAM-to-GTT
+moves allocate unzeroed pages, hit drm_sched_entity_error() in
+amdgpu_job_prepare_job(), skip the SDMA copy, and map uninitialized host
+RAM into userspace.  Later commit "drm/amdgpu: clear VRAM with the CPU when
+a clear does not run" bypasses entity errors only for VRAM clears, not
+buffer moves.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_userq.c
+> index 783459f1c8414..cdc1600b64e94 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> @@ -140,6 +140,10 @@ static void amdgpu_userq_hang_detect_work(struct wor=
+k_struct *work)
+>  	if (!amdgpu_gpu_recovery)
+>  		return;
+> =20
+> +	/* The last GPU recovery failed: do not start another one from here */
+> +	if (atomic_read(&adev->reset_domain->reset_res))
+> +		return;
+> +
+
+[Severity: Medium]
+Should amdgpu_userq_mgr_reset_work() also check reset_domain->reset_res?
+
+After a health-check failure (which skips amdgpu_userq_pre_reset()),
+existing user queues remain in AMDGPU_USERQ_STATE_MAPPED.  When userspace
+later closes or frees the queue in amdgpu_userq_destroy() or eviction runs
+amdgpu_userq_evict_all(), amdgpu_userq_unmap_helper() fails against the
+failed device and schedules uq_mgr->reset_work directly, bypassing
+amdgpu_userq_hang_detect_work() and running amdgpu_device_gpu_recover()
+despite reset_res being nonzero.
+
+[Severity: Medium]
+Does a normal failed recovery also reach amdgpu_userq_mgr_reset_work() for
+queues that were preempted?
+
+Even when amdgpu_userq_pre_reset() runs, it only transitions
+AMDGPU_USERQ_STATE_MAPPED queues to HUNG and leaves
+AMDGPU_USERQ_STATE_PREEMPTED queues untouched, while
+amdgpu_userq_unmap_helper() attempts to unmap both states.  Destroying or
+evicting a preempted queue on a failed device therefore still fails unmap
+and queues (and in amdgpu_userq_evict_all(), flushes) uq_mgr->reset_work,
+triggering another full GPU recovery against unrecovered hardware.
+
+> @@ -678,6 +682,10 @@ amdgpu_userq_create(struct drm_file *filp, union drm=
+_amdgpu_userq *args)
+>  	u32 qid;
+>  	int r;
+> =20
+> +	/* The last GPU recovery of the device failed */
+> +	if (atomic_read(&adev->reset_domain->reset_res))
+> +		return -ENODEV;
+> +
+
+[Severity: Medium]
+Should amdgpu_userq_map_helper() and amdgpu_userq_restore_helper() also
+check reset_domain->reset_res under reset_domain->sem?
+
+This check at entry is unlocked, so a recovery can fail before
+amdgpu_userq_create() calls amdgpu_userq_map_helper().  In addition,
+amdgpu_userq_restore_all(), amdgpu_userq_start_sched_for_enforce_isolation(=
+),
+and amdgpu_userq_resume() call map or restore directly on UNMAPPED or
+PREEMPTED queues without checking reset_res, allowing user queues to be
+mapped back onto a failed device.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c b/drivers/gpu/d=
+rm/amd/amdgpu/amdgpu_vram_mgr.c
+> index 249f07f309515..c0709ad942092 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
+
+[ ... ]
+
+> @@ -802,6 +835,72 @@ void amdgpu_vram_mgr_clear_reset_blocks(struct amdgp=
+u_device *adev)
+
+[ ... ]
+
+> +bool amdgpu_vram_mgr_wipe_begin(struct amdgpu_device *adev, u32 *reset_s=
+eq)
+> +{
+> +	*reset_seq =3D atomic_read_acquire(&adev->mman.vram_mgr.reset_seq);
+> +
+> +	return !READ_ONCE(adev->cancel_kernel_jobs) &&
+> +	       !atomic_read(&adev->reset_domain->reset_res) &&
+> +	       !amdgpu_in_reset(adev);
+> +}
+
+[Severity: Low]
+Does amdgpu_vram_mgr_wipe_begin() introduce cacheline false sharing on
+every user VRAM BO release and eviction?
+
+Even though struct amdgpu_reset_domain moves reset_res onto its own
+cacheline, amdgpu_in_reset() reads in_gpu_reset which still sits on the
+cacheline of reset_domain->sem, and vram_mgr.reset_seq sits on the same
+cacheline as vis_usage and allocated_vres_list which are dirtied on every
+VRAM allocation and free.  Moving in_gpu_reset onto reset_res's cacheline
+would avoid pulling sem's cacheline at no extra memory cost.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101000016.2000=
-279-1-aaron.p.dyck@gmail.com?part=3D4
+279-1-aaron.p.dyck@gmail.com?part=3D3
