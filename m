@@ -2,147 +2,174 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC258606A31F
-	for <amd-gfx@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CC6606A31F
+	for <amd-gfx@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=J8d8YTHH
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=SMcfIJvX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D72DC10EC91;
-	Sat,  2 Jan 2027 10:51:43 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013021.outbound.protection.outlook.com
- [40.93.196.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A48210E0D8;
- Fri,  1 Jan 2027 04:07:05 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sA8IP+CV+q7IIAS4A4P608Y9gMiL7Y5R6Jrf76ZRo5z/di+dcbva4lDqY1iz4XlxMBZNg27SNOrE37BPIBbI8lraeWfxZ3za2TT6M9FJQMw/5Hs/D+xuvoFCLTW9HoD6aBlUsXV++pjEGjpt4z7u/hlyUZPSMLLQ6oNZ9RVIWiLrsvwGNMI7YoMv6k2TbqoYtX//uK+0g/CcVMH9agjUnGXwjQI6qJgX8wKUiy71QlVEtLOrUIu6AD/p5M9Wku3osiIsAIuwyugZARBXNt/LU1hymYur1WTep4SiH1tmAFlhTbxXZXTrqanCgzvSk6DLTr2Ho7RSr5i+ONl8ET13+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jpMvCP+ufGUnxDoxyc356OgCmJ7OvI+WlroymDsyboA=;
- b=ERELXAJFU+gmX50kx/1xuDjB69lrKedhiAmBNRP6J7/BFktaFXYPjYTILqNhabORy4iin0zdXPs2XfaguVJ1XHQAtM0YFpK6uHKjhflkLLS0jl/157TF/OdoH4RNMmcSf5LES5VC5lq6jCc+FIYvIWZT3VVzfo00nfBSv+HkN6l+CllyUSnMRgPAAWBBlcrULekxHN8Z8sfnBsas9938pORL960gHvasFELDoyFVTkL4TB0Vj3LDqAJFyzcKXQrqAYGaOxAwZiwuGUUOW1ymxLhBtEkZCFJZ4C+YGPcWx8059slhie4/uEeiLFv86lSnrH68lW7Lpnw0WoTFs2Hwpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jpMvCP+ufGUnxDoxyc356OgCmJ7OvI+WlroymDsyboA=;
- b=J8d8YTHHsAesfotscXUqAl1IYPm1EyhRSgOYqHsK49b7IvPXSAcF0ZLHdYGghaB2cJs02f/nr16EH3KC7icAI71qgDuemxTXE3wrzSag5z0N3CBqfM3YT0YuaRPi8gUOo9d4wnQMeZmwVqe1qSOPPsNk77c+qY7p5jWCQytAebI8T7qsOS7qJnoCpSWbsN4+/rTTRStAvzzMgekIUGMlGIQ7GmhflyaNdAJHss2k2XZJZEUJ8eC5FkV1n34oHaZ5dAHI+0L1cnxDEHkL/C621P6n86bzcB99v5nz/rNhemf5PkxZJLsHWuYEsFD3mR1FVYOcbZTC7xEI6NsNMSPs6w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- IA0PR12MB7724.namprd12.prod.outlook.com (2603:10b6:208:430::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Fri, 1 Jan 2027
- 04:06:57 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%3]) with mapi id 15.21.0779.008; Fri, 1 Jan 2027
- 04:06:57 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Matthew Wilcox <willy@infradead.org>, Hugh Dickins <hughd@google.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
- linux-mm@kvack.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, kvm@vger.kernel.org,
- amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org,
- nvdimm@lists.linux.dev, dsterba@suse.cz
-Subject: Re: [PATCH for 7.6 22/26] mm: skip rmap operations for non-rmappable
- folios/pages
-Date: Thu, 31 Dec 2026 23:06:53 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <8ABE804A-AA4B-43F5-A479-80DB39374FCA@nvidia.com>
-In-Reply-To: <sashiko-outbox-276134@kernel.org>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-22-ee31b3b253a3@nvidia.com>
- <sashiko-outbox-276134@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BLAP220CA0020.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:208:32c::25) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79F2410EC4F;
+	Sat,  2 Jan 2027 10:51:44 +0000 (UTC)
+X-Greylist: delayed 361 seconds by postgrey-1.36 at gabe;
+ Fri, 01 Jan 2027 18:50:52 UTC
+Received: from mout.web.de (mout.web.de [217.72.192.78])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3A7CC10E1E0
+ for <amd-gfx@lists.freedesktop.org>; Fri,  1 Jan 2027 18:50:52 +0000 (UTC)
+DKIM2-Signature: i=1; m=1; t=1798829450; mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGFtZC1nZnhAbGlzdHMuZnJlZWRlc2t0b3Aub3JnPg==; d=web.de;
+ s=s29768273:rsa-sha256:Y2C4DRTBnZSHDEKcziMux8mJsGbo
+ imda9E+TPRPAedSS24h5ROYiIOkBd4IsafsA41ApZvSxB6N9buWxciFrY76mi2WWxg4XO09bJuY
+ GoYL80RrBPy/22Ce2matdxm1SiYNB7nCpkF21ak/59IgzfgEyVrx47k1AI3fUvH1C1lKxReV+04
+ k4vMRGoEPCceMqSaAAaYH3ZEIG3+w6RpwPFwPAMqhnJ1MP/l5DodP5jZYPkgNE3Z3x2Sc6X1TxA
+ nS41MaKRJ8lXVKzcgqKufJWuRzwNRpmVpWAA7UsCg/l23xfcDZi1pQwracb5AQr+hxetrOaZMBQ
+ VGwYxZ2fMf/W/w==;
+Message-Instance: m=1; h=sha256: VAfowcPD1TbS5y9j0o17vaxdy2ZFVqdh7rnqJncp5kg=:
+ q2wYLv6Rhpu0xpLi9ymPIGlz95GrD8qwtk9RBaN/YMA=, sha512:
+ d4SLt4ZQnrloGlMdvM9HvRTDz6qKGE/dhOVYAMmR9wegAftgOAgq8IE/5QsJ3CF+3VHc2zFtcGF9VlhmI4JTJQ==:
+ t65JWw9m97PLcv8gDy+dFwYPRb4+ISqbD8UFEw2+zielekI9JAOO567aEeglVyZOqjqbu9DIWbPEl9JSshW6eQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+ s=s29768273; t=1798829450; x=1799434250; i=markus.elfring@web.de;
+ bh=5cHlLtIqEuAOfBcIRh9dYIPgifIyuVQo3ZYLGC2Z/ak=;
+ h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+ Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+ cc:content-transfer-encoding:content-type:date:from:message-id:
+ mime-version:reply-to:subject:to;
+ b=SMcfIJvXJJrNIq2f43fXSmRG3xH3docH5d/96avAO6t08D9xfEcbUN54tzPrUyve
+ unlgBD9vBlYT0xKg0xJs6h0m10gT2aM8+R+OXDEt+L+MIAn9aEmDhU9lnjXf40UpT
+ XqBGr022TEwmgXUenSFi+b/6B6KToO08OrJsTMItS+c2NLPWO/9FYs7PBRuX+FZX5
+ 8dtnH7veT6ugc73AeC0IcsWfPwaVU7vEKSKjvUlVYDz8pP/p2HlFdsOb6dHYZksdv
+ X2jITX8I91bf0exkrsReIwmuk/QSN2pZ2uhnw/IqlFZ5HamsEp3zlBVTv10bNRNWS
+ RjPVh4az6vhnVhXUYw==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MzTLO-1yVsPy3dU8-00tA1l; Fri, 01
+ Jan 2027 19:44:42 +0100
+Message-ID: <67a8d67e-a739-4e86-b05c-d5db380451dd@web.de>
+Date: Fri, 1 Jan 2027 19:44:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|IA0PR12MB7724:EE_
-X-MS-Office365-Filtering-Correlation-Id: d4d03b6c-aafd-4c62-8098-08df67bcad6e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|23010399003|376014|1800799024|261223233116899003|366016|11063799006|56012099006|4143699003|5023799004|261009223027099003|6133799003|18002099003|22082099003|261102123227099003|261022075727099003|261021123027099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 8ubPBKQfdaRm32XDEh6v0J8Pkc0ogP/F8e7CUL6ACZTtE9PsPbTNVzDJ8n3FMGMHvdHtaghDwAG9Cj76ss5j7LE4j8+uLtjBkAKPPCRsbFu+NEB8yEU9On2NmlN2hLj19u8o+nPVqz0wVv97ENKIbOGlt6ySsW8aTIN8dKXTa2psA+N01Rxjb1xS4vMsk56ii7NnLV3tGTfyhy0mnApwvcUyVsHORnIXxT8r7qFuDdx0lDHVE2g+506kDee6grsCzZPPsyn/RWvfvMSnZ6jbyb+j2bQoZYKl5mzju0UBkmqpzhUCATDcs5bgBXgScw+rGRLgk1jnJ+fBMed3qF2NA1BMpDxhsfob7fzCOqs5WJoSDULqfX0l9SuwEd7qYXxrDqkCNo3tf0mzGk00J7RtrjjYCgJoz0v2J+pjE9iXVDb+0TcMZ6Hdhw1xkO/qxyb8miRnywtnse91HDAvUEv51vq7oARgG5jEPCeD1yxJlEveRbCObRUcgzBVptKrjnjcqtKsbwf8X3sUolUC3WPr8+FUG6jvdecZ4ZOn0wyVf7KOIYXHMKCStNTPFXWKDGzM/4HXkV1r5P8InYVKSH6oJbiPD13jQIq6kUeM7AwzSRDZ9SJ+A9w0XnfuAOdQAqQzZ7PerAyW1h3IqqlpKTGWcv4NVFXjzVZwjb/sMw3ASrQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR12MB8371.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(23010399003)(376014)(1800799024)(261223233116899003)(366016)(11063799006)(56012099006)(4143699003)(5023799004)(261009223027099003)(6133799003)(18002099003)(22082099003)(261102123227099003)(261022075727099003)(261021123027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RGZaUmE4bi9jbExuOXFJTDZHd21DNHdTb1g1Nk9JNEtheGc2TTZEREZvcDBx?=
- =?utf-8?B?MGJCQ3FlcitURnJqZjhYVlpySG1oWGplQlVMN2c4UmxvR1VvL1I1SFI2d05r?=
- =?utf-8?B?bHp3TUkzZmc3Z2hZVEduczdEZzBtcGdOT0tGZmNwWHlDeEFEVFBJZXYwVDZo?=
- =?utf-8?B?Wkdmcmlwakg3VGZMTjIzTzRGTmc3MHNZTTlRVW4rUVc3OG9kZHBwSnhUeFpm?=
- =?utf-8?B?RUNyaDN6c1c5WFp4MkQ3Wi8waDNCbEU0amdEUkF2TW9pRzFEeXU0NjJvajVH?=
- =?utf-8?B?KzBHaG1uY25KYWJHOUtZSVNXa2tRd3RCNHFrV2JMczJXenpYWFhMZzk2Q2tF?=
- =?utf-8?B?d2kyUEp5UzFHMUZtbzVFSmNhQ2NpalNYWCtmM1Z1R2R4cEE3UFBLQ1E3blk4?=
- =?utf-8?B?NE5hSjlOZ3lZcWw5RjIwTzg4d2dFaVV1MkgrNlVpMzRhazUxbWdNQlgwSDJn?=
- =?utf-8?B?Wk00UXI5Q3RiVXkzdlNEcmdxRnpXWnBGRGVVTFUwWEkyZXo3S0NkZCtpSnJT?=
- =?utf-8?B?ZmxockVGayttUTBuM3oxaGpaYWVFaHhEWnZYbDdjRm0xYm9BMFY5aVJLdFVt?=
- =?utf-8?B?QXpXWTRPZStjT0liZG9ZUlkrV2lDRU9rNjRSeEpEVDVXMUowQnJDdGhoTXg1?=
- =?utf-8?B?OEdzSnRjaVh0eFh4bjdmaFhGYXBKS1JjcE9RVHRibE1rYWZ2eUFEbTB0cTM1?=
- =?utf-8?B?Y1NPOVZvbGhyWmR0dFN4czdrWHlZSmNKMVJEbEVoMnZIZVZ2MHR5NHVMK0Mv?=
- =?utf-8?B?K2RZWlV5NUpidHFvUTRZTEduZFVndUdLUi9JNE90Rm13NnZOQlcxL3BMQjla?=
- =?utf-8?B?VzZuOSs3MDliM1hVREpxUlBoZnpkWjJManY3K0NoVzJTdXZ0eXUxZzF5N21p?=
- =?utf-8?B?S0NUZGFFSGVNN0VPTGx6VmUrRmoxRDhiMVZEdDB5N3FLcWwwOUdvQ2phOW1E?=
- =?utf-8?B?bEsrODhVYk1XdHhGb2FXa2dDN3puZ3hmdFZZejJGQzNWNlh2R20xdFN2bWRU?=
- =?utf-8?B?dGxQWFE1UjFWbWhqSFFCeC92NTRNd0RGaFU5RFU3RHQ1a0toR0JnTFJCZHI3?=
- =?utf-8?B?NVExb1RHY29Fak9VK1NQQXYxc3dGQ1d3VmFFMVZtNnBhWjc3cmUwNzZoWlVu?=
- =?utf-8?B?UEJSQXRrV0lhWG5NWS9jRDlyc29wRGxWYjJ5c0k3UzVFa3J3bmJ4Z1pNUVFo?=
- =?utf-8?B?M2Vua0YwRDZtZGN4czhkWnY1U2RXcHdDaXJoLzNtY2pneHZEbWpNbXRRL1Bs?=
- =?utf-8?B?RTkyQmVsUmQwZlp1ZDdjcXVtRld3YXZTQ2hidExFY0RERHdQTTlpamxFRjBx?=
- =?utf-8?B?ZHYreDB5TFg4N2pHdHpSNytJdm9jdTNkeWo4d0ZiVnE4TmR1QlltM21SZkJB?=
- =?utf-8?B?MnMzMGppcFF6U05ZbUtqSlpUZDlNTkQ4Uk1NOXczaGM1b0lHeXdJUjhMNjNo?=
- =?utf-8?B?d3N4em1GbUFMbjZEa0EyRmhlTlp1VmsrOXErUnlyVjlLdk9UQ2ZQR0gxYk4y?=
- =?utf-8?B?cWx2emxvODBwQnRmRDRhT2U5VGRxaXVsK2swaHhmTTZiUGdDMkJOK05pdTFj?=
- =?utf-8?B?WnBoeklSM2lHTlNZL09ieWMzY3cvWHB6Zm1CbkwwRXRFdlNyazVaQURkWXhG?=
- =?utf-8?B?NG9oVmFrS1pqYmF6c2l5TG9HMFgxamRJSk14NkZpTDVyL2VjeS9FOXM1K0Vj?=
- =?utf-8?B?Uzd2UlYzQVEzNGk4ZTY0QUxWZlN6eVd3QU5hYXQzUit0a3k0VG9NaWxBWGFl?=
- =?utf-8?B?Q0lZYTdqcWNPMDdyeFZPRXlyOHpzSzcrSlZXVHJlVGRsM2NVbVEwR29zWEVv?=
- =?utf-8?B?MU1VU1NpcFovck5tT1ZLanZiM1M2c1V1WmRLNjRRTUhYczFXdWFjQldVRFRx?=
- =?utf-8?B?NEZPS25FRnZnNGhvSGlzQnJnOWFEbGV5bUp1RUZLaGwrR05QVDY5OXFKbk1N?=
- =?utf-8?B?SG90aHo1QmJVaDBzbWJmMTRSTmp4MWR2cEw2a0tIaUd1bUxHT3Zsc1M1emVp?=
- =?utf-8?B?QXhCeUpqSVVsWlg2YldyWTFIa3l6Q28vQldra0RsNlFOaXZhUmJsaHVNcDZG?=
- =?utf-8?B?bmZML2ZxS0FaQmZJVk4wT0NIUC9oYmpreGxFbDBqRnFURmJpSTlZNnZHUGh4?=
- =?utf-8?B?dlFLcUF0bHVNLzZpWmZPSGpUZ1BtYWN6bWEyS01nNzRYc0ZSZjN2M0xzQW43?=
- =?utf-8?B?cXloQ1pjd2t2ZDNFdys4WXF1MmNyZzdrUWVySmhmbUpjU0dNRGUwbTJIRklE?=
- =?utf-8?B?R01WL212NnNPUGtudjBndzVFUmdGYnp0RC9CMnRkU0RrM3hQSVE4NG15Zklq?=
- =?utf-8?Q?6ifyAFMr7SDDWKfcAY?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d4d03b6c-aafd-4c62-8098-08df67bcad6e
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 04:06:57.2939 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: rXFQXFKgoZKg037XozNiQsGU4l5KYmaOhh7hTCIy2LJCP7CaQRZ4GMNkELZcL2Fx
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7724
+User-Agent: Mozilla Thunderbird
+To: Aaron Dyck <aaron.p.dyck@gmail.com>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Matthew Brost <matthew.brost@intel.com>, Philipp Stanner
+ <phasta@kernel.org>, Rodrigo Siqueira <siqueira@igalia.com>
+References: <20270101000016.2000279-6-aaron.p.dyck@gmail.com>
+Subject: Re: [RFC PATCH v3 5/5] drm/amdgpu: clear VRAM with the CPU when a
+ clear does not run
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20270101000016.2000279-6-aaron.p.dyck@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:dd52o60JqeUbSpSNwArYXJTZ+T3Q+7gE4o6VERrxksD2IYJEaY7
+ R7VHq4pVhR70OHz4qZV+xb7jnwfKwVZHwH99Q+kE8FJ8mV2X852WMi9/dBct+FKojKrH1xP
+ LxHq3I9DmqqEKQI0TC46Ew9FagNgpQ0DyJNCTZ/Zpp32PROl+rImIjcsFMc1gpG6ogQdlCu
+ FsNwtWRmbJq/SB59NPE2w==
+UI-OutboundReport: notjunk:1;M01:P0:6bZeLQz9iSg=;RsnegSPe6dgJnhPW5Kmho3H4rKs
+ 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
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:51:37 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -154,213 +181,33 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 17 Dec 2026, at 15:07, sashiko-bot@kernel.org wrote:
+=E2=80=A6
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
+=E2=80=A6
+> +void amdgpu_fence_driver_cpu_clear(struct amdgpu_ring *ring)
+> +{
+=E2=80=A6
+> +		spin_lock_irqsave(&drv->lock, flags);
+> +		fence =3D rcu_dereference_protected(drv->fences[i],
+> +						  lockdep_is_held(&drv->lock));
+> +		if (fence && !dma_fence_is_signaled_locked(fence) &&
+> +		    to_amdgpu_fence(fence)->cpu_clear_size)
+> +			af =3D to_amdgpu_fence(dma_fence_get(fence));
+> +		spin_unlock_irqrestore(&drv->lock, flags);
+=E2=80=A6
 
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] mm: zero mapcount breaks folio_maybe_mapped_shared() and
->   traps vDSO in NUMA
-> - [Medium] mm: folio_maybe_mapped_shared() returns false for shared
->   non-rmappable folios
-> - [Medium] mm: skipping rmap breaks folio_mapped() check in
->   unpoison_memory()
-> - [Low] mm: madvise_cold_or_pageout_pte_range() fails to skip
->   non-rmappable folios
-> - [Low] mm: zap_present_folio_ptes() sets *force_flush when delay_rmap
->   is false
-> --
->
-> commit 76053ca8cfb2151023bd5151984f2f6d6dc4872f
-> Author: Zi Yan <ziy@nvidia.com>
->
-> mm: skip rmap operations for non-rmappable folios/pages
->
-> This commit gates rmap add, dup, and remove calls on folio_test_rmappable=
-()
-> so non-rmappable user-mapped folios no longer update mapcount, while keep=
-ing
-> refcount and RSS accounting unchanged.  It also falls back to PTEs in
-> do_set_pmd(), skips mlock/munlock for non-rmappable folios, returns false
-> from __folio_page_mapped_exclusively(), and updates the mapcount
-> documentation.
->
->> diff --git a/include/linux/mm.h b/include/linux/mm.h
->> index 33712dfffd373..7149d263f5324 100644
->> --- a/include/linux/mm.h
->> +++ b/include/linux/mm.h
->
-> [ ... ]
->
->> @@ -2155,7 +2158,11 @@ static inline int folio_mapcount(const struct fol=
-io *folio)
->>   * folio_mapped - Is this folio mapped into userspace?
->>   * @folio: The folio.
->>   *
->> - * Return: True if any page in this folio is referenced by user page ta=
-bles.
->> + * User mappings of non-rmappable folios other than hugetlb folios are =
-not
->> + * tracked and this function returns false for them.
->> + *
->> + * Return: True if any page in this folio has a tracked mapping in user=
- page
->> + * tables.
->>   */
->>  static inline bool folio_mapped(const struct folio *folio)
->>  {
->
-> [Severity: Medium]
-> Does returning false from folio_mapped() for non-rmappable folios break
-> the guard in mm/memory-failure.c:unpoison_memory()?
->
-> When tcp_zerocopy_receive() maps a non-rmappable RX page via
-> vm_insert_pages() and frees the skb, the user PTE holds the sole
-> remaining reference (folio_ref_count() =3D=3D 1).  If software-simulated
-> memory_failure() sets PG_hwpoison and exits because the non-LRU page is
-> not HWPoisonHandlable(), a later unpoison_memory() passes the
-> folio_ref_count() > 1 check and now bypasses folio_mapped().
->
-> unpoison_memory() then clears PG_hwpoison and drops the PTE's last
-> reference, freeing the page to the buddy allocator while it is still
-> mapped in user page tables.  That leads to a use-after-free and a
-> double free when the VMA is unmapped.  Any replacement check in
-> unpoison_memory() still needs to allow unpoisoning free buddy pages
-> marked PageHWPoisonTakenOff(), which also lack PG_folio.
+Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
+rd(spinlock_irqsave, &drv->lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/spinlock.h#L642=
+-L645
 
-Will use folio_maybe_mapped() instead to avoid this issue.
-
->
-> [ ... ]
->
->> diff --git a/mm/memory.c b/mm/memory.c
->> index 225e0335685e0..e4ee75f6dd5d8 100644
->> --- a/mm/memory.c
->> +++ b/mm/memory.c
->
-> [ ... ]
->
->> @@ -1761,7 +1763,7 @@ static __always_inline void zap_present_folio_ptes=
-(struct mmu_gather *tlb,
->>  		if (pte_dirty(ptent)) {
->>  			folio_mark_dirty(folio);
->>  			if (tlb_can_delay_rmap()) {
->> -				delay_rmap =3D true;
->> +				delay_rmap =3D folio_test_rmappable(folio);
->>  				*force_flush =3D true;
->>  			}
->>  		}
->
-> [Severity: Low]
-> Should *force_flush =3D true also be gated on folio_test_rmappable(folio)=
-?
->
-> Leaving *force_flush set when delay_rmap is false causes zap_pte_range()
-> to run a synchronous tlb_flush_mmu_tlbonly() under ptl, call
-> tlb_flush_rmaps() as a no-op, and flush mmu_gather at every PMD boundary
-> for dirty non-rmappable mappings.  Checking
-> tlb_can_delay_rmap() && folio_test_rmappable(folio) avoids breaking
-> mmu_gather batching.
-
-No. force_flush takes care of both rmappable and non-rmappable dirty PTEs,
-so it should be guarded by folio_test_rmappable(). And what is described
-above is the current behavior, so there is nothing to optimize.
-
->
-> [ ... ]
->
->> @@ -2548,7 +2550,8 @@ static int insert_page_into_pte_locked(struct vm_a=
-rea_struct *vma, pte_t *pte,
->>  			pteval =3D maybe_mkwrite(pte_mkdirty(pteval), vma);
->>  		}
->>  		inc_mm_counter(vma->vm_mm, mm_counter_file(folio));
->> -		folio_add_file_rmap_pte(folio, page, vma);
->> +		if (folio_test_rmappable(folio))
->> +			folio_add_file_rmap_pte(folio, page, vma);
->>  	}
->>  	set_pte_at(vma->vm_mm, addr, pte, pteval);
->>  	return 0;
->
-> [Severity: Medium]
-> Does leaving folio_mapcount() at 0 cause folio_maybe_mapped_shared() to
-> return false for shared non-rmappable folios, regressing NUMA migration
-> syscalls?
->
-> vma_migratable() allows mappings created by remap_vmalloc_range() and
-> vm_insert_page(), so shared non-rmappable folios reach
-> mm/mempolicy.c:migrate_folio_add().  Instead of skipping them as shared,
-> migrate_folio_add() now calls folio_isolate_lru(), fails on the non-LRU
-> page, and increments nr_failed, causing mbind(MPOL_MF_STRICT |
-> MPOL_MF_MOVE) to fail with -EIO and migrate_pages() to report unmigrated
-> pages.
->
-> In mm/migrate.c:__add_folio_for_migration(), move_pages() without
-> MPOL_MF_MOVE_ALL also falls through to folio_isolate_lru() and reports
-> -EBUSY instead of -EACCES for shared non-rmappable folios including
-> [vdso].
-
-Will fix it. non-rmappable folios will be skipped for NUMA balancing.
-
->
-> [Severity: Low]
-> In mm/madvise.c:madvise_cold_or_pageout_pte_range(), does
-> folio_maybe_mapped_shared() returning false now send shared
-> non-rmappable compound folios into split_folio()?
->
-> For a partial-range MADV_COLD or MADV_PAGEOUT on a shared VM_MIXEDMAP
-> VMA backed by high-order __GFP_COMP pages (such as an af_packet ring
-> buffer), madvise_cold_or_pageout_pte_range() drops ptl and calls
-> split_folio() before checking folio_test_lru().  folio_check_splittable()
-> rejects the folio with -EBUSY, which falsely increments
-> THP_SPLIT_PAGE_FAILED and MTHP_STAT_SPLIT_FAILED in __folio_split().
->
-
-Will fix it by skipping non-rmappable high-order compound pages.
-
-> [ ... ]
->
->> @@ -5932,7 +5942,7 @@ void set_pte_range(struct vm_fault *vmf, struct fo=
-lio *folio,
->>  			flush_tlb_page(vma, addr);
->>  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->>  		folio_add_lru_vma(folio, vma);
->> -	} else {
->> +	} else if (folio_test_rmappable(folio)) {
->>  		folio_add_file_rmap_ptes(folio, page, nr, vma);
->>  	}
->>  	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
->
-> [Severity: Medium]
-> Can leaving folio_mapcount() at 0 cause automatic NUMA balancing to
-> repeatedly trap [vdso] with PROT_NONE faults?
->
-> [vdso] is a shared CoW special mapping whose pages from vdso_fault() are
-> non-rmappable and pass the VMA filters in task_numa_work().
-> mm/mempolicy.c:folio_can_map_prot_numa() previously skipped [vdso] via
-> vma_is_cow_mapping(vma) && folio_maybe_mapped_shared(folio), which now
-> evaluates to false.
->
-> As a result, change_prot_numa() marks [vdso] PTEs PROT_NONE on
-> multi-node systems whenever fewer than GUP_PIN_COUNTING_BIAS processes
-> map it.  Hot vDSO calls such as clock_gettime() then trap into
-> do_numa_page(), fail folio_isolate_lru(), record TNF_MIGRATE_FAIL, and
-> keep the VMA marked accessed so subsequent scan cycles re-trap it.
-> numa_migrate_check() also loses TNF_SHARED classification for VM_SHARED
-> non-rmappable VMAs.
-
-This is the same issue as the one mentioned above. Will fix it.
-
->
-> --=20
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_f=
-olio-v1-0-ee31b3b253a3@nvidia.com?part=3D22
-
-
-Best Regards,
-Yan, Zi
+Regards,
+Markus
